@@ -19,7 +19,7 @@ export async function signin(ctx) {
   const fail = (e) => { status.textContent = `Sign-in did not finish. ${e && e.message ? e.message : "Please try again."}`; };
   const done = async (provider, idToken, nonce) => {
     status.textContent = "Signing you in…";
-    try { await ctx.auth.signInWithIdToken(provider, idToken, nonce); ctx.auth.welcome(); ctx.go("#/"); }
+    try { await ctx.auth.signInWithIdToken(provider, idToken, nonce); ctx.auth.welcome(); await ctx.access.refresh(); ctx.go("#/"); }
     catch (e) { fail(e); }
   };
 

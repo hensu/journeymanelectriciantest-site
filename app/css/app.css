@@ -91,6 +91,9 @@ a { color: var(--accent-text); }
 .opt.wrong .mark { color: var(--bad); }
 .feedback { margin-top: 16px; }
 .verdict { font-weight: 700; margin: 0 0 6px; }
+.qtools { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.qtools .btn { min-height: 44px; padding: 6px 14px; font-size: 0.9rem; }
+.qtools .btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-text); }
 .verdict.good { color: var(--good); } .verdict.bad { color: var(--bad); }
 .cite { font-weight: 650; color: var(--accent-text); }
 .steps { margin: 8px 0; padding-left: 22px; }

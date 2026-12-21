@@ -1,6 +1,10 @@
 // Shared question rendering and the practice session runner.
 import { h, mount, pct, back } from "../dom.js";
 import { RNG } from "../lib/rng.js";
+import { FREE_DAILY, dayKey } from "../lib/access.js";
+import { limitCard } from "./upgrade.js";
+import { reportHref } from "../lib/report.js";
+import { VERSION } from "../data.js";
 
 const LETTERS = ["A", "B", "C", "D"];
 
@@ -51,6 +55,18 @@ export function explain(q) {
   ];
 }
 
+// Bookmark toggle and (optionally) the report link for a question with a stable id.
+// Generated calculation questions have no id and get neither.
+export function itemTools(ctx, id, { report = true, state = ctx.store.state } = {}) {
+  if (!id) return null;
+  const text = (on) => (on ? "★ Bookmarked" : "☆ Bookmark");
+  const on = ctx.store.isBookmarked(id);
+  const b = h("button", { class: "btn", type: "button", "aria-pressed": String(on), onclick: () => {
+    const now = ctx.store.toggleBookmark(id); b.setAttribute("aria-pressed", String(now)); b.textContent = text(now);
+  } }, text(on));
+  return h("div", { class: "qtools" }, b, report ? h("a", { class: "btn", href: reportHref(id, state, VERSION) }, "Report a problem") : null);
+}
+
 export function letterOf(e) {
   const k = e.key.toLowerCase();
   if ("1234".includes(k) && k.length === 1) return LETTERS[Number(k) - 1];
@@ -90,7 +106,7 @@ export function quizView(ctx, { title, eyebrow = null, backHref, source, emptyTe
       q.lead ? h("p", { class: "muted" }, q.lead) : null,
       h("p", { class: "stem" }, q.prompt),
       optionList(q, { picked, reveal: answered, onPick: answer }),
-      hintBox, fb,
+      hintBox, fb, itemTools(ctx, q.id, { report: answered }),
       answered ? h("div", { class: "btns actionbar" }, h("button", { class: "btn primary", type: "button", id: "next", onclick: advance }, "Next"),
         total ? null : h("button", { class: "btn", type: "button", onclick: () => { n++; summary(); } }, "Finish")) : null);
   }
@@ -99,11 +115,12 @@ export function quizView(ctx, { title, eyebrow = null, backHref, source, emptyTe
     if (picked !== null) return;
     picked = letter;
     const ok = letter === q.correct; if (ok) right++;
-    ctx.store.recordAnswer(q.topicKey, ok, q.id);
+    ctx.store.recordAnswer(q.topicKey, ok, q.id, dayKey(Date.now()));
     show();
   }
   function advance() {
     n++; picked = null;
+    if (!ctx.access.canAnswer(ctx.store)) return limit();
     const item = source.next();
     if (!item) return summary();
     q = toQ(item); show(); window.scrollTo(0, 0);
@@ -115,6 +132,12 @@ export function quizView(ctx, { title, eyebrow = null, backHref, source, emptyTe
     if (l && picked === null) { e.preventDefault(); answer(l); }
     else if (e.key === "Enter" && picked !== null) { e.preventDefault(); advance(); }
   };
+  function limit() {
+    q = null; ctx.keys = null;
+    mount(root, back(backHref, "Back"), n ? h("p", { class: "muted" }, `${right} of ${n} correct this session.`) : null,
+      limitCard(`The free plan includes ${FREE_DAILY} practice questions a day. Come back tomorrow, or unlock unlimited practice and every mock exam.`));
+  }
+  if (!ctx.access.canAnswer(ctx.store)) { limit(); return root; }
   const first = source.next();
   if (!first) summary(); else { q = toQ(first); show(); }
   return root;

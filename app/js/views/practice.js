@@ -7,6 +7,13 @@ import { RNG } from "../lib/rng.js";
 
 const SESSION = 10;
 
+// Every question with a stable id that the current state can see (topic practice, drills, state law).
+async function savedPool(ctx) {
+  const [knowledge, drills, law] = await Promise.all([loadKnowledge(ctx), loadDrills(ctx), loadLawVisible(ctx)]);
+  return [...knowledge, ...drills, ...law.items];
+}
+const pickIds = (pool, ids) => { const set = new Set(ids); return pool.filter((q) => set.has(q.id)); };
+
 function topicGroups(items) {
   const m = new Map();
   for (const q of items) { if (!m.has(q.topic_code)) m.set(q.topic_code, { code: q.topic_code, label: q.topic, items: [] }); m.get(q.topic_code).items.push(q); }
@@ -17,6 +24,8 @@ export async function practiceHub(ctx) {
   const [knowledge, drills, cards, law] = await Promise.all([loadKnowledge(ctx), loadDrills(ctx), loadFlashcards(ctx), loadLawVisible(ctx)]);
   const stats = Object.fromEntries(ctx.store.topicStats().map((t) => [t.key, t]));
   const due = dueIds(cards.map((c) => c.id), ctx.store.data.cards).length;
+  const pool = [...knowledge, ...drills, ...law.items];
+  const missed = pickIds(pool, ctx.store.mistakeIds()).length, marked = pickIds(pool, ctx.store.bookmarkIds()).length;
   return h("div", null,
     h("h1", null, "Practice"),
     h("p", { class: "muted" }, `${ctx.cfg.state_name} · NEC ${ctx.cfg.nec_edition} edition`),
@@ -30,7 +39,40 @@ export async function practiceHub(ctx) {
       linkRow("#/drills", "Code-lookup drills", `${drills.length} drills: find the section that covers a situation`),
       linkRow("#/flashcards", "Flashcards", `${cards.length} cards`, due ? `${due} due` : "None due"),
       linkRow("#/calc", "Calculations", "Generated problems with worked steps"),
-      linkRow("#/law", "State law", law.pack.optional_study ? OPTIONAL_LABEL : `${law.items.length} questions on ${ctx.cfg.state_name} rules`)))));
+      linkRow("#/law", "State law", law.pack.optional_study ? OPTIONAL_LABEL : `${law.items.length} questions on ${ctx.cfg.state_name} rules`),
+      linkRow("#/mistakes", "Review my mistakes", "Questions you last answered wrong", missed ? String(missed) : "None"),
+      linkRow("#/bookmarks", "Bookmarked", "Questions you saved", marked ? String(marked) : "None")))));
+}
+
+export async function mistakesQuiz(ctx) {
+  const items = pickIds(await savedPool(ctx), ctx.store.mistakeIds());
+  return quizView(ctx, { title: "Review my mistakes", eyebrow: "Review my mistakes", backHref: "#/practice", source: listSource(new RNG().shuffle(items)),
+    emptyText: "Nothing to review right now. A question you get wrong in topic practice, drills or state law lands here, and leaves once you answer it correctly." });
+}
+
+export async function bookmarksHome(ctx) {
+  const root = h("div", { class: "narrow" });
+  const pool = await savedPool(ctx);
+  const draw = () => {
+    const items = pickIds(pool, ctx.store.bookmarkIds());
+    mount(root, back("#/practice", "Practice"), h("h1", null, "Bookmarked"),
+      items.length ? [
+        h("div", { class: "btns" }, h("a", { class: "btn primary block", href: "#/bookmarks/quiz" }, `Practice ${items.length} bookmarked ${items.length === 1 ? "question" : "questions"}`)),
+        h("ul", { class: "list" }, items.map((q) => h("li", null, h("div", { class: "row", style: "cursor:default" },
+          h("span", { class: "grow" }, h("span", { class: "title" }, clip(q.stem ?? q.situation)), h("span", { class: "sub" }, q.type === "state_law" ? "State law" : q.type === "drill" ? `Code-lookup drill · ${q.topic}` : q.topic)),
+          h("button", { class: "btn", type: "button", "aria-label": `Remove bookmark: ${clip(q.stem ?? q.situation, 60)}`, onclick: () => { ctx.store.toggleBookmark(q.id); draw(); } }, "Remove")))))]
+        : h("p", { class: "muted" }, "No bookmarks yet. Use the Bookmark button under any practice question to save it here."),
+      h("p", { class: "small muted" }, "Bookmarks are saved only in this browser, on this device."));
+  };
+  draw();
+  return root;
+}
+const clip = (s, n = 110) => (s.length > n ? s.slice(0, n - 2) + "…" : s);
+
+export async function bookmarksQuiz(ctx) {
+  const items = pickIds(await savedPool(ctx), ctx.store.bookmarkIds());
+  return quizView(ctx, { title: "Bookmarked", eyebrow: "Bookmarked", backHref: "#/bookmarks", source: listSource(new RNG().shuffle(items)),
+    emptyText: "No bookmarks yet. Use the Bookmark button under any practice question to save it here." });
 }
 
 export async function topicQuiz(ctx, code) {

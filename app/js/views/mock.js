@@ -1,7 +1,7 @@
 import { h, mount, pct, back, linkRow } from "../dom.js";
 import { loadKnowledgeRaw, loadLaw, topicLabel } from "../data.js";
 import { MockBuilder, score, rowBreakdown } from "../lib/mock.js";
-import { toQ, optionList, explain, letterOf } from "./quiz.js";
+import { toQ, optionList, explain, letterOf, itemTools } from "./quiz.js";
 import { passText } from "./main.js";
 
 async function builderFor(ctx, state, dev) {
@@ -20,6 +20,7 @@ export async function mockHome(ctx) {
   const cap = (await builderFor(ctx, cfg.state, st.dev)).capacity().mocks;
   const active = st.activeMock;
   const start = (index) => {
+    if (!ctx.access.canMock(index)) { ctx.go("#/upgrade"); return; }
     if (st.activeMock && !confirm("You have a mock in progress. Starting a new one discards it.")) return;
     st.setActiveMock({ state: cfg.state, index, dev: st.dev, sec: 0, pos: 0, phase: "intro", remainingMs: limitMs(cfg.sections[0]), answers: {}, flags: {}, startedAt: Date.now() });
     ctx.go("#/mock/run");
@@ -43,7 +44,7 @@ export async function mockHome(ctx) {
       return h("li", null, h("button", { class: "row link", type: "button", onclick: () => start(i) },
         h("span", { class: "grow" }, h("span", { class: "title" }, `Mock ${i + 1}`),
           h("span", { class: "sub" }, lastRun ? `Last: ${lastRun.sections.map((s) => `${s.correct}/${s.scored}`).join(" + ")} · taken ${mine.length}x` : "Not taken yet")),
-        lastRun ? h("span", { class: `tag ${lastRun.passed ? "pass" : "fail"}` }, lastRun.passed ? "Pass" : "Fail") : null));
+        lastRun ? h("span", { class: `tag ${lastRun.passed ? "pass" : "fail"}` }, lastRun.passed ? "Pass" : "Fail") : !ctx.access.canMock(i) ? h("span", { class: "tag" }, "Full access") : null));
     })),
     h("p", { class: "small muted" }, `${cap} mocks for ${cfg.state_name} share no knowledge${cfg.state_law?.in_exam ? " or law" : ""} question. Calculation questions are generated for each mock.`),
     done.length ? [h("h2", null, "Past results"), h("ul", { class: "list" }, done.slice(0, 8).map((m) => linkRow(`#/mock/result/${m.id}`, `Mock ${m.index + 1}`,
@@ -187,7 +188,8 @@ export async function mockResult(ctx, id) {
         h("summary", null, v.prompt.length > 110 ? v.prompt.slice(0, 108) + "…" : v.prompt),
         h("div", { class: "body" }, h("p", { class: "small muted" }, [...new Set([multi ? s.title : null, q.outline_label, q.source === "state_law" ? "State law" : topicLabel({ cfg }, q.topic_code), q.scored ? null : "Unscored"].filter(Boolean))].join(" · ")),
           h("p", { class: "stem" }, v.prompt), optionList(v, { picked: mine, reveal: true }),
-          mine ? null : h("p", { class: "verdict bad" }, "Not answered"), h("div", { class: "feedback" }, explain(v))));
+          mine ? null : h("p", { class: "verdict bad" }, "Not answered"), h("div", { class: "feedback" }, explain(v)),
+          itemTools(ctx, q.source === "generators" ? null : q.id, { state: m.state })));
     })) : h("p", { class: "muted" }, "Nothing missed."))),
     h("div", { class: "btns" }, h("a", { class: "btn primary", href: "#/mock" }, "Mock exams"), h("a", { class: "btn", href: "#/progress" }, "Progress")));
 }

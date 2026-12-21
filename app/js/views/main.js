@@ -1,6 +1,8 @@
 import { h, pct, back, linkRow } from "../dom.js";
 import { STATE_CODES, DISCLAIMER, APP_NAME, VERSION, topicLabel, OPTIONAL_LABEL } from "../data.js";
 import { WEAK_MIN_ATTEMPTS, WEAK_BELOW } from "../lib/store.js";
+import { planLabel } from "./upgrade.js";
+import { FREE_DAILY } from "../lib/access.js";
 
 const NOT_PUBLISHED = "Not published";
 const sum = (a) => a.reduce((s, x) => s + x, 0);
@@ -78,6 +80,7 @@ export async function home(ctx) {
   const last = st.mocks.find((m) => m.state === cfg.state);
   return h("div", null,
     h("div", { class: "brand" }, h("img", { src: "icon.svg", alt: "" }), h("div", null, h("b", null, "Journeyman Electrician Test"), h("span", null, "Exam prep and practice tests"))),
+    ctx.access.unlimited ? null : h("p", { class: "note" }, `Free plan: ${ctx.access.questionsLeft(st)} of ${FREE_DAILY} practice questions left today. `, h("a", { href: "#/upgrade" }, "Unlock everything")),
     h("div", { class: "cols" }, h("div", null,
     h("div", { class: "card" }, h("p", { class: "eyebrow" }, cfg.state_name), h("h3", null, cfg.exam_name),
       h("p", { class: "muted small" }, `${cfg.exam_provider} · ${examShape(cfg)}`),
@@ -141,6 +144,8 @@ export async function settings(ctx) {
       h("p", { class: "small muted" }, "Items flagged for expert review are included everywhere, in practice and in mocks. Turn off for normal use."))] : null,
     h("h2", null, "Account"),
     h("div", { class: "card" }, h("p", { class: "small" }, ctx.auth.user && ctx.auth.user.email ? `Signed in as ${ctx.auth.user.email}` : "Signed in"),
+      ctx.access.enforced ? h("p", { class: "small" }, planLabel(ctx.access.info), " · ", h("a", { href: "#/upgrade" }, ctx.access.paid ? "Plans" : "Upgrade"),
+        ctx.access.info.plan === "monthly" && ctx.access.cfg.portalUrl ? [" · ", h("a", { href: ctx.access.cfg.portalUrl }, "Manage or cancel")] : null) : null,
       h("div", { class: "btns" },
         h("button", { class: "btn", type: "button", onclick: async () => { await ctx.auth.signOut(); ctx.go("#/signin"); } }, "Sign out"),
         h("button", { class: "btn danger", type: "button", onclick: async (e) => {
@@ -150,7 +155,7 @@ export async function settings(ctx) {
         } }, "Delete account"))),
     h("h2", null, "Progress"),
     h("div", { class: "card" }, h("p", { class: "small muted" }, "Progress is saved only in this browser, on this device. It is not sent to our servers."),
-      h("button", { class: "btn danger", type: "button", onclick: () => { if (confirm("Erase all progress, flashcard boxes and mock history on this device?")) { st.reset(); ctx.rerender(); } } }, "Reset progress")),
+      h("button", { class: "btn danger", type: "button", onclick: () => { if (confirm("Erase all progress, flashcard boxes and mock history on this device? Your bookmarks are kept.")) { st.reset(); ctx.rerender(); } } }, "Reset progress")),
     h("h2", null, "About"),
     h("div", { class: "card" }, h("h3", null, APP_NAME),
       h("p", { class: "small" }, "All questions, drills, flashcards and explanations are original. Code references are citations only; look up the section in your own code book."),

@@ -14,6 +14,8 @@ const blank = () => ({
   cards: {},              // flashcard id -> { box, due }
   mocks: [],              // finished mocks, newest first
   activeMock: null,       // in-progress mock, survives a reload
+  daily: { day: null, n: 0 }, // practice questions answered today (for the free plan's limit)
+  bookmarks: {},          // item id -> 1. Not progress: reset() keeps them
 });
 
 export class Store {
@@ -22,9 +24,10 @@ export class Store {
     let data = null;
     try { data = JSON.parse(storage.getItem(STORE_KEY) || "null"); } catch { data = null; }
     this.data = { ...blank(), ...(data && typeof data === "object" ? data : {}) };
+    if (!this.data.bookmarks || typeof this.data.bookmarks !== "object") this.data.bookmarks = {};
   }
   save() { try { this.storage.setItem(STORE_KEY, JSON.stringify(this.data)); } catch { /* storage full or blocked */ } }
-  reset() { const { state, dev } = this.data; this.data = { ...blank(), state, dev }; this.save(); }
+  reset() { const { state, dev, daily, bookmarks } = this.data; this.data = { ...blank(), state, dev, daily, bookmarks }; this.save(); }
 
   get state() { return this.data.state; }
   setState(code) { this.data.state = code; this.save(); }
@@ -32,13 +35,25 @@ export class Store {
   setDev(on) { this.data.dev = !!on; this.save(); }
 
   // One answered question. topicKey is a topic code ("BRN") or "LAW".
-  recordAnswer(topicKey, correct, itemId = null) {
+  recordAnswer(topicKey, correct, itemId = null, day = null) {
+    if (day) this.data.daily = { day, n: this.answeredOn(day) + 1 };
     const t = (this.data.topics[topicKey] ||= { seen: 0, correct: 0 });
     t.seen++; if (correct) t.correct++;
     if (itemId) this.data.items[itemId] = correct ? 1 : 0;
     this.save();
   }
+  answeredOn(day) { const d = this.data.daily; return d && d.day === day ? d.n : 0; }
   itemResult(id) { return this.data.items[id]; }
+  // Ids whose last answer was wrong. An id leaves the list when it is next answered correctly.
+  mistakeIds() { return Object.keys(this.data.items).filter((id) => this.data.items[id] === 0); }
+
+  isBookmarked(id) { return !!this.data.bookmarks[id]; }
+  bookmarkIds() { return Object.keys(this.data.bookmarks); }
+  // Returns the new state (true = bookmarked).
+  toggleBookmark(id) {
+    if (this.data.bookmarks[id]) delete this.data.bookmarks[id]; else this.data.bookmarks[id] = 1;
+    this.save(); return this.isBookmarked(id);
+  }
 
   // [{ key, seen, correct, accuracy }] sorted by key
   topicStats() {

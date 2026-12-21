@@ -1,10 +1,12 @@
 import { Store } from "./lib/store.js";
 import { Auth } from "./lib/auth.js";
 import { signin } from "./views/signin.js";
+import { Access } from "./lib/access.js";
+import { upgrade } from "./views/upgrade.js";
 import { loadStates } from "./data.js";
 import { h } from "./dom.js";
 import { home, onboarding, settings, progress } from "./views/main.js";
-import { practiceHub, topicQuiz, drillQuiz, lawHome, lawQuiz, calcHome, calcQuiz, flashcards } from "./views/practice.js";
+import { practiceHub, topicQuiz, drillQuiz, lawHome, lawQuiz, calcHome, calcQuiz, flashcards, mistakesQuiz, bookmarksHome, bookmarksQuiz } from "./views/practice.js";
 import { mockHome, mockRun, mockResult } from "./views/mock.js";
 
 const view = document.getElementById("view");
@@ -13,6 +15,7 @@ const tabs = document.getElementById("tabs");
 // [pattern, view, active tab (null hides the tab bar)]
 const ROUTES = [
   [/^\/signin$/, signin, null],
+  [/^\/upgrade$/, upgrade, null],
   [/^\/$/, home, "home"],
   [/^\/onboarding(?:\/([A-Z]{2}))?$/, onboarding, null],
   [/^\/practice$/, practiceHub, "practice"],
@@ -23,6 +26,9 @@ const ROUTES = [
   [/^\/calc\/(\w+)\/(\w+)$/, calcQuiz, "practice"],
   [/^\/law$/, lawHome, "practice"],
   [/^\/law\/quiz(?:\/([\w-]+))?$/, lawQuiz, "practice"],
+  [/^\/mistakes$/, mistakesQuiz, "practice"],
+  [/^\/bookmarks$/, bookmarksHome, "practice"],
+  [/^\/bookmarks\/quiz$/, bookmarksQuiz, "practice"],
   [/^\/mock$/, mockHome, "mock"],
   [/^\/mock\/run$/, mockRun, null],
   [/^\/mock\/result\/([\w-]+)$/, mockResult, "mock"],
@@ -56,12 +62,17 @@ const ctx = {
   store: new Store(window.localStorage),
   auth: new Auth(window.localStorage, window.fetch.bind(window)),
   states: {},
+  access: null,
   get cfg() { return this.states[this.store.state] || null; },
   keys: null,      // keyboard handler of the current view
   cleanup: null,   // called when the current view is left
   go(hash) { if (location.hash === hash) route(); else location.hash = hash; },
   rerender() { route(); },
 };
+
+ctx.access = new Access(window.localStorage, ctx.auth, window.fetch.bind(window));
+const syncAccess = () => { const was = ctx.access.paid; ctx.access.refresh().then(() => { if (ctx.access.paid !== was) route(); }); };
+document.addEventListener("visibilitychange", () => { if (!document.hidden && ctx.auth.signedIn) syncAccess(); });
 
 let token = 0;
 async function route() {
@@ -95,5 +106,5 @@ document.addEventListener("keydown", (e) => {
 });
 window.addEventListener("hashchange", route);
 
-loadStates().then((states) => { ctx.states = states; if (!states[ctx.store.state]) ctx.store.data.state = null; route(); })
+loadStates().then((states) => { ctx.states = states; if (!states[ctx.store.state]) ctx.store.data.state = null; route(); if (ctx.auth.signedIn) syncAccess(); })
   .catch((e) => { view.replaceChildren(h("p", { class: "loading" }, `Could not load the app data. ${e.message}`)); });
