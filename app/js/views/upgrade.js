@@ -32,7 +32,7 @@ export async function upgrade(ctx) {
   return h("div", { class: "narrow" }, back("#/", "Home"), h("h1", null, info.active ? "You have full access" : "Unlock full access"),
     status,
     info.active ? h("div", { class: "card" }, h("p", null, planLabel(info)), h("p", { class: "small muted" }, "Sign in with the same account on the iPhone app to use it there too."))
-      : h("p", { class: "muted" }, `Free includes ${FREE_DAILY} practice questions a day and mock exam ${FREE_MOCKS} for your state. A plan removes the daily limit and opens every mock exam.`),
+      : h("p", { class: "muted" }, `Free includes ${FREE_DAILY} practice questions a day and practice exam ${FREE_MOCKS} for your state. A plan removes the daily limit and opens every practice exam.`),
     info.plan === "lifetime" ? null : h("ul", { class: "list plans" }, ac.cfg.plans.filter((p) => !(info.active && p.id === info.plan && p.id === "monthly")).map((p) => {
       const url = ac.checkoutUrl(p);
       return h("li", null, h(url ? "a" : "div", { class: "row link", href: url },

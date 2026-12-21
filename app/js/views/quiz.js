@@ -136,7 +136,7 @@ export function quizView(ctx, { title, eyebrow = null, backHref, source, emptyTe
   function limit() {
     q = null; ctx.keys = null;
     mount(root, back(backHref, "Back"), n ? h("p", { class: "muted" }, `${right} of ${n} correct this session.`) : null,
-      limitCard(`The free plan includes ${FREE_DAILY} practice questions a day. Come back tomorrow, or unlock unlimited practice and every mock exam.`));
+      limitCard(`The free plan includes ${FREE_DAILY} practice questions a day. Come back tomorrow, or unlock unlimited practice and every practice exam.`));
   }
   if (!ctx.access.canAnswer(ctx.store)) { limit(); return root; }
   const first = source.next();

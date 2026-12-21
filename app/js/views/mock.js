@@ -21,7 +21,7 @@ export async function mockHome(ctx) {
   const active = st.activeMock;
   const start = (index) => {
     if (!ctx.access.canMock(index)) { ctx.go("#/upgrade"); return; }
-    if (st.activeMock && !confirm("You have a mock in progress. Starting a new one discards it.")) return;
+    if (st.activeMock && !confirm("You have a practice exam in progress. Starting a new one discards it.")) return;
     st.setActiveMock({ state: cfg.state, index, dev: st.dev, sec: 0, pos: 0, phase: "intro", remainingMs: limitMs(cfg.sections[0]), answers: {}, flags: {}, startedAt: Date.now() });
     ctx.go("#/mock/run");
   };
@@ -48,7 +48,7 @@ export async function mockHome(ctx) {
     h("p", { class: "lead muted" }, `Built like the ${cfg.exam_name}: same topic mix, question count, time limit and pass mark.`),
     active ? h("div", { class: "note" }, h("b", null, `In progress: ${active.state} practice exam ${active.index + 1}`),
       h("div", { class: "btns", style: "margin-bottom:4px" }, h("a", { class: "btn primary", href: "#/mock/run" }, "Resume"),
-        h("button", { class: "btn danger", type: "button", onclick: () => { if (confirm("Discard the mock in progress?")) { st.setActiveMock(null); ctx.rerender(); } } }, "Discard"))) : null,
+        h("button", { class: "btn danger", type: "button", onclick: () => { if (confirm("Discard the practice exam in progress?")) { st.setActiveMock(null); ctx.rerender(); } } }, "Discard"))) : null,
     feat == null ? null : h("section", { class: "card feature" },
       h("div", { class: "grow" },
         locked.length ? h("p", { class: "badge" }, "Free") : null,
@@ -66,7 +66,7 @@ export async function mockHome(ctx) {
       h("section", { class: "band" }, h("div", { class: "grow" }, h("h2", null, "Unlock every practice exam"),
         h("p", null, `A plan opens all ${cap} ${cfg.state_name} exams and takes away the daily question limit.`)),
         h("a", { class: "btn primary", href: "#/upgrade" }, "See plans"))] : null,
-    h("p", { class: "small muted" }, `${cap} mocks for ${cfg.state_name} share no knowledge${cfg.state_law?.in_exam ? " or law" : ""} question. Calculation questions are generated for each mock.`),
+    h("p", { class: "small muted" }, `${cap} mocks for ${cfg.state_name} share no knowledge${cfg.state_law?.in_exam ? " or law" : ""} question. Calculation questions are generated for each practice exam.`),
     done.length ? [h("h2", { class: "sec" }, "Past results"), h("ul", { class: "list" }, done.slice(0, 8).map((m) => linkRow(`#/mock/result/${m.id}`, `Practice exam ${m.index + 1}`,
       `${new Date(m.date).toLocaleDateString()} · ${m.sections.map((s) => `${s.correct}/${s.scored}`).join(" + ")}`, m.passed ? "Pass" : "Fail")))] : null);
 }
@@ -74,7 +74,7 @@ export async function mockHome(ctx) {
 // ---------- taking a mock ----------
 export async function mockRun(ctx) {
   const st = ctx.store; const a = st.activeMock;
-  if (!a || !ctx.states[a.state]) return h("div", null, h("h1", null, "No mock in progress"), h("p", null, h("a", { class: "btn primary", href: "#/mock" }, "Choose a mock")));
+  if (!a || !ctx.states[a.state]) return h("div", null, h("h1", null, "No practice exam in progress"), h("p", null, h("a", { class: "btn primary", href: "#/mock" }, "Choose a practice exam")));
   const exam = (await builderFor(ctx, a.state, a.dev)).build(a.index);
   const root = h("div"); let timer = null, lastTick = 0, showGrid = false, timeUp = false;
   const save = () => st.setActiveMock(a);
@@ -103,16 +103,16 @@ export async function mockRun(ctx) {
     const s = sec(); const many = exam.sections.length > 1;
     const begin = () => { a.phase = "run"; save(); run(); };
     ctx.keys = (e) => { if (e.key === "Enter") { e.preventDefault(); begin(); } };
-    mount(root, a.sec === 0 ? back("#/mock", "Mock exams") : null,
+    mount(root, a.sec === 0 ? back("#/mock", "Practice exams") : null,
       timeUp ? h("p", { class: "note" }, "Time is up for the previous section. Your answers were saved.") : a.sec > 0 ? h("p", { class: "note" }, "Section submitted. You cannot go back to it.") : null,
-      h("p", { class: "eyebrow" }, `${a.state} mock ${a.index + 1}` + (many ? ` · Section ${a.sec + 1} of ${exam.sections.length}` : "")),
+      h("p", { class: "eyebrow" }, `${a.state} practice exam ${a.index + 1}` + (many ? ` · Section ${a.sec + 1} of ${exam.sections.length}` : "")),
       h("h1", null, s.title),
       h("dl", { class: "facts card" },
         h("div", null, h("dt", null, "Questions"), h("dd", null, `${s.items_total}` + (s.items_total !== s.items_scored ? ` (${s.items_scored} scored, ${s.items_total - s.items_scored} unscored and not marked)` : ""))),
         h("div", null, h("dt", null, "Time limit"), h("dd", null, s.time_limit_min != null ? `${s.time_limit_min} minutes` : "Not published; this section is untimed")),
         h("div", null, h("dt", null, "Pass mark"), h("dd", null, `${s.pass_mark} of ${s.items_scored} correct`))),
       h("p", { class: "muted small" }, "Answers are not shown until the end. You can flag questions and come back to them. The timer runs only while this page is open."),
-      s.rows_reused.length ? h("p", { class: "note" }, "This mock is past the non-repeating set, so some questions repeat from earlier mocks.") : null,
+      s.rows_reused.length ? h("p", { class: "note" }, "This practice exam is past the non-repeating set, so some questions repeat from earlier practice exams.") : null,
       h("div", { class: "btns" }, h("button", { class: "btn primary block", type: "button", onclick: begin }, a.sec === 0 ? "Begin" : "Begin next section")));
     window.scrollTo(0, 0);
   }
@@ -142,7 +142,7 @@ export async function mockRun(ctx) {
       const item = items[a.pos]; const q = toQ(item); const answered = items.filter((x) => a.answers[x.id]).length;
       const lastSec = exam.sections.length <= a.sec + 1;
       mount(root,
-        h("div", { class: "mockbar" }, h("div", null, h("div", { class: "small muted" }, exam.sections.length > 1 ? s.title : `${a.state} mock ${a.index + 1}`),
+        h("div", { class: "mockbar" }, h("div", null, h("div", { class: "small muted" }, exam.sections.length > 1 ? s.title : `${a.state} practice exam ${a.index + 1}`),
           h("b", { class: "num" }, `Question ${a.pos + 1} of ${items.length}`)), timerEl),
         h("div", { class: "mocklayout" },
           h("div", { class: "mockmain" },
@@ -179,15 +179,15 @@ export async function mockRun(ctx) {
 // ---------- results ----------
 export async function mockResult(ctx, id) {
   const m = ctx.store.mocks.find((x) => x.id === id);
-  if (!m || !ctx.states[m.state]) return h("div", null, h("h1", null, "Result not found"), h("p", null, h("a", { class: "btn", href: "#/mock" }, "Mock exams")));
+  if (!m || !ctx.states[m.state]) return h("div", null, h("h1", null, "Result not found"), h("p", null, h("a", { class: "btn", href: "#/mock" }, "Practice exams")));
   const exam = (await builderFor(ctx, m.state, m.dev)).build(m.index);
   const cfg = ctx.states[m.state]; const multi = exam.sections.length > 1;
   const all = exam.sections.flatMap((s) => s.items.map((q) => ({ q, s })));
   const wrong = all.filter(({ q }) => m.answers[q.id] !== q.correct);
   const unscored = all.filter(({ q }) => !q.scored).length;
   const rule = { each_section: "You must pass each section.", total: "Pass or fail is decided on the combined score.", single_section: "" }[exam.pass_rule] ?? "";
-  return h("div", null, back("#/mock", "Mock exams"),
-    h("p", { class: "eyebrow" }, `${m.state} mock ${m.index + 1} · ${new Date(m.date).toLocaleDateString()}`),
+  return h("div", null, back("#/mock", "Practice exams"),
+    h("p", { class: "eyebrow" }, `${m.state} practice exam ${m.index + 1} · ${new Date(m.date).toLocaleDateString()}`),
     h("div", { class: `card result ${m.passed ? "pass" : "fail"}` }, h("p", { class: "big" }, m.passed ? "Pass" : "Fail"),
       h("p", { class: "num" }, m.sections.map((s) => `${multi ? s.title + ": " : ""}${s.correct} of ${s.scored} (${s.percent}%)`).join(" · ")),
       h("p", { class: "small muted" }, `Time used: ${Math.max(1, Math.round(m.durationMs / 60000))} min. ${rule}`)),
@@ -211,5 +211,5 @@ export async function mockResult(ctx, id) {
           mine ? null : h("p", { class: "verdict bad" }, "Not answered"), h("div", { class: "feedback" }, explain(v)),
           itemTools(ctx, q.source === "generators" ? null : q.id, { state: m.state })));
     })) : h("p", { class: "muted" }, "Nothing missed."))),
-    h("div", { class: "btns" }, h("a", { class: "btn primary", href: "#/mock" }, "Mock exams"), h("a", { class: "btn", href: "#/progress" }, "Progress")));
+    h("div", { class: "btns" }, h("a", { class: "btn primary", href: "#/mock" }, "Practice exams"), h("a", { class: "btn", href: "#/progress" }, "Progress")));
 }

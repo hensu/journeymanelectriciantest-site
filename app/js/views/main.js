@@ -77,7 +77,7 @@ export async function onboarding(ctx, code) {
     first ? h("div", { class: "brand" }, h("img", { src: "icon.svg", alt: "" }), h("div", null, h("b", null, "Journeyman Electrician Test"), h("span", null, "Exam prep and practice tests")))
       : back("#/settings", "Settings"),
     h("h1", null, first ? "Which state are you testing in?" : "Change state"),
-    h("p", { class: "muted" }, "Questions, mock exams and state law follow your state's exam and code edition. You can change this later in Settings."),
+    h("p", { class: "muted" }, "Questions, practice exams and state law follow your state's exam and code edition. You can change this later in Settings."),
     h("ul", { class: "list" }, STATE_CODES.map((c) => ctx.states[c]).map((cfg) =>
       linkRow(`#/onboarding/${cfg.state}`, cfg.state_name, examShape(cfg), cfg.state === ctx.store.state ? "Current" : null))));
 }
@@ -183,10 +183,10 @@ export async function progress(ctx) {
         weak.length ? [h("p", { class: "muted" }, weak.length === 1 ? "Your weakest topic." : `Your ${["two", "three"][weak.length - 2]} weakest topics.`),
           h("div", { class: "next" }, weak.map((t) => h("a", { href: practiceHref(t.key) }, h("span", null, topicLabel(ctx, t.key)), h("span", { class: "num" }, `${pct(t.correct, t.seen)}% ›`))))]
           : h("p", { class: "muted" }, `Nothing yet. A topic shows here once you have answered at least ${WEAK_MIN_ATTEMPTS} questions in it and are under ${Math.round(WEAK_BELOW * 100)}%.`))),
-    h("h2", { class: "sec" }, "Mock history"),
-    st.mocks.length ? h("ul", { class: "list" }, st.mocks.map((m) => linkRow(`#/mock/result/${m.id}`, `${m.state} mock ${m.index + 1}`,
+    h("h2", { class: "sec" }, "Practice exam history"),
+    st.mocks.length ? h("ul", { class: "list" }, st.mocks.map((m) => linkRow(`#/mock/result/${m.id}`, `${m.state} practice exam ${m.index + 1}`,
       `${dateText(m.date)} · ${m.sections.map((s) => `${s.correct}/${s.scored}`).join(" + ")}`, m.passed ? "Pass" : "Fail")))
-      : h("p", { class: "muted" }, "No mock exams finished yet."));
+      : h("p", { class: "muted" }, "No practice exams finished yet."));
 }
 
 // ---------- settings ----------
@@ -200,7 +200,7 @@ export async function settings(ctx) {
     h("details", { class: "card" }, h("summary", { style: "cursor:pointer;font-weight:600;min-height:28px" }, `${cfg.state_name} exam details`), examFacts(cfg)),
     st.dev ? [h("h2", null, "Developer"), h("div", { class: "card" },
       h("label", { class: "field" }, h("input", { type: "checkbox", checked: true, onchange: () => { st.setDev(false); ctx.rerender(); } }), "Show needs-review items"),
-      h("p", { class: "small muted" }, "Items flagged for expert review are included everywhere, in practice and in mocks. Turn off for normal use."))] : null,
+      h("p", { class: "small muted" }, "Items flagged for expert review are included everywhere, in practice and in practice exams. Turn off for normal use."))] : null,
     h("h2", null, "Account"),
     h("div", { class: "card" }, h("p", { class: "small" }, ctx.auth.user && ctx.auth.user.email ? `Signed in as ${ctx.auth.user.email}` : "Signed in"),
       ctx.access.enforced ? h("p", { class: "small" }, planLabel(ctx.access.info), " · ", h("a", { class: "strong", href: "#/upgrade" }, ctx.access.paid ? "Plans" : "Upgrade"),
@@ -214,7 +214,7 @@ export async function settings(ctx) {
         } }, "Delete account"))),
     h("h2", null, "Progress"),
     h("div", { class: "card" }, h("p", { class: "small muted" }, "Progress is saved only in this browser, on this device. It is not sent to our servers."),
-      h("button", { class: "btn danger", type: "button", onclick: () => { if (confirm("Erase all progress, flashcard boxes and mock history on this device? Your bookmarks are kept.")) { st.reset(); ctx.rerender(); } } }, "Reset progress")),
+      h("button", { class: "btn danger", type: "button", onclick: () => { if (confirm("Erase all progress, flashcard boxes and practice exam history on this device? Your bookmarks are kept.")) { st.reset(); ctx.rerender(); } } }, "Reset progress")),
     h("h2", null, "About"),
     h("div", { class: "card" }, h("h3", null, APP_NAME),
       h("p", { class: "small" }, "All questions, drills, flashcards and explanations are original. Code references are citations only; look up the section in your own code book."),
