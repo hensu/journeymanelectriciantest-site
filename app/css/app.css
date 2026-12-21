@@ -217,3 +217,10 @@ body.no-tabs .actionbar { bottom: 0; padding-bottom: calc(10px + env(safe-area-i
 details.card > summary { display: flex; align-items: center; min-height: 44px !important; }
 details.card > summary::before { content: "+"; width: 1.2em; font-weight: 700; color: var(--accent-text); }
 details.card[open] > summary::before { content: "–"; }
+
+/* sign-in */
+.signin .card { display: grid; gap: 12px; }
+.signin-btn { min-height: 44px; display: flex; justify-content: center; color-scheme: light; }
+.btn.apple { background: #000; border-color: #000; color: #fff; }
+@media (prefers-color-scheme: dark) { .btn.apple { background: #fff; border-color: #fff; color: #000; } }
+.signin [role=status]:empty { display: none; }

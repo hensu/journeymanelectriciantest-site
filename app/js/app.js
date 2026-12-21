@@ -1,4 +1,6 @@
 import { Store } from "./lib/store.js";
+import { Auth } from "./lib/auth.js";
+import { signin } from "./views/signin.js";
 import { loadStates } from "./data.js";
 import { h } from "./dom.js";
 import { home, onboarding, settings, progress } from "./views/main.js";
@@ -10,6 +12,7 @@ const tabs = document.getElementById("tabs");
 
 // [pattern, view, active tab (null hides the tab bar)]
 const ROUTES = [
+  [/^\/signin$/, signin, null],
   [/^\/$/, home, "home"],
   [/^\/onboarding(?:\/([A-Z]{2}))?$/, onboarding, null],
   [/^\/practice$/, practiceHub, "practice"],
@@ -45,12 +48,13 @@ function svgIcon(d) {
 function renderTabs(active) {
   document.body.classList.toggle("no-tabs", !active);
   tabs.hidden = !active;
-  tabs.replaceChildren(h("a", { class: "navbrand", href: "#/" }, h("img", { src: "icon.svg", alt: "" }), h("span", null, h("b", null, "Kilohm"), h("small", null, "Journeyman Electrician"))), h("ul", null, TABS.map(([id, href, label]) =>
+  tabs.replaceChildren(h("a", { class: "navbrand", href: "#/" }, h("img", { src: "icon.svg", alt: "" }), h("span", null, h("b", null, "Journeyman"), h("small", null, "Electrician Test"))), h("ul", null, TABS.map(([id, href, label]) =>
     h("li", null, h("a", { href, "aria-current": id === active ? "page" : null }, svgIcon(ICONS[id]), label)))));
 }
 
 const ctx = {
   store: new Store(window.localStorage),
+  auth: new Auth(window.localStorage, window.fetch.bind(window)),
   states: {},
   get cfg() { return this.states[this.store.state] || null; },
   keys: null,      // keyboard handler of the current view
@@ -62,7 +66,8 @@ const ctx = {
 let token = 0;
 async function route() {
   const path = (location.hash || "#/").slice(1) || "/";
-  if (!ctx.cfg && !path.startsWith("/onboarding")) { location.replace("#/onboarding"); return; }
+  if (!ctx.auth.signedIn && path !== "/signin") { location.replace("#/signin"); return; }
+  if (ctx.auth.signedIn && !ctx.cfg && !path.startsWith("/onboarding") && path !== "/signin") { location.replace("#/onboarding"); return; }
   const match = ROUTES.map(([re, fn, tab]) => [re.exec(path), fn, tab]).find(([m]) => m);
   if (!match) { location.replace("#/"); return; }
   const [m, fn, tab] = match;

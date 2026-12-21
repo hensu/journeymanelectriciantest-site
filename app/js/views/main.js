@@ -61,7 +61,7 @@ export async function onboarding(ctx, code) {
       h("div", { class: "btns" }, h("button", { class: "btn primary block", type: "button", onclick: use }, `Study for ${cfg.state_name}`)));
   }
   return h("div", { class: "narrow" },
-    first ? h("div", { class: "brand" }, h("img", { src: "icon.svg", alt: "" }), h("div", null, h("b", null, "Kilohm"), h("span", null, "Journeyman Electrician exam prep")))
+    first ? h("div", { class: "brand" }, h("img", { src: "icon.svg", alt: "" }), h("div", null, h("b", null, "Journeyman Electrician Test"), h("span", null, "Exam prep and practice tests")))
       : back("#/settings", "Settings"),
     h("h1", null, first ? "Which state are you testing in?" : "Change state"),
     h("p", { class: "muted" }, "Questions, mock exams and state law follow your state's exam and code edition. You can change this later in Settings."),
@@ -77,7 +77,7 @@ export async function home(ctx) {
   const active = st.activeMock;
   const last = st.mocks.find((m) => m.state === cfg.state);
   return h("div", null,
-    h("div", { class: "brand" }, h("img", { src: "icon.svg", alt: "" }), h("div", null, h("b", null, "Kilohm"), h("span", null, "Journeyman Electrician exam prep"))),
+    h("div", { class: "brand" }, h("img", { src: "icon.svg", alt: "" }), h("div", null, h("b", null, "Journeyman Electrician Test"), h("span", null, "Exam prep and practice tests"))),
     h("div", { class: "cols" }, h("div", null,
     h("div", { class: "card" }, h("p", { class: "eyebrow" }, cfg.state_name), h("h3", null, cfg.exam_name),
       h("p", { class: "muted small" }, `${cfg.exam_provider} · ${examShape(cfg)}`),
@@ -139,8 +139,17 @@ export async function settings(ctx) {
     st.dev ? [h("h2", null, "Developer"), h("div", { class: "card" },
       h("label", { class: "field" }, h("input", { type: "checkbox", checked: true, onchange: () => { st.setDev(false); ctx.rerender(); } }), "Show needs-review items"),
       h("p", { class: "small muted" }, "Items flagged for expert review are included everywhere, in practice and in mocks. Turn off for normal use."))] : null,
+    h("h2", null, "Account"),
+    h("div", { class: "card" }, h("p", { class: "small" }, ctx.auth.user && ctx.auth.user.email ? `Signed in as ${ctx.auth.user.email}` : "Signed in"),
+      h("div", { class: "btns" },
+        h("button", { class: "btn", type: "button", onclick: async () => { await ctx.auth.signOut(); ctx.go("#/signin"); } }, "Sign out"),
+        h("button", { class: "btn danger", type: "button", onclick: async (e) => {
+          if (!confirm("Delete your account? This removes your account and email from our records and cannot be undone.")) return;
+          e.target.disabled = true;
+          try { await ctx.auth.deleteAccount(); ctx.go("#/signin"); } catch (err) { e.target.disabled = false; alert(`Could not delete the account. ${err.message}`); }
+        } }, "Delete account"))),
     h("h2", null, "Progress"),
-    h("div", { class: "card" }, h("p", { class: "small muted" }, "Progress is saved only in this browser, on this device. Nothing is sent anywhere."),
+    h("div", { class: "card" }, h("p", { class: "small muted" }, "Progress is saved only in this browser, on this device. It is not sent to our servers."),
       h("button", { class: "btn danger", type: "button", onclick: () => { if (confirm("Erase all progress, flashcard boxes and mock history on this device?")) { st.reset(); ctx.rerender(); } } }, "Reset progress")),
     h("h2", null, "About"),
     h("div", { class: "card" }, h("h3", null, APP_NAME),

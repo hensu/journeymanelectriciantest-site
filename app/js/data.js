@@ -33,7 +33,7 @@ export async function loadLawVisible(ctx) {
 }
 
 export const DISCLAIMER = "NEC® and National Electrical Code® are registered trademarks of the National Fire Protection Association, Inc. (NFPA®). This app is not affiliated with, endorsed by, or sponsored by NFPA.";
-export const APP_NAME = "Kilohm: Journeyman Electrician";
+export const APP_NAME = "Journeyman Electrician Test";
 export const VERSION = "1.0.0";
 export const OPTIONAL_LABEL = "Optional study (not on your exam)";
 
