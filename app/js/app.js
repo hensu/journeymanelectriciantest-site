@@ -42,7 +42,7 @@ const ICONS = {
   progress: "M5 20V11M12 20V4.5M19 20v-6",
   settings: "M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5",
 };
-const TABS = [["home", "#/", "Study"], ["mock", "#/mock", "Practice exams"], ["progress", "#/progress", "Progress"], ["settings", "#/settings", "Settings"]];
+const TABS = [["home", "#/", "Study"], ["mock", "#/mock", "Mock exams"], ["progress", "#/progress", "Progress"], ["settings", "#/settings", "Settings"]];
 
 // One nav element: a bottom tab bar on phones, a top bar (logo, tabs, state pill) on wide screens.
 function renderTabs(active) {
