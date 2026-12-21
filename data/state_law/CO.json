@@ -1,0 +1,936 @@
+{
+ "schema": "../schemas/state_law.schema.json",
+ "state": "CO",
+ "state_name": "Colorado",
+ "title": "Colorado Electrical Practice Act, C.R.S. 12-115 (optional study; not on the PSI journeyman exam)",
+ "status": "optional study",
+ "optional_study": true,
+ "sources": [
+  {
+   "url": "https://colorado.public.law/statutes/crs_12-115-110",
+   "accessed": "2026-12-14"
+  },
+  {
+   "url": "https://colorado.public.law/statutes/crs_12-115-103",
+   "accessed": "2026-12-14"
+  },
+  {
+   "url": "https://colorado.public.law/statutes/crs_12-115-120",
+   "accessed": "2026-12-14"
+  },
+  {
+   "url": "https://dpo.colorado.gov/Electrical/CE",
+   "accessed": "2026-12-14"
+  }
+ ],
+ "count": 30,
+ "by_category": {
+  "qualification": 9,
+  "definitions": 7,
+  "renewal": 7,
+  "permits": 7
+ },
+ "needs_review": 0,
+ "items": [
+  {
+   "id": "L-CO-001",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "A Colorado journeyman electrician applicant needs at least how many years of apprenticeship or practical experience?",
+   "options": {
+    "A": "Eight years",
+    "B": "Three years",
+    "C": "Two years",
+    "D": "Four years"
+   },
+   "correct": "D",
+   "explanation": "Journeyman applicants need four years of apprenticeship or practical experience.",
+   "legal_ref": "C.R.S. 12-115-110(2)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-002",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "Of the four years required for a Colorado journeyman license, at least how many must be commercial, industrial, or substantially similar work?",
+   "options": {
+    "A": "Two years",
+    "B": "None",
+    "C": "One year",
+    "D": "Three years"
+   },
+   "correct": "A",
+   "explanation": "At least two years must be commercial, industrial, or similar.",
+   "legal_ref": "C.R.S. 12-115-110(2)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-003",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "During the last four years of experience, a Colorado journeyman applicant must complete at least how many hours of training in safety, the NEC, and other board-required topics?",
+   "options": {
+    "A": "144 hours",
+    "B": "576 hours",
+    "C": "200 hours",
+    "D": "288 hours"
+   },
+   "correct": "D",
+   "explanation": "288 training hours are required.",
+   "legal_ref": "C.R.S. 12-115-110(2)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-004",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "A graduate of a board-approved trade school or community college program receives how much work experience credit toward the journeyman license?",
+   "options": {
+    "A": "None",
+    "B": "Two years",
+    "C": "One year",
+    "D": "Six months"
+   },
+   "correct": "C",
+   "explanation": "Approved program graduates (or accredited EE graduates) get one year of credit.",
+   "legal_ref": "C.R.S. 12-115-110(2)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-005",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "A Colorado residential wireman applicant needs how much accredited training or practical experience?",
+   "options": {
+    "A": "Three years in industrial work",
+    "B": "Two years in wiring one- to four-family dwellings",
+    "C": "One year in any wiring",
+    "D": "Four years in commercial work"
+   },
+   "correct": "B",
+   "explanation": "Residential wiremen need two years on one- to four-family dwellings.",
+   "legal_ref": "C.R.S. 12-115-110(3)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-006",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "A residential wireman's license must be:",
+   "options": {
+    "A": "Printed on blue paper",
+    "B": "Countersigned by a master",
+    "C": "Clearly marked as such across its face",
+    "D": "Renewed every year"
+   },
+   "correct": "C",
+   "explanation": "The license is marked \"residential wireman\" across its face.",
+   "legal_ref": "C.R.S. 12-115-110(3)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-007",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "qualification",
+   "difficulty": "hard",
+   "stem": "Which path qualifies an applicant for a Colorado master electrician license?",
+   "options": {
+    "A": "Any engineering degree with no experience",
+    "B": "One year of planning, layout, supervising, and installing beyond the journeyman experience requirement",
+    "C": "Passing the journeyman exam twice",
+    "D": "Two years as an apprentice"
+   },
+   "correct": "B",
+   "explanation": "One extra year of planning and supervising experience beyond the journeyman requirement is one listed path.",
+   "legal_ref": "C.R.S. 12-115-110(1)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-008",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "An accredited electrical engineering graduate qualifies for the master application with how much practical construction experience?",
+   "options": {
+    "A": "One year",
+    "B": "Two years",
+    "C": "Four years",
+    "D": "None"
+   },
+   "correct": "A",
+   "explanation": "EE graduates need one year of practical construction experience.",
+   "legal_ref": "C.R.S. 12-115-110(1)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-009",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "Who sets the passing score for Colorado's electrician licensing exams?",
+   "options": {
+    "A": "The utility companies",
+    "B": "The NFPA",
+    "C": "The legislature",
+    "D": "The board or its designee, to reflect minimum competency"
+   },
+   "correct": "D",
+   "explanation": "The board (or designee) conducts, grades, and sets the passing score.",
+   "legal_ref": "C.R.S. 12-115-110(4)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-010",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "definitions",
+   "difficulty": "medium",
+   "stem": "In Colorado, \"direct supervision\" of an apprentice means the supervising licensee is:",
+   "options": {
+    "A": "On site once per day",
+    "B": "Within line of sight at all times",
+    "C": "Reachable by phone",
+    "D": "Physically present at the same physical address where the apprentice is working"
+   },
+   "correct": "D",
+   "explanation": "Direct supervision requires presence at the same physical address.",
+   "legal_ref": "C.R.S. 12-115-103(2.5)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-011",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "definitions",
+   "difficulty": "medium",
+   "stem": "A Colorado apprentice works in the employment of a registered electrical contractor under the direct supervision of:",
+   "options": {
+    "A": "A licensed master electrician, journeyman electrician, or residential wireman",
+    "B": "A professional engineer",
+    "C": "A building inspector",
+    "D": "Any contractor's employee"
+   },
+   "correct": "A",
+   "explanation": "Apprentices are supervised by a licensed master, journeyman, or residential wireman.",
+   "legal_ref": "C.R.S. 12-115-103(1)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-012",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "definitions",
+   "difficulty": "medium",
+   "stem": "Colorado defines \"electrical work\" as:",
+   "options": {
+    "A": "Any work near electricity",
+    "B": "Only new construction wiring",
+    "C": "Wiring for, installing, and repairing electrical apparatus and equipment for electric light, heat, and power",
+    "D": "Only service work"
+   },
+   "correct": "C",
+   "explanation": "Electrical work covers wiring, installing, and repairing for light, heat, and power.",
+   "legal_ref": "C.R.S. 12-115-103(5)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-013",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "definitions",
+   "difficulty": "hard",
+   "stem": "Under Colorado law, \"electric light, heat, and power\" includes power from:",
+   "options": {
+    "A": "The inverter output circuit of a PV system or similar renewable source",
+    "B": "Only generators over 100 kW",
+    "C": "Only battery systems under 50 V",
+    "D": "Only the electric utility"
+   },
+   "correct": "A",
+   "explanation": "The definition covers utility power and equivalent PV, DC lighting, renewable, and EV charging circuits.",
+   "legal_ref": "C.R.S. 12-115-103(3)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-014",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "definitions",
+   "difficulty": "medium",
+   "stem": "A licensed professional engineer who only plans or designs electrical installations is:",
+   "options": {
+    "A": "Required to hold a master license",
+    "B": "Required to register as an electrical contractor",
+    "C": "Not classed as an electrical contractor",
+    "D": "Required to hold a journeyman license"
+   },
+   "correct": "C",
+   "explanation": "Engineers who plan or design are not electrical contractors.",
+   "legal_ref": "C.R.S. 12-115-103(4)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-015",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "definitions",
+   "difficulty": "medium",
+   "stem": "By definition, a Colorado master electrician has the qualifications to:",
+   "options": {
+    "A": "Only inspect wiring",
+    "B": "Only design utility systems",
+    "C": "Only install wiring under supervision",
+    "D": "Plan, lay out, and supervise installation and repair of wiring"
+   },
+   "correct": "D",
+   "explanation": "Masters plan, lay out, and supervise.",
+   "legal_ref": "C.R.S. 12-115-103(7)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-016",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "definitions",
+   "difficulty": "medium",
+   "stem": "By definition, a Colorado journeyman electrician has the qualifications to:",
+   "options": {
+    "A": "Register as an electrical contractor",
+    "B": "Plan and lay out installations for others",
+    "C": "Approve inspections",
+    "D": "Wire for, install, and repair electrical apparatus and equipment per standard rules"
+   },
+   "correct": "D",
+   "explanation": "Journeymen wire for, install, and repair per standard rules.",
+   "legal_ref": "C.R.S. 12-115-103(6)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-017",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "renewal",
+   "difficulty": "easy",
+   "stem": "How many hours of continuing education must a Colorado journeyman complete between renewals?",
+   "options": {
+    "A": "24 hours",
+    "B": "16 hours",
+    "C": "32 hours",
+    "D": "12 hours"
+   },
+   "correct": "A",
+   "explanation": "24 CE hours are required per license period.",
+   "legal_ref": "C.R.S. 12-115-110(4)(d)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-018",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "Colorado electrician license periods for CE purposes last:",
+   "options": {
+    "A": "Four years",
+    "B": "Two years",
+    "C": "Three years",
+    "D": "One year"
+   },
+   "correct": "C",
+   "explanation": "The CE requirement applies to each three-year license period.",
+   "legal_ref": "DPO Electrical CE page",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-019",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "The 24-hour CE requirement does NOT apply to:",
+   "options": {
+    "A": "Licensees with no violations",
+    "B": "The first renewal of a license issued after passing the licensing exam",
+    "C": "Any renewal after age 60",
+    "D": "Masters"
+   },
+   "correct": "B",
+   "explanation": "The first renewal after licensure by exam is exempt.",
+   "legal_ref": "C.R.S. 12-115-110(4)(d)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-020",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "At least how many Colorado CE hours must cover National Electrical Code changes?",
+   "options": {
+    "A": "2 hours",
+    "B": "4 hours",
+    "C": "12 hours",
+    "D": "8 hours"
+   },
+   "correct": "B",
+   "explanation": "At least four hours must be in NEC changes.",
+   "legal_ref": "DPO Electrical CE page",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-021",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "What is the most Colorado CE hours that may be credited in the safety competency?",
+   "options": {
+    "A": "4 hours",
+    "B": "8 hours",
+    "C": "No limit",
+    "D": "12 hours"
+   },
+   "correct": "A",
+   "explanation": "No more than four safety hours count.",
+   "legal_ref": "DPO Electrical CE page",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-022",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "How long must Colorado licensees keep their own CE records?",
+   "options": {
+    "A": "At least seven years",
+    "B": "Until the next renewal",
+    "C": "One year",
+    "D": "Three years"
+   },
+   "correct": "A",
+   "explanation": "Records are kept at least seven years.",
+   "legal_ref": "DPO Electrical CE page",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-023",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "A licensee holding multiple Colorado electrical licenses completes CE for:",
+   "options": {
+    "A": "The lowest license held",
+    "B": "The most advanced license held",
+    "C": "None of them",
+    "D": "Each license separately"
+   },
+   "correct": "B",
+   "explanation": "CE for the most advanced license satisfies all lesser licenses.",
+   "legal_ref": "DPO Electrical CE page",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-024",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "permits",
+   "difficulty": "medium",
+   "stem": "Who may apply for a Colorado electrical permit?",
+   "options": {
+    "A": "Any apprentice",
+    "B": "Any homeowner's friend",
+    "C": "Any supplier",
+    "D": "Only a qualified applicant"
+   },
+   "correct": "D",
+   "explanation": "Only a qualified applicant may apply.",
+   "legal_ref": "C.R.S. 12-115-120(1)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-025",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "permits",
+   "difficulty": "hard",
+   "stem": "A licensed master electrician who is not a registered electrical contractor and works as an independent contractor for another business:",
+   "options": {
+    "A": "May apply for any permit",
+    "B": "May apply only for residential permits",
+    "C": "May not apply for a permit",
+    "D": "May apply after 1 year"
+   },
+   "correct": "C",
+   "explanation": "Such a master may not apply for a permit.",
+   "legal_ref": "C.R.S. 12-115-120(1)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-026",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "permits",
+   "difficulty": "medium",
+   "stem": "Without proof of final approval, a utility may provide service in an emergency situation for at most:",
+   "options": {
+    "A": "90 days",
+    "B": "Seven days or until the inspection is made",
+    "C": "30 days",
+    "D": "24 hours"
+   },
+   "correct": "B",
+   "explanation": "Emergency service is limited to seven days or until inspection.",
+   "legal_ref": "C.R.S. 12-115-120(1)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-027",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "permits",
+   "difficulty": "medium",
+   "stem": "A state electrical inspector must inspect work subject to state inspection within how many working days after receiving the inspection request?",
+   "options": {
+    "A": "Five working days",
+    "B": "Three working days",
+    "C": "One working day",
+    "D": "Ten working days"
+   },
+   "correct": "B",
+   "explanation": "Inspection is due within three working days.",
+   "legal_ref": "C.R.S. 12-115-120(2)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-028",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "permits",
+   "difficulty": "medium",
+   "stem": "When must the person making a Colorado installation apply for a permit and pay the fee?",
+   "options": {
+    "A": "After the final inspection",
+    "B": "Within 30 days of starting",
+    "C": "Before beginning the electrical installation",
+    "D": "Only if the owner asks"
+   },
+   "correct": "C",
+   "explanation": "The permit is obtained before commencement.",
+   "legal_ref": "C.R.S. 12-115-120(2)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-029",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "permits",
+   "difficulty": "medium",
+   "stem": "A manufactured or mobile home owner must have the electrical installation inspected:",
+   "options": {
+    "A": "Within one year of occupancy",
+    "B": "Before obtaining electric service",
+    "C": "Never",
+    "D": "Only if sold"
+   },
+   "correct": "B",
+   "explanation": "Inspection comes before electric service.",
+   "legal_ref": "C.R.S. 12-115-120(2)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CO-030",
+   "type": "state_law",
+   "state_scope": [
+    "CO"
+   ],
+   "category": "permits",
+   "difficulty": "medium",
+   "stem": "When a Colorado inspector approves work meeting NEC minimum standards, the inspector issues:",
+   "options": {
+    "A": "A certificate of approval",
+    "B": "A stop-work order",
+    "C": "A new license",
+    "D": "A permit extension"
+   },
+   "correct": "A",
+   "explanation": "Approved work receives a certificate of approval.",
+   "legal_ref": "C.R.S. 12-115-120(3)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  }
+ ]
+}

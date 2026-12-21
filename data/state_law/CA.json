@@ -1,0 +1,932 @@
+{
+ "schema": "../schemas/state_law.schema.json",
+ "state": "CA",
+ "state_name": "California",
+ "title": "California electrician certification law (Labor Code 108-108.5; 8 CCR 290-296) (optional study; not on the exam)",
+ "status": "optional study",
+ "optional_study": true,
+ "sources": [
+  {
+   "url": "https://www.dir.ca.gov/dlse/ECU/ECU_FAQ.htm",
+   "accessed": "2026-12-14"
+  },
+  {
+   "url": "https://www.dir.ca.gov/t8/291_5.html",
+   "accessed": "2026-12-14"
+  },
+  {
+   "url": "https://dir.ca.gov/dlse/ECU/DIR-ECU_Candidate-Information-Bulletin.pdf",
+   "accessed": "2026-12-14"
+  }
+ ],
+ "count": 30,
+ "by_category": {
+  "certification": 9,
+  "trainee": 3,
+  "exam": 8,
+  "renewal": 10
+ },
+ "needs_review": 0,
+ "items": [
+  {
+   "id": "L-CA-001",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "certification",
+   "difficulty": "medium",
+   "stem": "In California, state electrician certification is required for persons who work as electricians for which type of contractor?",
+   "options": {
+    "A": "Any general contractor",
+    "B": "C-45 sign contractors only",
+    "C": "C-10 electrical contractors",
+    "D": "C-7 low voltage contractors only"
+   },
+   "correct": "C",
+   "explanation": "Certification is required for electricians working for C-10 licensed contractors.",
+   "legal_ref": "Cal. Labor Code 108.2",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-002",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "certification",
+   "difficulty": "medium",
+   "stem": "California's electrician certification law does not apply to electrical connections under:",
+   "options": {
+    "A": "50 volt-amperes",
+    "B": "100 volt-amperes",
+    "C": "1,000 volt-amperes",
+    "D": "500 volt-amperes"
+   },
+   "correct": "B",
+   "explanation": "Connections under 100 VA are outside the certification requirement.",
+   "legal_ref": "Cal. Labor Code 108",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-003",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "certification",
+   "difficulty": "medium",
+   "stem": "Must electricians working within the scope of a C-7 low-voltage license be state certified?",
+   "options": {
+    "A": "Yes, always",
+    "B": "Only above 50 V",
+    "C": "Only on commercial jobs",
+    "D": "No, if the work is within the C-7 scope"
+   },
+   "correct": "D",
+   "explanation": "Work within the C-7 or C-45 scope does not require certification.",
+   "legal_ref": "Cal. Labor Code 108.2",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-004",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "certification",
+   "difficulty": "medium",
+   "stem": "Which person may do electrical work for a C-10 contractor without separate state electrician certification?",
+   "options": {
+    "A": "Any foreman",
+    "B": "The qualifying person for that C-10 license",
+    "C": "Any officer of the company",
+    "D": "Any partner"
+   },
+   "correct": "B",
+   "explanation": "Only the C-10 qualifying person is exempt from certification for that contractor.",
+   "legal_ref": "Cal. Labor Code 108.2(g)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-005",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "certification",
+   "difficulty": "medium",
+   "stem": "An electrician moving to California from another state who will work for a C-10 contractor:",
+   "options": {
+    "A": "Must be certified before starting work; there is no grace period",
+    "B": "Has a 90-day grace period",
+    "C": "Can work on one job without certification",
+    "D": "Needs only a temporary permit"
+   },
+   "correct": "A",
+   "explanation": "Out-of-state electricians must be certified first.",
+   "legal_ref": "DLSE ECU FAQ",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-006",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "certification",
+   "difficulty": "medium",
+   "stem": "How many California electrician certification classifications (with exams) are there?",
+   "options": {
+    "A": "Two",
+    "B": "Seven",
+    "C": "Five",
+    "D": "Three"
+   },
+   "correct": "C",
+   "explanation": "General, Residential, Fire/Life Safety, Voice-Data-Video, and Non-residential Lighting.",
+   "legal_ref": "DLSE ECU FAQ",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-007",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "certification",
+   "difficulty": "medium",
+   "stem": "A foreman for a C-10 contractor who sometimes works with the tools:",
+   "options": {
+    "A": "Needs only a trainee card",
+    "B": "Must be certified",
+    "C": "Needs a C-10 license instead",
+    "D": "Is exempt as a supervisor"
+   },
+   "correct": "B",
+   "explanation": "Foremen who perform the work must be certified.",
+   "legal_ref": "DLSE ECU FAQ",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-008",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "certification",
+   "difficulty": "medium",
+   "stem": "Does an in-house electrician employed by a school district (not a C-10 contractor) need state certification under this program?",
+   "options": {
+    "A": "Only if over 240 V",
+    "B": "Only for new construction",
+    "C": "Yes, always",
+    "D": "No; only employees of C-10 licensed contractors"
+   },
+   "correct": "D",
+   "explanation": "The requirement applies to employees of C-10 contractors.",
+   "legal_ref": "DLSE ECU FAQ",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-009",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "certification",
+   "difficulty": "medium",
+   "stem": "A worker who lacks enough experience hours to take the certification exam must:",
+   "options": {
+    "A": "Register as an electrician trainee with proof of enrollment in a state-approved school",
+    "B": "Obtain a C-10 license",
+    "C": "Wait until the hours are earned and work uncertified",
+    "D": "Take the exam anyway"
+   },
+   "correct": "A",
+   "explanation": "Trainees register with proof of enrollment in an approved school.",
+   "legal_ref": "DLSE ECU FAQ",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-010",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "trainee",
+   "difficulty": "medium",
+   "stem": "A California electrician trainee may work only under:",
+   "options": {
+    "A": "No supervision after 6 months",
+    "B": "Supervision of any coworker",
+    "C": "Constant supervision of a certified electrician",
+    "D": "Remote supervision by phone"
+   },
+   "correct": "C",
+   "explanation": "Trainees work under constant supervision of a certified electrician.",
+   "legal_ref": "DLSE ECU FAQ",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-011",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "trainee",
+   "difficulty": "medium",
+   "stem": "How often must an electrician trainee registration be renewed?",
+   "options": {
+    "A": "Every year",
+    "B": "Every 6 months",
+    "C": "Every 3 years",
+    "D": "Every 2 years"
+   },
+   "correct": "A",
+   "explanation": "Trainee cards are renewed annually with proof of school enrollment or completion.",
+   "legal_ref": "DLSE ECU FAQ",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-012",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "trainee",
+   "difficulty": "medium",
+   "stem": "If a trainee withdraws from the approved school, the trainee's status becomes:",
+   "options": {
+    "A": "Active for one more year",
+    "B": "Inactive, and they may not legally work under a C-10 contractor",
+    "C": "Unchanged",
+    "D": "Certified"
+   },
+   "correct": "B",
+   "explanation": "Withdrawal makes the registration inactive.",
+   "legal_ref": "DLSE ECU FAQ",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-013",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "exam",
+   "difficulty": "medium",
+   "stem": "What minimum score is required to pass the California certification exam?",
+   "options": {
+    "A": "65%",
+    "B": "70%",
+    "C": "80%",
+    "D": "75%"
+   },
+   "correct": "B",
+   "explanation": "A 70% score is required.",
+   "legal_ref": "DIR ECU Candidate Information Bulletin",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-014",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "exam",
+   "difficulty": "medium",
+   "stem": "After failing the California certification exam, how long must a candidate wait to retest?",
+   "options": {
+    "A": "30 days",
+    "B": "60 days",
+    "C": "90 days",
+    "D": "1 year"
+   },
+   "correct": "B",
+   "explanation": "There is a 60-day waiting period before retesting.",
+   "legal_ref": "DIR ECU Candidate Information Bulletin",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-015",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "exam",
+   "difficulty": "medium",
+   "stem": "What must accompany each California retest application?",
+   "options": {
+    "A": "No fee",
+    "B": "A $25 fee",
+    "C": "A new SSA employment history only",
+    "D": "A $100 exam fee"
+   },
+   "correct": "D",
+   "explanation": "Each retest requires the $100 exam fee.",
+   "legal_ref": "DLSE ECU FAQ",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-016",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "exam",
+   "difficulty": "medium",
+   "stem": "How are reference materials handled for the California General Electrician exam?",
+   "options": {
+    "A": "No references are allowed",
+    "B": "Only a handwritten formula sheet is allowed",
+    "C": "Candidates bring their own tabbed NEC",
+    "D": "They are provided electronically at the test; candidates may not bring their own"
+   },
+   "correct": "D",
+   "explanation": "References (2023 NEC and NFPA 70E 2024) are provided; personal materials are not allowed.",
+   "legal_ref": "DIR ECU Candidate Information Bulletin",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-017",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "exam",
+   "difficulty": "medium",
+   "stem": "What is the total initial California application and exam fee?",
+   "options": {
+    "A": "$75",
+    "B": "$100",
+    "C": "$175 ($100 exam plus $75 administration)",
+    "D": "$250"
+   },
+   "correct": "C",
+   "explanation": "The initial fee is $175 and is not refundable.",
+   "legal_ref": "DLSE ECU FAQ",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-018",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "exam",
+   "difficulty": "medium",
+   "stem": "Since 2012, California certification applications must include:",
+   "options": {
+    "A": "An employment history report from the Social Security Administration",
+    "B": "A notarized letter from a union",
+    "C": "A copy of a contractor license",
+    "D": "A high school transcript"
+   },
+   "correct": "A",
+   "explanation": "AB 1346 requires an SSA employment history report as proof of employment.",
+   "legal_ref": "DLSE ECU FAQ",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-019",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "exam",
+   "difficulty": "medium",
+   "stem": "A candidate who misses a scheduled exam date:",
+   "options": {
+    "A": "Forfeits fees and must reapply and pay again",
+    "B": "Gets an automatic reschedule",
+    "C": "Passes automatically",
+    "D": "Receives a refund"
+   },
+   "correct": "A",
+   "explanation": "Missed exams forfeit fees; a retest form and both fees are required.",
+   "legal_ref": "DLSE ECU FAQ",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-020",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "exam",
+   "difficulty": "medium",
+   "stem": "The California General Electrician exam questions are all:",
+   "options": {
+    "A": "True/false",
+    "B": "Fill-in-the-blank",
+    "C": "Essay",
+    "D": "Multiple choice"
+   },
+   "correct": "D",
+   "explanation": "All questions are multiple choice.",
+   "legal_ref": "DLSE ECU FAQ",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-021",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "renewal",
+   "difficulty": "easy",
+   "stem": "How often must California electrician certification be renewed?",
+   "options": {
+    "A": "Every three years",
+    "B": "Every year",
+    "C": "Every two years",
+    "D": "Every five years"
+   },
+   "correct": "A",
+   "explanation": "Certification is renewed every three years.",
+   "legal_ref": "8 CCR 291.5(a)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-022",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "How many hours of further electrical education are required for California certification renewal?",
+   "options": {
+    "A": "16 hours",
+    "B": "24 hours",
+    "C": "32 hours",
+    "D": "40 hours"
+   },
+   "correct": "C",
+   "explanation": "Renewal requires 32 hours of education.",
+   "legal_ref": "8 CCR 291.5(a)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-023",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "To renew, a certified electrician must also certify having worked how many hours in the industry in the previous three years?",
+   "options": {
+    "A": "1,000 hours",
+    "B": "8,000 hours",
+    "C": "2,000 hours",
+    "D": "4,000 hours"
+   },
+   "correct": "C",
+   "explanation": "2,000 hours of industry work within three years is required.",
+   "legal_ref": "8 CCR 291.5(a)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-024",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "A California electrician who lets certification lapse must:",
+   "options": {
+    "A": "Nothing; it renews automatically",
+    "B": "Retake the certification examination",
+    "C": "Pay a late fee only",
+    "D": "Complete 8 extra CE hours"
+   },
+   "correct": "B",
+   "explanation": "A lapsed certification requires retaking the exam.",
+   "legal_ref": "8 CCR 291.5(c)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-025",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "To renew without a lapse, the renewal application must be postmarked or received by DAS how long before the end of the certification period?",
+   "options": {
+    "A": "90 days",
+    "B": "30 days",
+    "C": "10 days",
+    "D": "60 days"
+   },
+   "correct": "B",
+   "explanation": "The regulation calls for 30 days before the period ends.",
+   "legal_ref": "8 CCR 291.5(c)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-026",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "May the same continuing education hours count toward more than one certification category?",
+   "options": {
+    "A": "Yes",
+    "B": "Only for fire/life safety",
+    "C": "No",
+    "D": "Only half the hours"
+   },
+   "correct": "A",
+   "explanation": "The same education hours may count toward more than one category.",
+   "legal_ref": "8 CCR 291.5(a)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-027",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "The replacement fee for a lost or damaged certification card is set as a percentage of the renewal fee. What percentage?",
+   "options": {
+    "A": "50%",
+    "B": "100%",
+    "C": "10%",
+    "D": "30%"
+   },
+   "correct": "D",
+   "explanation": "The replacement fee is 30% of the renewal fee.",
+   "legal_ref": "8 CCR 291.5(d)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-028",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "How early may a California electrician submit a renewal application?",
+   "options": {
+    "A": "Up to one year before expiration, with the 32 hours completed",
+    "B": "Up to 30 days before",
+    "C": "Up to 3 years before",
+    "D": "Only after expiration"
+   },
+   "correct": "A",
+   "explanation": "Renewals are accepted up to one year early.",
+   "legal_ref": "DLSE ECU FAQ",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-029",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "CE for California renewal counts only when taken from:",
+   "options": {
+    "A": "Any employer meeting",
+    "B": "Any community event",
+    "C": "A provider on the DLSE list of continuing education providers (or an approved apprenticeship program)",
+    "D": "Any online video"
+   },
+   "correct": "C",
+   "explanation": "Unrecognized providers cannot be processed.",
+   "legal_ref": "DLSE ECU FAQ",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-CA-030",
+   "type": "state_law",
+   "state_scope": [
+    "CA"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "The certification exam must be taken within what period of the eligibility notice?",
+   "options": {
+    "A": "90 days",
+    "B": "2 years",
+    "C": "6 months",
+    "D": "1 year"
+   },
+   "correct": "D",
+   "explanation": "Candidates must test within 1 year; after that, a new application and $175 fee are needed.",
+   "legal_ref": "DIR ECU Candidate Information Bulletin",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  }
+ ]
+}

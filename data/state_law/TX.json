@@ -1,0 +1,924 @@
+{
+ "schema": "../schemas/state_law.schema.json",
+ "state": "TX",
+ "state_name": "Texas",
+ "title": "Texas Occupations Code Chapter 1305 (optional study; not on the PSI journeyman exam)",
+ "status": "optional study",
+ "optional_study": true,
+ "sources": [
+  {
+   "url": "https://statutes.capitol.texas.gov/Docs/OC/htm/OC.1305.htm",
+   "accessed": "2026-12-14"
+  }
+ ],
+ "count": 30,
+ "by_category": {
+  "practice": 8,
+  "qualification": 12,
+  "renewal": 3,
+  "discipline": 7
+ },
+ "needs_review": 0,
+ "items": [
+  {
+   "id": "L-TX-001",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "practice",
+   "difficulty": "easy",
+   "stem": "In Texas, who may perform or offer to perform electrical work (unless exempt)?",
+   "options": {
+    "A": "Anyone with 2 years' experience",
+    "B": "Only a person or business holding an appropriate license issued or recognized under Chapter 1305",
+    "C": "Anyone supervised by a homeowner",
+    "D": "Any registered business"
+   },
+   "correct": "B",
+   "explanation": "A license is required to perform or offer electrical work, subject to 1305.003 exemptions.",
+   "legal_ref": "Tex. Occ. Code 1305.151",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-002",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "qualification",
+   "difficulty": "easy",
+   "stem": "How many hours of on-the-job training does a Texas journeyman electrician applicant need?",
+   "options": {
+    "A": "12,000 hours",
+    "B": "6,000 hours",
+    "C": "8,000 hours",
+    "D": "4,000 hours"
+   },
+   "correct": "C",
+   "explanation": "Journeyman applicants need 8,000 OJT hours under a master electrician.",
+   "legal_ref": "Tex. Occ. Code 1305.155",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-003",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "Texas journeyman on-the-job training must be under the supervision of:",
+   "options": {
+    "A": "Any journeyman",
+    "B": "A building official",
+    "C": "A master electrician",
+    "D": "A licensed engineer"
+   },
+   "correct": "C",
+   "explanation": "OJT for journeyman licensure is supervised by a master electrician.",
+   "legal_ref": "Tex. Occ. Code 1305.155",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-004",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "A Texas master electrician applicant needs how many hours of on-the-job training?",
+   "options": {
+    "A": "16,000 hours",
+    "B": "12,000 hours",
+    "C": "8,000 hours",
+    "D": "10,000 hours"
+   },
+   "correct": "B",
+   "explanation": "Master applicants need 12,000 OJT hours.",
+   "legal_ref": "Tex. Occ. Code 1305.153",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-005",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "How long must a Texas master electrician applicant have held a journeyman license?",
+   "options": {
+    "A": "At least two years",
+    "B": "No minimum",
+    "C": "At least one year",
+    "D": "At least four years"
+   },
+   "correct": "A",
+   "explanation": "Two years as a licensed journeyman is required.",
+   "legal_ref": "Tex. Occ. Code 1305.153",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-006",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "Minimum age for a Texas electrical apprentice license (other than sign apprentice)?",
+   "options": {
+    "A": "16",
+    "B": "17",
+    "C": "21",
+    "D": "18"
+   },
+   "correct": "A",
+   "explanation": "Electrical apprentices must be at least 16; sign apprentices at least 18.",
+   "legal_ref": "Tex. Occ. Code 1305.161",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-007",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "A Texas temporary apprentice license expires:",
+   "options": {
+    "A": "After 1 year",
+    "B": "At the end of the month",
+    "C": "After 90 days",
+    "D": "On the 21st day after issuance"
+   },
+   "correct": "D",
+   "explanation": "Temporary apprentice licenses expire on day 21.",
+   "legal_ref": "Tex. Occ. Code 1305.161",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-008",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "A Texas electrical apprentice learns and assists under the supervision of:",
+   "options": {
+    "A": "Any licensed contractor",
+    "B": "A building inspector",
+    "C": "A journeyman industrial electrician only",
+    "D": "A licensed master electrician"
+   },
+   "correct": "D",
+   "explanation": "The statute places apprentices under a licensed master electrician's supervision.",
+   "legal_ref": "Tex. Occ. Code 1305.161",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-009",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "An applicant for a Texas electrical license must pay:",
+   "options": {
+    "A": "A bond deposit",
+    "B": "No fees",
+    "C": "Application and examination fees",
+    "D": "Only a renewal fee"
+   },
+   "correct": "C",
+   "explanation": "Applicants pay application and exam fees.",
+   "legal_ref": "Tex. Occ. Code 1305.152",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-010",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "Texas electrical license examinations test knowledge of materials and methods and the standards of:",
+   "options": {
+    "A": "The National Electrical Code as adopted by the executive director",
+    "B": "OSHA 1926 only",
+    "C": "The National Electrical Safety Code",
+    "D": "The International Building Code only"
+   },
+   "correct": "A",
+   "explanation": "Exams cover the NEC as adopted.",
+   "legal_ref": "Tex. Occ. Code 1305.162",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-011",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "Generally, the department must notify examinees of results within how many days after the exam?",
+   "options": {
+    "A": "90 days",
+    "B": "60 days",
+    "C": "10 days",
+    "D": "30 days"
+   },
+   "correct": "D",
+   "explanation": "Results are due within 30 days (14 days after receipt when graded by a national testing service).",
+   "legal_ref": "Tex. Occ. Code 1305.163",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-012",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "A person who fails a Texas electrical exam may request in writing:",
+   "options": {
+    "A": "A copy of the exam questions",
+    "B": "An analysis of their performance",
+    "C": "A free retake",
+    "D": "A license without exam"
+   },
+   "correct": "B",
+   "explanation": "Failing examinees may request a performance analysis.",
+   "legal_ref": "Tex. Occ. Code 1305.163",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-013",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "After the department determines an applicant passed the exam, the license is issued within:",
+   "options": {
+    "A": "30 days, if application requirements and fees are met",
+    "B": "60 days",
+    "C": "7 days",
+    "D": "90 days"
+   },
+   "correct": "A",
+   "explanation": "Issuance follows within 30 days.",
+   "legal_ref": "Tex. Occ. Code 1305.165",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-014",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "practice",
+   "difficulty": "medium",
+   "stem": "A Texas electrical license is valid:",
+   "options": {
+    "A": "Only in the employer's city",
+    "B": "Throughout the state and is not transferable",
+    "C": "Only in the county of issue",
+    "D": "Statewide and transferable"
+   },
+   "correct": "B",
+   "explanation": "Licenses are statewide and non-transferable.",
+   "legal_ref": "Tex. Occ. Code 1305.165",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-015",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "practice",
+   "difficulty": "medium",
+   "stem": "Lettering showing a Texas electrical contractor's business name and license number on its vehicles must be at least:",
+   "options": {
+    "A": "1 inch high on the rear",
+    "B": "2 inches high, contrasting, on both sides",
+    "C": "4 inches high on the tailgate",
+    "D": "3 inches high on the driver side"
+   },
+   "correct": "B",
+   "explanation": "Contractor vehicles show name and number in contrasting letters at least 2 inches high on both sides.",
+   "legal_ref": "Tex. Occ. Code 1305.166",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-016",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "Under the statute, a Texas electrical license is renewed on what cycle?",
+   "options": {
+    "A": "Every 5 years",
+    "B": "Annually",
+    "C": "Every 3 years",
+    "D": "Every 2 years"
+   },
+   "correct": "B",
+   "explanation": "Licenses are renewed annually (the department may stagger expiration dates by rule).",
+   "legal_ref": "Tex. Occ. Code 1305.167",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-017",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "The department must notify a license holder of upcoming expiration at least how many days before?",
+   "options": {
+    "A": "90 days",
+    "B": "60 days",
+    "C": "10 days",
+    "D": "30 days"
+   },
+   "correct": "D",
+   "explanation": "Written notice comes at least 30 days before expiration.",
+   "legal_ref": "Tex. Occ. Code 1305.167",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-018",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "renewal",
+   "difficulty": "hard",
+   "stem": "Which license holders are exempt from paying the renewal fee?",
+   "options": {
+    "A": "Those who teach in a qualifying career and technology education program",
+    "B": "Those with no violations",
+    "C": "Those over 65",
+    "D": "Veterans"
+   },
+   "correct": "A",
+   "explanation": "CTE instructors under 1305.1575 renew without a fee.",
+   "legal_ref": "Tex. Occ. Code 1305.167",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-019",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "practice",
+   "difficulty": "medium",
+   "stem": "Which work is exempt from Chapter 1305 licensing?",
+   "options": {
+    "A": "Installing a new subpanel",
+    "B": "Wiring a commercial lighting branch circuit",
+    "C": "Class 2 or Class 3 power-limited, fire alarm, optical fiber, or communications circuits as defined by the NEC",
+    "D": "Installing a new residential service"
+   },
+   "correct": "C",
+   "explanation": "The statute exempts power-limited, fire alarm, fiber, and communications circuits.",
+   "legal_ref": "Tex. Occ. Code 1305.003",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-020",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "practice",
+   "difficulty": "medium",
+   "stem": "HVAC equipment connections (including a required disconnect for the equipment) are exempt when performed by:",
+   "options": {
+    "A": "Any handyman",
+    "B": "A licensed air conditioning and refrigeration contractor",
+    "C": "An apprentice alone",
+    "D": "The building owner"
+   },
+   "correct": "B",
+   "explanation": "A licensed A/C and refrigeration contractor may make these connections.",
+   "legal_ref": "Tex. Occ. Code 1305.003",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-021",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "practice",
+   "difficulty": "medium",
+   "stem": "Electrical equipment under the exclusive control of an electric utility used for metering or distribution is:",
+   "options": {
+    "A": "Exempt from Chapter 1305 in the listed circumstances",
+    "B": "Regulated only by municipalities",
+    "C": "Always subject to master electrician licensing",
+    "D": "Unregulated in all cases"
+   },
+   "correct": "A",
+   "explanation": "Utility-controlled equipment is exempt in the circumstances listed.",
+   "legal_ref": "Tex. Occ. Code 1305.003",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-022",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "practice",
+   "difficulty": "medium",
+   "stem": "Installing or repairing elevators (excluding the required power source) regulated under the Health and Safety Code is:",
+   "options": {
+    "A": "Required to be done by a journeyman industrial electrician",
+    "B": "Required to be done by a master electrician",
+    "C": "Prohibited",
+    "D": "Exempt from Chapter 1305"
+   },
+   "correct": "D",
+   "explanation": "Elevator work under Chapter 754 is exempt, except the power source.",
+   "legal_ref": "Tex. Occ. Code 1305.003",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-023",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "practice",
+   "difficulty": "hard",
+   "stem": "A \"journeyman industrial electrician\" works exclusively at:",
+   "options": {
+    "A": "Residential subdivisions",
+    "B": "Sign shops",
+    "C": "Chemical plants, refineries, pipelines, natural gas plants, and similar operations",
+    "D": "Utility substations only"
+   },
+   "correct": "C",
+   "explanation": "The definition lists petrochemical, refinery, gas, pipeline, and oil and gas operations.",
+   "legal_ref": "Tex. Occ. Code 1305.002",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-024",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "discipline",
+   "difficulty": "medium",
+   "stem": "A person who violates Chapter 1305 or a rule adopted under it is subject to:",
+   "options": {
+    "A": "Denial of a license application or disciplinary action",
+    "B": "Only a warning letter",
+    "C": "Only federal penalties",
+    "D": "Nothing unless injury occurs"
+   },
+   "correct": "A",
+   "explanation": "Violations can lead to denial or discipline under Section 51.353.",
+   "legal_ref": "Tex. Occ. Code 1305.251",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-025",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "discipline",
+   "difficulty": "medium",
+   "stem": "Which body may request suspension of a license holder working in its jurisdiction for just cause?",
+   "options": {
+    "A": "The Texas Legislature directly",
+    "B": "A municipality or region",
+    "C": "The local utility",
+    "D": "A trade union"
+   },
+   "correct": "B",
+   "explanation": "Municipalities or regions may request suspension for just cause.",
+   "legal_ref": "Tex. Occ. Code 1305.252",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-026",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "discipline",
+   "difficulty": "medium",
+   "stem": "A person whose Texas electrical license was revoked may apply for a new license:",
+   "options": {
+    "A": "After the first anniversary of the revocation",
+    "B": "Immediately",
+    "C": "Never",
+    "D": "After 5 years"
+   },
+   "correct": "A",
+   "explanation": "A new application is allowed after one year.",
+   "legal_ref": "Tex. Occ. Code 1305.254",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-027",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "discipline",
+   "difficulty": "medium",
+   "stem": "If the department proposes to deny a license or take disciplinary action, the license holder is entitled to:",
+   "options": {
+    "A": "An automatic stay for 5 years",
+    "B": "A refund of all fees",
+    "C": "A hearing",
+    "D": "Nothing"
+   },
+   "correct": "C",
+   "explanation": "A hearing is available; proceedings follow Government Code Chapter 2001.",
+   "legal_ref": "Tex. Occ. Code 1305.253",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-028",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "discipline",
+   "difficulty": "medium",
+   "stem": "Performing electrical work in Texas without a license is a criminal offense of which class?",
+   "options": {
+    "A": "Class A misdemeanor",
+    "B": "State jail felony",
+    "C": "Class C misdemeanor",
+    "D": "Class B misdemeanor"
+   },
+   "correct": "C",
+   "explanation": "Offenses under 1305.303 are Class C misdemeanors.",
+   "legal_ref": "Tex. Occ. Code 1305.303",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-029",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "discipline",
+   "difficulty": "medium",
+   "stem": "Which act is a criminal offense under Chapter 1305?",
+   "options": {
+    "A": "Working overtime",
+    "B": "Owning two trucks",
+    "C": "Taking a CE course online",
+    "D": "Falsifying a certification of on-the-job training"
+   },
+   "correct": "D",
+   "explanation": "Falsifying OJT certification is listed as an offense.",
+   "legal_ref": "Tex. Occ. Code 1305.303",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-TX-030",
+   "type": "state_law",
+   "state_scope": [
+    "TX"
+   ],
+   "category": "discipline",
+   "difficulty": "medium",
+   "stem": "To prevent a violation and protect public safety, the executive director may issue:",
+   "options": {
+    "A": "A tax lien",
+    "B": "A utility disconnect order",
+    "C": "A building permit",
+    "D": "A cease and desist order"
+   },
+   "correct": "D",
+   "explanation": "The executive director may issue cease and desist orders.",
+   "legal_ref": "Tex. Occ. Code 1305.302",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": true,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  }
+ ]
+}

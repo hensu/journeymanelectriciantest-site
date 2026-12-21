@@ -1,0 +1,244 @@
+{
+ "$schema": "./state_config.schema.json",
+ "schema_version": 3,
+ "state": "CA",
+ "state_name": "California",
+ "license": "General Electrician certification",
+ "exam_name": "California General Electrician Certification Exam",
+ "regulator": "Department of Industrial Relations, Division of Labor Standards Enforcement - Electrician Certification Unit (ECU)",
+ "exam_provider": "CPS HR Consulting (scheduling through Pearson VUE; PSI stopped 2026-06-01)",
+ "sources": [
+  {
+   "title": "DIR ECU Candidate Information Bulletin (published July 2026)",
+   "url": "https://dir.ca.gov/dlse/ECU/DIR-ECU_Candidate-Information-Bulletin.pdf",
+   "accessed": "2026-12-14"
+  },
+  {
+   "title": "DIR ECU test information page",
+   "url": "https://www.dir.ca.gov/dlse/ecu/ecu_testinfo.html",
+   "accessed": "2026-12-14"
+  },
+  {
+   "title": "DLSE Electrician Certification FAQs",
+   "url": "https://www.dir.ca.gov/dlse/ECU/ECU_FAQ.htm",
+   "accessed": "2026-12-14"
+  }
+ ],
+ "nec_edition": "2023",
+ "nec_effective_date": null,
+ "nec_edition_note": "The CIB says references are provided electronically: NEC 2023 and NFPA 70E 2024.",
+ "format": {
+  "open_book": true,
+  "references_provided": true,
+  "own_references_allowed": false,
+  "references": [
+   "NFPA 70 NEC 2023 (electronic, provided)",
+   "NFPA 70E 2024 (electronic, provided)"
+  ],
+  "reference_rules": "Personal materials are not allowed; references are on-screen.",
+  "calculator": "On-screen calculator provided"
+ },
+ "pass_rule": "single_section",
+ "weights_status": "converted_from_percent",
+ "sections": [
+  {
+   "id": "general",
+   "title": "General Electrician",
+   "items_total": 100,
+   "items_scored": 100,
+   "items_unscored": null,
+   "mock_unscored": 0,
+   "time_limit_min": 270,
+   "time_note": "CIB: 4 h 30 min. The DLSE FAQ table still shows 4 hours; the CIB is newer.",
+   "pass_percent": 70,
+   "pass_score": 70,
+   "outline_percent": {
+    "Safety": 6,
+    "Determination of Electrical System Requirements": 22,
+    "Installation": 66,
+    "Maintenance and Repair": 6
+   },
+   "outline": [
+    {
+     "id": "safety",
+     "code": null,
+     "label": "Safety (6%)",
+     "items": 6,
+     "source": "knowledge",
+     "topics": [
+      "SAF"
+     ]
+    },
+    {
+     "id": "sysreq_calc",
+     "code": null,
+     "label": "Determination of Electrical System Requirements - calculations (11 of 22%)",
+     "items": 11,
+     "source": "generators",
+     "generator_map": [
+      {
+       "type": "dwelling_load"
+      },
+      {
+       "type": "feeder_sizing"
+      },
+      {
+       "type": "ampacity"
+      },
+      {
+       "type": "voltage_drop"
+      },
+      {
+       "type": "motor_circuit"
+      },
+      {
+       "type": "conduit_fill"
+      },
+      {
+       "type": "box_fill"
+      },
+      {
+       "type": "gec_egc"
+      }
+     ],
+     "mapping_note": "our split of the 22% domain: half calculations"
+    },
+    {
+     "id": "sysreq_k",
+     "code": null,
+     "label": "Determination of Electrical System Requirements - services/feeders (11 of 22%)",
+     "items": 11,
+     "source": "knowledge",
+     "topics": [
+      "SVC",
+      "FDR"
+     ]
+    },
+    {
+     "id": "maint",
+     "code": null,
+     "label": "Maintenance and Repair (6%)",
+     "items": 6,
+     "source": "knowledge",
+     "ref_prefixes": [
+      "110"
+     ],
+     "mapping_note": "NEC Article 110 general requirements (working space, terminations, equipment condition): our interpretation"
+    },
+    {
+     "id": "inst_ground",
+     "code": null,
+     "label": "Installation - grounding and bonding",
+     "items": 10,
+     "source": "knowledge",
+     "ref_prefixes": [
+      "250"
+     ]
+    },
+    {
+     "id": "inst_wiring",
+     "code": null,
+     "label": "Installation - wiring methods and materials",
+     "items": 14,
+     "source": "knowledge",
+     "topics": [
+      "WIR"
+     ]
+    },
+    {
+     "id": "inst_branch",
+     "code": null,
+     "label": "Installation - branch circuits",
+     "items": 10,
+     "source": "knowledge",
+     "topics": [
+      "BRN"
+     ]
+    },
+    {
+     "id": "inst_equip",
+     "code": null,
+     "label": "Installation - equipment for general use",
+     "items": 10,
+     "source": "knowledge",
+     "topics": [
+      "EQP"
+     ]
+    },
+    {
+     "id": "inst_motors",
+     "code": null,
+     "label": "Installation - motors and control",
+     "items": 7,
+     "source": "knowledge",
+     "topics": [
+      "MOT",
+      "CTL"
+     ]
+    },
+    {
+     "id": "inst_special",
+     "code": null,
+     "label": "Installation - special occupancies, equipment, PV/EV",
+     "items": 10,
+     "source": "knowledge",
+     "topics": [
+      "SPC",
+      "REN"
+     ]
+    },
+    {
+     "id": "inst_general",
+     "code": null,
+     "label": "Installation - general requirements and definitions",
+     "items": 5,
+     "source": "knowledge",
+     "topics": [
+      "DEF",
+      "COM"
+     ]
+    }
+   ]
+  }
+ ],
+ "state_law": {
+  "in_exam": false,
+  "items_in_exam": 0,
+  "pack": "state_law/CA.json",
+  "optional": true,
+  "note": "No law section on the exam. Optional study pack on certification rules."
+ },
+ "retake": {
+  "waiting_period": "60 days from the last exam; a new exam fee is due each retest",
+  "attempt_limit": "The exam must be passed within 1 year of the eligibility notice, after which a new application and fee are needed",
+  "fee_usd": 100
+ },
+ "practical_exam": null,
+ "unknowns": [
+  "Item counts per domain (published only as percentages)",
+  "Whether unscored pretest items are included"
+ ],
+ "uncertainties": [
+  "Percentages converted to item counts (6/22/66/6), and the split of each domain across our topics is our interpretation; flagged for review",
+  "Maintenance and Repair is mapped to NEC Article 110 items as a proxy"
+ ],
+ "topic_labels": {
+  "DEF": "Definitions and General Requirements",
+  "SVC": "Services",
+  "FDR": "Feeders",
+  "BRN": "Branch Circuits",
+  "WIR": "Wiring Methods",
+  "EQP": "Equipment for General Use",
+  "MOT": "Motors and Generators",
+  "CTL": "Control, Signaling and Fire Alarm Circuits",
+  "SPC": "Special Occupancies, Equipment and Conditions",
+  "REN": "Renewable Energy and EV Charging",
+  "SAF": "Electrical Safety (NFPA 70E / OSHA)",
+  "COM": "Communications Systems (Chapter 8)",
+  "THEORY": "Electrical Theory (generators)"
+ },
+ "notes": [
+  "Questions are original; no bulletin sample questions or real exam items are used.",
+  "NEC text is never quoted; only section and table numbers are cited."
+ ]
+}

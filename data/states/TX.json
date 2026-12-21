@@ -1,0 +1,354 @@
+{
+ "$schema": "./state_config.schema.json",
+ "schema_version": 3,
+ "state": "TX",
+ "state_name": "Texas",
+ "license": "Journeyman Electrician",
+ "exam_name": "TDLR Journeyman Electrician examination",
+ "regulator": "Texas Department of Licensing and Regulation (TDLR)",
+ "exam_provider": "PSI",
+ "sources": [
+  {
+   "title": "PSI Candidate Information Bulletin, TDLR electrician examinations (bulletin 5879, updated 2026-12-01)",
+   "url": "https://test-takers.psiexams.com/api/content/bulletin/5879",
+   "accessed": "2026-12-14",
+   "version": "updated 2026-12-01"
+  },
+  {
+   "title": "Texas Occupations Code Chapter 1305",
+   "url": "https://statutes.capitol.texas.gov/Docs/OC/htm/OC.1305.htm",
+   "accessed": "2026-12-14"
+  }
+ ],
+ "nec_edition": "2026",
+ "nec_effective_date": "2026-09-01",
+ "nec_edition_note": "Exams reference the 2026 NEC from 2026-09-01.",
+ "format": {
+  "open_book": true,
+  "references_provided": null,
+  "own_references_allowed": null,
+  "references": [
+   "NEC 2026"
+  ],
+  "reference_rules": "Confirm reference rules with the current bulletin.",
+  "calculator": "per PSI bulletin rules"
+ },
+ "pass_rule": "each_section",
+ "weights_status": "published (topic-level weights recorded in v2; re-check counts against bulletin outline)",
+ "sections": [
+  {
+   "id": "knowledge",
+   "title": "Knowledge (code)",
+   "items_total": 59,
+   "items_scored": 56,
+   "items_unscored": 3,
+   "mock_unscored": 3,
+   "time_limit_min": 130,
+   "pass_percent": 70,
+   "outline": [
+    {
+     "id": "DEF",
+     "code": null,
+     "label": "Definitions and General Requirements",
+     "items": 3,
+     "source": "knowledge",
+     "topics": [
+      "DEF"
+     ]
+    },
+    {
+     "id": "SVC",
+     "code": null,
+     "label": "Services",
+     "items": 6,
+     "source": "knowledge",
+     "topics": [
+      "SVC"
+     ]
+    },
+    {
+     "id": "FDR",
+     "code": null,
+     "label": "Feeders",
+     "items": 3,
+     "source": "knowledge",
+     "topics": [
+      "FDR"
+     ]
+    },
+    {
+     "id": "BRN",
+     "code": null,
+     "label": "Branch Circuits",
+     "items": 10,
+     "source": "knowledge",
+     "topics": [
+      "BRN"
+     ]
+    },
+    {
+     "id": "WIR",
+     "code": null,
+     "label": "Wiring Methods",
+     "items": 10,
+     "source": "knowledge",
+     "topics": [
+      "WIR"
+     ]
+    },
+    {
+     "id": "EQP",
+     "code": null,
+     "label": "Equipment for General Use",
+     "items": 10,
+     "source": "knowledge",
+     "topics": [
+      "EQP"
+     ]
+    },
+    {
+     "id": "MOT",
+     "code": null,
+     "label": "Motors and Generators",
+     "items": 5,
+     "source": "knowledge",
+     "topics": [
+      "MOT"
+     ]
+    },
+    {
+     "id": "CTL",
+     "code": null,
+     "label": "Control, Signaling and Fire Alarm Circuits",
+     "items": 1,
+     "source": "knowledge",
+     "topics": [
+      "CTL"
+     ]
+    },
+    {
+     "id": "SPC",
+     "code": null,
+     "label": "Special Occupancies, Equipment and Conditions",
+     "items": 6,
+     "source": "knowledge",
+     "topics": [
+      "SPC"
+     ]
+    },
+    {
+     "id": "REN",
+     "code": null,
+     "label": "Renewable Energy and EV Charging",
+     "items": 2,
+     "source": "knowledge",
+     "topics": [
+      "REN"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calculations",
+   "title": "Calculations",
+   "items_total": 26,
+   "items_scored": 24,
+   "items_unscored": 2,
+   "mock_unscored": 2,
+   "time_limit_min": 110,
+   "pass_percent": 70,
+   "difficulty_mix": {
+    "easy": 0.25,
+    "medium": 0.5,
+    "hard": 0.25
+   },
+   "outline": [
+    {
+     "id": "THEORY",
+     "code": null,
+     "label": "Electrical Theory (generators)",
+     "items": 2,
+     "source": "generators",
+     "generator_map": [
+      {
+       "type": "theory_3ph",
+       "kwargs": {
+        "mode": "current"
+       }
+      },
+      {
+       "type": "theory_3ph",
+       "kwargs": {
+        "mode": "power"
+       }
+      }
+     ]
+    },
+    {
+     "id": "SVC",
+     "code": null,
+     "label": "Services",
+     "items": 4,
+     "source": "generators",
+     "generator_map": [
+      {
+       "type": "dwelling_load"
+      },
+      {
+       "type": "gec_egc"
+      }
+     ]
+    },
+    {
+     "id": "FDR",
+     "code": null,
+     "label": "Feeders",
+     "items": 3,
+     "source": "generators",
+     "generator_map": [
+      {
+       "type": "feeder_sizing"
+      },
+      {
+       "type": "dwelling_load"
+      }
+     ]
+    },
+    {
+     "id": "BRN",
+     "code": null,
+     "label": "Branch Circuits",
+     "items": 4,
+     "source": "generators",
+     "generator_map": [
+      {
+       "type": "ampacity"
+      },
+      {
+       "type": "voltage_drop"
+      }
+     ]
+    },
+    {
+     "id": "WIR",
+     "code": null,
+     "label": "Wiring Methods",
+     "items": 2,
+     "source": "generators",
+     "generator_map": [
+      {
+       "type": "conduit_fill"
+      },
+      {
+       "type": "box_fill"
+      }
+     ]
+    },
+    {
+     "id": "EQP",
+     "code": null,
+     "label": "Equipment for General Use",
+     "items": 2,
+     "source": "generators",
+     "generator_map": [
+      {
+       "type": "theory_3ph",
+       "kwargs": {
+        "mode": "transformer"
+       }
+      }
+     ]
+    },
+    {
+     "id": "MOT",
+     "code": null,
+     "label": "Motors and Generators",
+     "items": 2,
+     "source": "generators",
+     "generator_map": [
+      {
+       "type": "motor_circuit"
+      }
+     ]
+    },
+    {
+     "id": "CTL",
+     "code": null,
+     "label": "Control, Signaling and Fire Alarm Circuits",
+     "items": 1,
+     "source": "generators",
+     "generator_map": [
+      {
+       "type": "motor_circuit"
+      }
+     ]
+    },
+    {
+     "id": "SPC",
+     "code": null,
+     "label": "Special Occupancies, Equipment and Conditions",
+     "items": 3,
+     "source": "generators",
+     "generator_map": [
+      {
+       "type": "pv_evse"
+      },
+      {
+       "type": "voltage_drop"
+      }
+     ]
+    },
+    {
+     "id": "REN",
+     "code": null,
+     "label": "Renewable Energy and EV Charging",
+     "items": 1,
+     "source": "generators",
+     "generator_map": [
+      {
+       "type": "pv_evse"
+      }
+     ]
+    }
+   ],
+   "generator_map_notes": "CTL and SPC have no dedicated generator; they borrow motor_circuit and pv_evse/voltage_drop as the nearest calculation types."
+  }
+ ],
+ "state_law": {
+  "in_exam": false,
+  "items_in_exam": 0,
+  "pack": "state_law/TX.json",
+  "optional": true,
+  "note": "Re-checked 2026-12-14: the current PSI bulletin (updated 2026-12-01) has no state-law portion for the journeyman exam. An optional 30-item study pack on Occupations Code 1305 is provided."
+ },
+ "retake": {
+  "waiting_period": null,
+  "attempt_limit": null,
+  "fee_usd": 80,
+  "note": "Retake fee from bulletin; waiting period not captured"
+ },
+ "practical_exam": null,
+ "unknowns": [
+  "Retake waiting period"
+ ],
+ "uncertainties": [],
+ "topic_labels": {
+  "DEF": "Definitions and General Requirements",
+  "SVC": "Services",
+  "FDR": "Feeders",
+  "BRN": "Branch Circuits",
+  "WIR": "Wiring Methods",
+  "EQP": "Equipment for General Use",
+  "MOT": "Motors and Generators",
+  "CTL": "Control, Signaling and Fire Alarm Circuits",
+  "SPC": "Special Occupancies, Equipment and Conditions",
+  "REN": "Renewable Energy and EV Charging",
+  "SAF": "Electrical Safety (NFPA 70E / OSHA)",
+  "COM": "Communications Systems (Chapter 8)",
+  "THEORY": "Electrical Theory (generators)"
+ },
+ "notes": [
+  "Questions are original; no bulletin sample questions or real exam items are used.",
+  "NEC text is never quoted; only section and table numbers are cited."
+ ]
+}

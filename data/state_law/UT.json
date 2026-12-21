@@ -1,0 +1,1536 @@
+{
+ "schema": "../schemas/state_law.schema.json",
+ "state": "UT",
+ "state_name": "Utah",
+ "title": "Utah electrician licensing law and rules (Title 58 Ch. 1 and 55; R156-55b)",
+ "status": "exam section",
+ "optional_study": false,
+ "sources": [
+  {
+   "url": "https://adminrules.utah.gov/Rule/285/51/8197/R156-55B",
+   "accessed": "2026-12-14"
+  },
+  {
+   "url": "https://le.utah.gov/xcode/Title58/Chapter55/58-55-S302.html",
+   "accessed": "2026-12-14"
+  },
+  {
+   "url": "https://le.utah.gov/xcode/Title58/Chapter55/58-55-S501.html",
+   "accessed": "2026-12-14"
+  },
+  {
+   "url": "https://le.utah.gov/xcode/Title58/Chapter1/58-1-S501.html",
+   "accessed": "2026-12-14"
+  }
+ ],
+ "count": 50,
+ "by_category": {
+  "definitions": 11,
+  "qualification": 17,
+  "renewal": 9,
+  "conduct": 13
+ },
+ "needs_review": 0,
+ "items": [
+  {
+   "id": "L-UT-001",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "definitions",
+   "difficulty": "medium",
+   "stem": "Under Utah's electrician rule, which activity counts as \"electrical work\"?",
+   "options": {
+    "A": "Reading a meter for the utility",
+    "B": "Selling wire at a supply house",
+    "C": "Installing a factory-assembled appliance that needs no field wiring",
+    "D": "Installing raceway systems used for any electrical purpose"
+   },
+   "correct": "D",
+   "explanation": "Raceway installation for any electrical purpose is listed as electrical work.",
+   "legal_ref": "R156-55b-102(2)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-002",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "definitions",
+   "difficulty": "medium",
+   "stem": "Installing a factory-assembled machine is NOT electrical work under the rule unless:",
+   "options": {
+    "A": "It is 240 V",
+    "B": "It weighs more than 500 lb",
+    "C": "Wiring interconnections external to the equipment must be made in the field",
+    "D": "It is in a commercial building"
+   },
+   "correct": "C",
+   "explanation": "Factory-assembled equipment is excluded unless external field wiring interconnections are needed.",
+   "legal_ref": "R156-55b-102(2)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-003",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "definitions",
+   "difficulty": "medium",
+   "stem": "Which field-assembled system is specifically named as electrical work in the Utah rule?",
+   "options": {
+    "A": "Duct insulation",
+    "B": "Ice and snow melting systems",
+    "C": "Plumbing fixtures",
+    "D": "Gas piping"
+   },
+   "correct": "B",
+   "explanation": "Field-assembled systems such as snow melting, pipe tracing, and manufactured wiring are listed.",
+   "legal_ref": "R156-55b-102(2)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-004",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "definitions",
+   "difficulty": "medium",
+   "stem": "For NON-residential work, \"immediate supervision\" of an apprentice means the supervising electrician is:",
+   "options": {
+    "A": "Reachable by phone",
+    "B": "Within direct line of sight at all times",
+    "C": "Physically present on the same project or jobsite, though not necessarily in line of sight",
+    "D": "On site at least once a day"
+   },
+   "correct": "C",
+   "explanation": "Non-residential immediate supervision requires presence on the same jobsite; line of sight is not required.",
+   "legal_ref": "R156-55b-102(3)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-005",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "definitions",
+   "difficulty": "hard",
+   "stem": "For RESIDENTIAL work, when the supervising electrician is not on the jobsite, immediate supervision requires the supervisor to be:",
+   "options": {
+    "A": "Listed on the permit only",
+    "B": "Within 10 miles",
+    "C": "Available to provide direction, oversight, inspection, and evaluation of the apprentice's work",
+    "D": "Present at least half of each day"
+   },
+   "correct": "C",
+   "explanation": "Residential supervision allows absence from the site if the supervisor remains available for direction, oversight, inspection, and evaluation.",
+   "legal_ref": "R156-55b-102(3)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-006",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "definitions",
+   "difficulty": "medium",
+   "stem": "\"Minor electrical work incidental to a mechanical or service installation\" allows extending wiring no more than how far from an existing outlet or disconnect for the equipment?",
+   "options": {
+    "A": "25 ft",
+    "B": "6 ft",
+    "C": "50 ft",
+    "D": "10 ft"
+   },
+   "correct": "D",
+   "explanation": "The incidental-work allowance is limited to 10 ft from the existing outlet or disconnect.",
+   "legal_ref": "R156-55b-102(4)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-007",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "definitions",
+   "difficulty": "medium",
+   "stem": "Which task is NOT included in \"minor electrical work incidental to a mechanical installation\"?",
+   "options": {
+    "A": "Replacing an appliance on its existing outlet",
+    "B": "Reconnecting a replacement furnace within 10 ft of its existing disconnect",
+    "C": "Repairing equipment wiring within the appliance",
+    "D": "Installing a new disconnecting means"
+   },
+   "correct": "D",
+   "explanation": "Installing a disconnect or outlet, or modifying premises wiring, is excluded.",
+   "legal_ref": "R156-55b-102(4)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-008",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "definitions",
+   "difficulty": "medium",
+   "stem": "A \"residential project,\" for apprentice supervision purposes, is electrical work in:",
+   "options": {
+    "A": "Any apartment complex",
+    "B": "Any building under 4 stories",
+    "C": "Any building with a residential occupancy",
+    "D": "A one- or two-family dwelling, including townhouses"
+   },
+   "correct": "D",
+   "explanation": "Residential project means one- or two-family dwellings including townhouses.",
+   "legal_ref": "R156-55b-102(6)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-009",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "definitions",
+   "difficulty": "hard",
+   "stem": "Unlicensed workers may help handle wire on large pulls in conduit of what minimum size, under immediate supervision of a master or journeyman?",
+   "options": {
+    "A": "4 in. or larger",
+    "B": "3 in. or larger",
+    "C": "1 in. or larger",
+    "D": "2 in. or larger"
+   },
+   "correct": "D",
+   "explanation": "Assisting with wire pulls in 2-inch and larger conduit is \"work commonly done by unskilled labor.\"",
+   "legal_ref": "R156-55b-102(8)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-010",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "definitions",
+   "difficulty": "medium",
+   "stem": "\"Completed a training program of electrical study\" requires at least how many classroom hours each semester?",
+   "options": {
+    "A": "72 hours",
+    "B": "48 hours",
+    "C": "144 hours",
+    "D": "36 hours"
+   },
+   "correct": "A",
+   "explanation": "Each semester needs at least 72 classroom hours, passing each class with 75% or more.",
+   "legal_ref": "R156-55b-102(1)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-011",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "definitions",
+   "difficulty": "medium",
+   "stem": "What minimum score must an apprentice earn in each class of a training program of electrical study?",
+   "options": {
+    "A": "65%",
+    "B": "80%",
+    "C": "70%",
+    "D": "75%"
+   },
+   "correct": "D",
+   "explanation": "Each class must be passed with at least 75%.",
+   "legal_ref": "R156-55b-102(1)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-012",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "Under the training route, a journeyman electrician applicant must complete an electrical study program of at least how many total hours?",
+   "options": {
+    "A": "720 hours",
+    "B": "576 hours",
+    "C": "288 hours",
+    "D": "1,000 hours"
+   },
+   "correct": "B",
+   "explanation": "The journeyman training route requires 576 total hours.",
+   "legal_ref": "R156-55b-302a(3)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-013",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "The 576-hour journeyman training program must be completed in no less than:",
+   "options": {
+    "A": "24 months",
+    "B": "60 months",
+    "C": "48 months",
+    "D": "36 months"
+   },
+   "correct": "C",
+   "explanation": "Program hours must span no less than 48 months.",
+   "legal_ref": "R156-55b-302a(3)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-014",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "Along with the 576-hour program, a journeyman applicant needs how many hours of full-time work experience as a licensed apprentice?",
+   "options": {
+    "A": "16,000 hours",
+    "B": "4,000 hours",
+    "C": "8,000 hours",
+    "D": "6,000 hours"
+   },
+   "correct": "C",
+   "explanation": "8,000 hours of apprentice experience plus the program qualifies.",
+   "legal_ref": "R156-55b-302a(3)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-015",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "Without the training program, how many hours of full-time experience as a licensed apprentice qualify a journeyman applicant?",
+   "options": {
+    "A": "8,000 hours",
+    "B": "16,000 hours",
+    "C": "10,000 hours",
+    "D": "12,000 hours"
+   },
+   "correct": "B",
+   "explanation": "The experience-only route requires 16,000 hours.",
+   "legal_ref": "R156-55b-302a(3)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-016",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "The residential journeyman training route requires a program of at least how many hours?",
+   "options": {
+    "A": "576 hours",
+    "B": "400 hours",
+    "C": "144 hours",
+    "D": "288 hours"
+   },
+   "correct": "D",
+   "explanation": "Residential journeyman programs are at least 288 hours over no less than 24 months.",
+   "legal_ref": "R156-55b-302a(4)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-017",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "qualification",
+   "difficulty": "hard",
+   "stem": "At most how many hours of work experience may be credited for each 12-month period?",
+   "options": {
+    "A": "4,000 hours",
+    "B": "3,000 hours",
+    "C": "2,000 hours",
+    "D": "2,080 hours"
+   },
+   "correct": "B",
+   "explanation": "Up to 3,000 hours may be credited per 12 months.",
+   "legal_ref": "R156-55b-302a(7)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-018",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "Under the experience route, a master electrician applicant needs how many hours of experience as a licensed journeyman?",
+   "options": {
+    "A": "2,000 hours",
+    "B": "16,000 hours",
+    "C": "4,000 hours",
+    "D": "8,000 hours"
+   },
+   "correct": "D",
+   "explanation": "8,000 hours as a journeyman qualifies (other routes exist).",
+   "legal_ref": "R156-55b-302a(1)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-019",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "qualification",
+   "difficulty": "hard",
+   "stem": "A master electrician applicant with an EAC/ABET-accredited electrical engineering degree needs how many hours as a licensed apprentice?",
+   "options": {
+    "A": "2,000 hours",
+    "B": "4,000 hours",
+    "C": "8,000 hours",
+    "D": "None"
+   },
+   "correct": "A",
+   "explanation": "An accredited EE degree plus 2,000 apprentice hours qualifies.",
+   "legal_ref": "R156-55b-302a(1)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-020",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "To be licensed as a journeyman electrician in Utah, an applicant must pass:",
+   "options": {
+    "A": "Only the written exam with 70%",
+    "B": "Only a law and rule exam",
+    "C": "The journeyman written exam with at least 75% and the electrician practical exam",
+    "D": "A business and law course exam"
+   },
+   "correct": "C",
+   "explanation": "Both the written exam (75%) and the practical exam are required.",
+   "legal_ref": "R156-55b-302b(3)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-021",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "A journeyman applicant on the program route may be admitted to the exams after finishing the program and at least how many hours of the required work experience?",
+   "options": {
+    "A": "6,000 hours",
+    "B": "8,000 hours",
+    "C": "4,000 hours",
+    "D": "3,000 hours"
+   },
+   "correct": "A",
+   "explanation": "Exam admission is allowed after the program and 6,000 hours.",
+   "legal_ref": "R156-55b-302b(5)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-022",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "After failing a Utah electrician exam (up to the sixth failure), how soon may the candidate retake it?",
+   "options": {
+    "A": "After 7 days",
+    "B": "After 90 days",
+    "C": "Immediately",
+    "D": "No sooner than 30 days"
+   },
+   "correct": "D",
+   "explanation": "The waiting period is 30 days for the first six failures.",
+   "legal_ref": "R156-55b-302b(6)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-023",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "After the sixth failure, the wait before each retake becomes:",
+   "options": {
+    "A": "120 days",
+    "B": "180 days",
+    "C": "60 days",
+    "D": "One year"
+   },
+   "correct": "A",
+   "explanation": "After six failures, each retake requires 120 days.",
+   "legal_ref": "R156-55b-302b(6)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-024",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "A master electrician applicant must pass which exam with at least 75%?",
+   "options": {
+    "A": "The Utah Master Electrician Law and Rule Exam",
+    "B": "The journeyman practical exam again",
+    "C": "An NEC-only exam with 70%",
+    "D": "No exam is required"
+   },
+   "correct": "A",
+   "explanation": "Masters take a law-and-rule exam with a 75% minimum.",
+   "legal_ref": "R156-55b-302b(2)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-025",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "qualification",
+   "difficulty": "hard",
+   "stem": "Under expedited licensure, an apprentice may take approved competency exams in sequence starting with:",
+   "options": {
+    "A": "Any order chosen",
+    "B": "Only the final exam",
+    "C": "1A and continuing through 4B",
+    "D": "4B and working down"
+   },
+   "correct": "C",
+   "explanation": "Competency exams run in sequence from 1A through 4B, each attempted once.",
+   "legal_ref": "R156-55b-302c",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-026",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "qualification",
+   "difficulty": "hard",
+   "stem": "A competency exam score below what level places the applicant in a planned training program?",
+   "options": {
+    "A": "80%",
+    "B": "75%",
+    "C": "60%",
+    "D": "70%"
+   },
+   "correct": "B",
+   "explanation": "Scoring below 75% sets placement in the training program.",
+   "legal_ref": "R156-55b-302c",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-027",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "Which Utah license requires no division-administered examination?",
+   "options": {
+    "A": "Journeyman electrician",
+    "B": "Master electrician",
+    "C": "Apprentice electrician",
+    "D": "Residential journeyman electrician"
+   },
+   "correct": "C",
+   "explanation": "Apprentice electrician licensure has no division-administered exam.",
+   "legal_ref": "58-55-303(6) (eff. 2027-01-01; formerly 58-55-302)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-028",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "An applicant for a Utah apprentice electrician license must identify:",
+   "options": {
+    "A": "The proposed supervisor of the apprenticeship",
+    "B": "A building inspector",
+    "C": "A bonding company",
+    "D": "A contractor license number"
+   },
+   "correct": "A",
+   "explanation": "Apprentice applicants identify their proposed supervisor.",
+   "legal_ref": "58-55-303(6) (eff. 2027-01-01; formerly 58-55-302)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-029",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "renewal",
+   "difficulty": "easy",
+   "stem": "Utah electrician licenses are issued on what renewal cycle?",
+   "options": {
+    "A": "Three years",
+    "B": "One year",
+    "C": "Two years",
+    "D": "Four years"
+   },
+   "correct": "C",
+   "explanation": "Construction trades licenses use a two-year renewal cycle.",
+   "legal_ref": "R156-55b-303",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-030",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "renewal",
+   "difficulty": "easy",
+   "stem": "How many hours of continuing education must a Utah licensed electrician complete each two-year term?",
+   "options": {
+    "A": "24 hours",
+    "B": "16 hours",
+    "C": "8 hours",
+    "D": "12 hours"
+   },
+   "correct": "B",
+   "explanation": "At least 16 hours per two-year term.",
+   "legal_ref": "R156-55b-304(1)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-031",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "Of the 16 required CE hours, at least how many must be core education?",
+   "options": {
+    "A": "4 hours",
+    "B": "12 hours",
+    "C": "16 hours",
+    "D": "8 hours"
+   },
+   "correct": "B",
+   "explanation": "At least 12 hours must be core; the other 4 may be core or professional.",
+   "legal_ref": "R156-55b-304(1)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-032",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "Core continuing education for Utah electricians consists of:",
+   "options": {
+    "A": "16 hours on any electrical topic",
+    "B": "8 hours on the NEC and 4 hours on NFPA 70E",
+    "C": "4 hours on the NEC and 8 hours on business law",
+    "D": "12 hours on OSHA"
+   },
+   "correct": "B",
+   "explanation": "Core is 8 hours NEC plus 4 hours NFPA 70E.",
+   "legal_ref": "R156-55b-304(2)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-033",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "Which topic counts as \"professional\" (not core) continuing education?",
+   "options": {
+    "A": "Motors and motor controls",
+    "B": "NFPA 70E",
+    "C": "None; all CE is core",
+    "D": "NEC changes"
+   },
+   "correct": "A",
+   "explanation": "Professional CE includes OSHA/MSHA, motors and controls, tool usage, and supervision skills.",
+   "legal_ref": "R156-55b-304(3)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-034",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "Which is an acceptable type of CE provider under the Utah electrician rule?",
+   "options": {
+    "A": "Any individual electrician",
+    "B": "A professional association involved in the construction trades",
+    "C": "A social media channel",
+    "D": "A licensee's own company with no program"
+   },
+   "correct": "B",
+   "explanation": "Accredited schools, government agencies, trade associations, and commercial CE providers qualify.",
+   "legal_ref": "R156-55b-304(5)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-035",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "How must a Utah electrician license normally be renewed?",
+   "options": {
+    "A": "In person only",
+    "B": "Online on a form approved by the Division",
+    "C": "By mail only",
+    "D": "Automatically, with no form"
+   },
+   "correct": "B",
+   "explanation": "Renewal is online unless the Division allows otherwise in writing.",
+   "legal_ref": "R156-55b-303(4)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-036",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "A Utah license that is not renewed before the expiration date shown on it:",
+   "options": {
+    "A": "Automatically expires",
+    "B": "Is renewed automatically",
+    "C": "Remains valid for 1 year",
+    "D": "Converts to inactive status"
+   },
+   "correct": "A",
+   "explanation": "Licenses not renewed by the expiration date automatically expire.",
+   "legal_ref": "58-1-308(2)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-037",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "renewal",
+   "difficulty": "hard",
+   "stem": "The Division may defer or waive CE requirements for:",
+   "options": {
+    "A": "An instructor of an approved program of electrical study",
+    "B": "Any licensee who asks",
+    "C": "Licensees with no violations",
+    "D": "Licensees over 50"
+   },
+   "correct": "A",
+   "explanation": "Instructors, regularly attending board members, and others under R156-1-308d may be deferred or waived.",
+   "legal_ref": "R156-55b-304(4)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-038",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "conduct",
+   "difficulty": "medium",
+   "stem": "On a non-residential project, a licensed supervisor may supervise up to how many licensed apprentice electricians?",
+   "options": {
+    "A": "One",
+    "B": "Three",
+    "C": "Two",
+    "D": "Four"
+   },
+   "correct": "C",
+   "explanation": "The limit is two apprentices on non-residential projects.",
+   "legal_ref": "R156-55b-401(2)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-039",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "conduct",
+   "difficulty": "medium",
+   "stem": "Beginning in the fourth year of training, a licensed apprentice electrician may work without supervision for no more than:",
+   "options": {
+    "A": "8 hours in any 24-hour period",
+    "B": "40 hours per week",
+    "C": "4 hours per day",
+    "D": "Unlimited hours"
+   },
+   "correct": "A",
+   "explanation": "Fourth-year apprentices may work unsupervised up to 8 hours in 24.",
+   "legal_ref": "58-55-303(6)(b) (eff. 2027-01-01; formerly 58-55-302(3)(j))",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-040",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "conduct",
+   "difficulty": "medium",
+   "stem": "A licensed apprentice electrician must be under the immediate supervision of:",
+   "options": {
+    "A": "A building inspector",
+    "B": "Any licensed contractor",
+    "C": "A licensed master, journeyman, residential master, or residential journeyman electrician",
+    "D": "Any person with 2 years of experience"
+   },
+   "correct": "C",
+   "explanation": "Supervisors must be licensed master or journeyman (including residential) electricians.",
+   "legal_ref": "58-55-303(6)(b) (eff. 2027-01-01; formerly 58-55-302(3)(j))",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-041",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "conduct",
+   "difficulty": "medium",
+   "stem": "Under the Utah rule, failing to provide proof of completed CE within how many days of the Division's request is unprofessional conduct?",
+   "options": {
+    "A": "30 days",
+    "B": "60 days",
+    "C": "90 days",
+    "D": "10 days"
+   },
+   "correct": "A",
+   "explanation": "Proof of CE must be provided within 30 days of request.",
+   "legal_ref": "R156-55b-501",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-042",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "conduct",
+   "difficulty": "medium",
+   "stem": "Which is defined as unprofessional conduct for a Utah electrician?",
+   "options": {
+    "A": "Buying tools on credit",
+    "B": "Working overtime",
+    "C": "Belonging to a union",
+    "D": "Failing to be knowledgeable of the electrician licensing laws and rules"
+   },
+   "correct": "D",
+   "explanation": "Not knowing the licensing laws and rules is listed as unprofessional conduct.",
+   "legal_ref": "R156-55b-501",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-043",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "conduct",
+   "difficulty": "medium",
+   "stem": "A journeyman doing electrical work fails to show their license number when asked. This is:",
+   "options": {
+    "A": "Allowed if a supervisor is present",
+    "B": "Unprofessional conduct",
+    "C": "Not regulated",
+    "D": "Only a contractor issue"
+   },
+   "correct": "B",
+   "explanation": "Failing to timely provide the license or number on request is unprofessional conduct.",
+   "legal_ref": "R156-55b-501",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-044",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "conduct",
+   "difficulty": "medium",
+   "stem": "Allowing your Utah electrician license to be used by another person, except as allowed by law, is:",
+   "options": {
+    "A": "Permitted on residential jobs",
+    "B": "Unprofessional only if paid",
+    "C": "Permitted for family members",
+    "D": "Unlawful conduct"
+   },
+   "correct": "D",
+   "explanation": "Letting another use your license is unlawful conduct.",
+   "legal_ref": "58-55-601 (eff. 2027-01-01; formerly 58-55-501)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-045",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "conduct",
+   "difficulty": "medium",
+   "stem": "A journeyman who exceeds the number of apprentices allowed under their supervision commits:",
+   "options": {
+    "A": "Only a CE violation",
+    "B": "A violation by the apprentice only",
+    "C": "No violation if the work passes inspection",
+    "D": "Unlawful conduct"
+   },
+   "correct": "D",
+   "explanation": "Failing to supervise or exceeding the apprentice ratio is unlawful conduct.",
+   "legal_ref": "58-55-601 (eff. 2027-01-01; formerly 58-55-501)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-046",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "conduct",
+   "difficulty": "medium",
+   "stem": "Failing to obtain a building permit when required by law or rule is:",
+   "options": {
+    "A": "Only the owner's responsibility",
+    "B": "Unlawful conduct",
+    "C": "Only a city matter",
+    "D": "Acceptable for small jobs"
+   },
+   "correct": "B",
+   "explanation": "Not obtaining a required permit is listed as unlawful conduct.",
+   "legal_ref": "58-55-601 (eff. 2027-01-01; formerly 58-55-501)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-047",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "conduct",
+   "difficulty": "medium",
+   "stem": "Acting in a construction trade beyond the scope of the license held is:",
+   "options": {
+    "A": "Unlawful conduct",
+    "B": "Allowed in emergencies only",
+    "C": "Allowed with owner consent",
+    "D": "Allowed for journeymen"
+   },
+   "correct": "A",
+   "explanation": "Working beyond license scope is unlawful.",
+   "legal_ref": "58-55-601 (eff. 2027-01-01; formerly 58-55-501)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-048",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "conduct",
+   "difficulty": "hard",
+   "stem": "Under Utah Code, violating the unlicensed-practice provision of 58-55-601(1) is classified as:",
+   "options": {
+    "A": "A civil warning only",
+    "B": "A class A misdemeanor",
+    "C": "A felony",
+    "D": "An infraction only"
+   },
+   "correct": "B",
+   "explanation": "Listed violations, including unlicensed practice, are class A misdemeanors.",
+   "legal_ref": "58-55-602 (eff. 2027-01-01; formerly 58-55-503)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-049",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "conduct",
+   "difficulty": "hard",
+   "stem": "A person who receives a Division citation and wants to contest it must notify the Division in writing within:",
+   "options": {
+    "A": "20 calendar days after issuance",
+    "B": "30 days",
+    "C": "60 days",
+    "D": "10 days"
+   },
+   "correct": "A",
+   "explanation": "Under Utah Code 58-55-604 (effective Jan 1, 2027; formerly 58-55-503), a recipient contesting a citation must request a hearing in writing within 20 calendar days after the citation is issued.",
+   "legal_ref": "58-55-604 (eff. 2027-01-01; formerly 58-55-503)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-UT-050",
+   "type": "state_law",
+   "state_scope": [
+    "UT"
+   ],
+   "category": "conduct",
+   "difficulty": "medium",
+   "stem": "Discipline of a licensee by another state's licensing authority may be treated in Utah as:",
+   "options": {
+    "A": "Automatic revocation",
+    "B": "A matter for the federal government",
+    "C": "Unprofessional conduct, if the conduct would be grounds for discipline in Utah",
+    "D": "Irrelevant to Utah licensure"
+   },
+   "correct": "C",
+   "explanation": "Out-of-state discipline can be unprofessional conduct in Utah.",
+   "legal_ref": "58-1-501(2)",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  }
+ ]
+}

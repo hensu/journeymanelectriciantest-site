@@ -1,0 +1,8004 @@
+{
+ "schema": "../schemas/drill.schema.json",
+ "editions": [
+  "2020",
+  "2023",
+  "2026"
+ ],
+ "ref_numbering_note": "nec_ref is the section number valid in the editions listed in nec_editions",
+ "count": 274,
+ "items": [
+  {
+   "id": "D-001",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "easy",
+   "situation": "You need the minimum size for service-entrance conductors on a one-family dwelling.",
+   "options": {
+    "A": "215.4",
+    "B": "310.12",
+    "C": "230.42",
+    "D": "230.31"
+   },
+   "correct": "C",
+   "correct_ref": "230.42",
+   "hint": "Look in the article for services, the part on service-entrance conductors.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-002",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "medium",
+   "situation": "You want to know how many service disconnects are allowed in one grouped location.",
+   "options": {
+    "A": "230.71",
+    "B": "225.33",
+    "C": "230.82",
+    "D": "230.70"
+   },
+   "correct": "A",
+   "correct_ref": "230.71",
+   "hint": "Services article, the section right after the disconnect location rule.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-003",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "medium",
+   "situation": "You must locate the service disconnect: inside nearest the point where conductors enter, or outside.",
+   "options": {
+    "A": "225.32",
+    "B": "110.26",
+    "C": "230.71",
+    "D": "230.70"
+   },
+   "correct": "D",
+   "correct_ref": "230.70",
+   "hint": "Services article, the general requirement for the disconnecting means.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-004",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "hard",
+   "situation": "A one- or two-family dwelling needs an outdoor service disconnect marked EMERGENCY DISCONNECT for first responders.",
+   "options": {
+    "A": "700.12",
+    "B": "230.85",
+    "C": "230.71",
+    "D": "230.70"
+   },
+   "correct": "D",
+   "correct_ref": "230.70",
+   "hint": "In 2026 the old standalone emergency-disconnect section was folded into the general disconnect-location rule.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-005",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "medium",
+   "situation": "You need the vertical clearance for overhead service drop conductors over a residential driveway.",
+   "options": {
+    "A": "230.24(B)",
+    "B": "225.18",
+    "C": "230.26",
+    "D": "230.9"
+   },
+   "correct": "A",
+   "correct_ref": "230.24(B)",
+   "hint": "Services article, clearances of overhead service conductors.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-006",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "medium",
+   "situation": "You must check the clearance of service conductors from a window that opens.",
+   "options": {
+    "A": "225.19",
+    "B": "230.24",
+    "C": "230.9(A)",
+    "D": "110.26"
+   },
+   "correct": "C",
+   "correct_ref": "230.9(A)",
+   "hint": "Services article, the early section on clearances from building openings.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-007",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "medium",
+   "situation": "You need to know how many services a building may have.",
+   "options": {
+    "A": "225.30",
+    "B": "230.4",
+    "C": "230.2",
+    "D": "230.40"
+   },
+   "correct": "B",
+   "correct_ref": "230.4",
+   "hint": "In 2026 this rule was renumbered from 230.2.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-008",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "medium",
+   "situation": "You must determine the minimum rating of the service disconnect for a one-family dwelling.",
+   "options": {
+    "A": "120.82",
+    "B": "230.79(D)",
+    "C": "230.42",
+    "D": "230.79(C)"
+   },
+   "correct": "D",
+   "correct_ref": "230.79(C)",
+   "hint": "Services article, rating of the service disconnecting means.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-009",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "medium",
+   "situation": "You must confirm the required surge-protective device for a dwelling service.",
+   "options": {
+    "A": "230.67",
+    "B": "285.25",
+    "C": "242.9",
+    "D": "230.71"
+   },
+   "correct": "A",
+   "correct_ref": "230.67",
+   "hint": "Services article, a section added in the 2020 cycle.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-010",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "easy",
+   "situation": "You must identify which conductors are allowed to enter a service raceway.",
+   "options": {
+    "A": "230.8",
+    "B": "300.5",
+    "C": "230.40",
+    "D": "230.7"
+   },
+   "correct": "D",
+   "correct_ref": "230.7",
+   "hint": "Services article, conductors considered outside the building and other conductors in raceway.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-011",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "medium",
+   "situation": "Service conductors are installed under at least 2 in. of concrete beneath a building; are they outside the building?",
+   "options": {
+    "A": "300.7",
+    "B": "230.6",
+    "C": "230.24",
+    "D": "230.7"
+   },
+   "correct": "B",
+   "correct_ref": "230.6",
+   "hint": "Services article, conductors considered outside the building.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-012",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "medium",
+   "situation": "You need the sizing table for a grounding electrode conductor based on the service conductor size.",
+   "options": {
+    "A": "Table 250.122",
+    "B": "Table 250.66",
+    "C": "Table 250.102(C)(1)",
+    "D": "Table 310.16"
+   },
+   "correct": "B",
+   "correct_ref": "Table 250.66",
+   "hint": "Grounding article, the GEC table.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-013",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "medium",
+   "situation": "You need the minimum size of a supply-side bonding jumper on the line side of the service.",
+   "options": {
+    "A": "Table 250.66",
+    "B": "Table 250.122",
+    "C": "Table 310.16",
+    "D": "Table 250.102(C)(1)"
+   },
+   "correct": "D",
+   "correct_ref": "Table 250.102(C)(1)",
+   "hint": "Grounding article, bonding part, table for supply-side jumpers.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-014",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "medium",
+   "situation": "You must list the electrodes that make up the grounding electrode system.",
+   "options": {
+    "A": "250.52",
+    "B": "250.50",
+    "C": "250.66",
+    "D": "250.53"
+   },
+   "correct": "A",
+   "correct_ref": "250.52",
+   "hint": "Grounding article, the list of electrodes permitted.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-015",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "medium",
+   "situation": "You need to know when a single ground rod must be supplemented by a second electrode.",
+   "options": {
+    "A": "250.53(A)(2)",
+    "B": "250.56",
+    "C": "250.52(A)(5)",
+    "D": "250.50"
+   },
+   "correct": "A",
+   "correct_ref": "250.53(A)(2)",
+   "hint": "Grounding article, installation of electrodes, the 25-ohm provision.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-016",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "medium",
+   "situation": "You must find the minimum length of a ground rod in contact with soil.",
+   "options": {
+    "A": "250.66",
+    "B": "250.53(A)(4)",
+    "C": "250.64",
+    "D": "250.52(A)(5)"
+   },
+   "correct": "B",
+   "correct_ref": "250.53(A)(4)",
+   "hint": "Grounding article, rod installation requirements.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-017",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "medium",
+   "situation": "You need the rule for where the main bonding jumper is installed in the service.",
+   "options": {
+    "A": "250.28",
+    "B": "250.30",
+    "C": "250.24(B)",
+    "D": "250.32"
+   },
+   "correct": "C",
+   "correct_ref": "250.24(B)",
+   "hint": "Grounding article, grounding service-supplied AC systems.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-018",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "hard",
+   "situation": "You must size the main bonding jumper for a service.",
+   "options": {
+    "A": "250.122",
+    "B": "250.28(D)",
+    "C": "250.66",
+    "D": "250.102(C)"
+   },
+   "correct": "B",
+   "correct_ref": "250.28(D)",
+   "hint": "Grounding article, main and system bonding jumpers section.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-019",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "medium",
+   "situation": "You need the rule for bonding interior metal water piping.",
+   "options": {
+    "A": "250.122",
+    "B": "250.104(A)",
+    "C": "250.68",
+    "D": "250.52(A)(1)"
+   },
+   "correct": "B",
+   "correct_ref": "250.104(A)",
+   "hint": "Grounding article, bonding of piping systems.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-020",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "medium",
+   "situation": "You must connect a GEC to a concrete-encased electrode; what size limit applies?",
+   "options": {
+    "A": "250.53",
+    "B": "250.66(B)",
+    "C": "250.66(A)",
+    "D": "250.64"
+   },
+   "correct": "B",
+   "correct_ref": "250.66(B)",
+   "hint": "Grounding article, the GEC sizing section, subsection for concrete-encased electrodes.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-021",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "medium",
+   "situation": "You need the rules for protecting and installing the grounding electrode conductor.",
+   "options": {
+    "A": "250.66",
+    "B": "250.70",
+    "C": "250.62",
+    "D": "250.64"
+   },
+   "correct": "D",
+   "correct_ref": "250.64",
+   "hint": "Grounding article, GEC installation.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-022",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "medium",
+   "situation": "You must find how to connect the GEC to the electrode with clamps.",
+   "options": {
+    "A": "250.68",
+    "B": "250.8",
+    "C": "250.70",
+    "D": "250.64"
+   },
+   "correct": "C",
+   "correct_ref": "250.70",
+   "hint": "Grounding article, methods of GEC connection.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-023",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "medium",
+   "situation": "You must provide an intersystem bonding termination at the service.",
+   "options": {
+    "A": "250.92",
+    "B": "800.100",
+    "C": "250.104",
+    "D": "250.94"
+   },
+   "correct": "D",
+   "correct_ref": "250.94",
+   "hint": "Grounding article, bonding for communication systems.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-024",
+   "type": "drill",
+   "topic_code": "SVC",
+   "topic": "Services",
+   "difficulty": "hard",
+   "situation": "You need the rules for bonding service raceways with threaded fittings or bonding jumpers.",
+   "options": {
+    "A": "250.94",
+    "B": "250.97",
+    "C": "250.102",
+    "D": "250.92(B)"
+   },
+   "correct": "D",
+   "correct_ref": "250.92(B)",
+   "hint": "Grounding article, bonding of equipment for services.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-025",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "easy",
+   "situation": "You need to size feeder conductors that carry continuous and noncontinuous loads.",
+   "options": {
+    "A": "210.19(A)",
+    "B": "215.4(A)",
+    "C": "215.5",
+    "D": "230.42"
+   },
+   "correct": "B",
+   "correct_ref": "215.4(A)",
+   "hint": "2026 renumbered the feeder conductor sizing section from 215.2.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-025-E23",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "easy",
+   "situation": "You need to size feeder conductors that carry continuous and noncontinuous loads.",
+   "options": {
+    "A": "210.19(A)",
+    "B": "215.2(A)",
+    "C": "215.3",
+    "D": "230.42"
+   },
+   "correct": "B",
+   "correct_ref": "215.2(A)",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 215.2(A).",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-025",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-026",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You need to size the overcurrent device for a feeder.",
+   "options": {
+    "A": "210.20",
+    "B": "240.4",
+    "C": "215.4",
+    "D": "215.5"
+   },
+   "correct": "D",
+   "correct_ref": "215.5",
+   "hint": "2026 renumbered the feeder OCPD section from 215.3.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-026-E23",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You need to size the overcurrent device for a feeder.",
+   "options": {
+    "A": "210.20",
+    "B": "240.4",
+    "C": "215.2",
+    "D": "215.3"
+   },
+   "correct": "D",
+   "correct_ref": "215.3",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 215.3.",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-026",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-027",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You need the demand factors for general lighting in a dwelling load calculation.",
+   "options": {
+    "A": "Table 220.84",
+    "B": "Table 120.45",
+    "C": "Table 120.55",
+    "D": "Table 120.54"
+   },
+   "correct": "B",
+   "correct_ref": "Table 120.45",
+   "hint": "2026 moved load calcs to Article 120.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-027-E23",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You need the demand factors for general lighting in a dwelling load calculation.",
+   "options": {
+    "A": "Table 220.84",
+    "B": "Table 220.45",
+    "C": "Table 220.55",
+    "D": "Table 220.54"
+   },
+   "correct": "B",
+   "correct_ref": "Table 220.45",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at Table 220.45.",
+   "nec_editions": [
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-027",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-028",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You need the demand values for household ranges over 1 3/4 kW.",
+   "options": {
+    "A": "Table 120.45",
+    "B": "Table 120.84",
+    "C": "Table 120.55",
+    "D": "Table 120.54"
+   },
+   "correct": "C",
+   "correct_ref": "Table 120.55",
+   "hint": "2026 Article 120, the range table.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-028-E23",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You need the demand values for household ranges over 1 3/4 kW.",
+   "options": {
+    "A": "Table 220.45",
+    "B": "Table 220.84",
+    "C": "Table 220.55",
+    "D": "Table 220.54"
+   },
+   "correct": "C",
+   "correct_ref": "Table 220.55",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at Table 220.55.",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-028",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-029",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You need demand factors for household clothes dryers.",
+   "options": {
+    "A": "Table 120.53",
+    "B": "Table 120.45",
+    "C": "Table 120.55",
+    "D": "Table 120.54"
+   },
+   "correct": "D",
+   "correct_ref": "Table 120.54",
+   "hint": "2026 Article 120, the dryer table.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-029-E23",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You need demand factors for household clothes dryers.",
+   "options": {
+    "A": "Table 220.53",
+    "B": "Table 220.45",
+    "C": "Table 220.55",
+    "D": "Table 220.54"
+   },
+   "correct": "D",
+   "correct_ref": "Table 220.54",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at Table 220.54.",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-029",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-030",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You must apply the 75% demand factor to four or more fastened-in-place appliances.",
+   "options": {
+    "A": "120.54",
+    "B": "120.60",
+    "C": "120.52",
+    "D": "120.53"
+   },
+   "correct": "D",
+   "correct_ref": "120.53",
+   "hint": "2026 Article 120, appliance load for dwellings.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-030-E23",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You must apply the 75% demand factor to four or more fastened-in-place appliances.",
+   "options": {
+    "A": "220.54",
+    "B": "220.60",
+    "C": "220.52",
+    "D": "220.53"
+   },
+   "correct": "D",
+   "correct_ref": "220.53",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 220.53.",
+   "nec_editions": [
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-030",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-031",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You must account for small-appliance and laundry circuits in a dwelling feeder calc.",
+   "options": {
+    "A": "120.53",
+    "B": "120.52",
+    "C": "210.11(C)",
+    "D": "120.41"
+   },
+   "correct": "B",
+   "correct_ref": "120.52",
+   "hint": "2026 Article 120 standard method.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-031-E23",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You must account for small-appliance and laundry circuits in a dwelling feeder calc.",
+   "options": {
+    "A": "220.53",
+    "B": "220.52",
+    "C": "210.11(C)",
+    "D": "220.41"
+   },
+   "correct": "B",
+   "correct_ref": "220.52",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 220.52.",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-031",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-032",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You must decide whether to include heating or air conditioning in a load calc when both are present.",
+   "options": {
+    "A": "120.60",
+    "B": "120.53",
+    "C": "120.82",
+    "D": "440.34"
+   },
+   "correct": "A",
+   "correct_ref": "120.60",
+   "hint": "2026 Article 120, the noncoincident loads section.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-032-E23",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You must decide whether to include heating or air conditioning in a load calc when both are present.",
+   "options": {
+    "A": "220.60",
+    "B": "220.53",
+    "C": "220.82",
+    "D": "440.34"
+   },
+   "correct": "A",
+   "correct_ref": "220.60",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 220.60.",
+   "nec_editions": [
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-032",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-033",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "hard",
+   "situation": "You want to use the optional calculation for a dwelling unit.",
+   "options": {
+    "A": "120.45",
+    "B": "120.82",
+    "C": "120.84",
+    "D": "120.41"
+   },
+   "correct": "B",
+   "correct_ref": "120.82",
+   "hint": "2026 Article 120, optional feeder and service calculations.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-033-E23",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "hard",
+   "situation": "You want to use the optional calculation for a dwelling unit.",
+   "options": {
+    "A": "220.45",
+    "B": "220.82",
+    "C": "220.84",
+    "D": "220.41"
+   },
+   "correct": "B",
+   "correct_ref": "220.82",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 220.82.",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-033",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-034",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "hard",
+   "situation": "You need the optional calculation for multifamily dwellings.",
+   "options": {
+    "A": "120.84",
+    "B": "120.45",
+    "C": "120.82",
+    "D": "120.61"
+   },
+   "correct": "A",
+   "correct_ref": "120.84",
+   "hint": "2026 Article 120, optional calculations part.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-034-E23",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "hard",
+   "situation": "You need the optional calculation for multifamily dwellings.",
+   "options": {
+    "A": "220.84",
+    "B": "220.45",
+    "C": "220.82",
+    "D": "220.61"
+   },
+   "correct": "A",
+   "correct_ref": "220.84",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 220.84.",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-034",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-035",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You must size the feeder neutral (maximum unbalanced load).",
+   "options": {
+    "A": "250.122",
+    "B": "120.61",
+    "C": "120.45",
+    "D": "215.4"
+   },
+   "correct": "B",
+   "correct_ref": "120.61",
+   "hint": "2026 Article 120, the feeder or service neutral load section.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "needs-review",
+   "review_reason": "Confirm 2026 numbering for neutral load",
+   "review_check": "120.61",
+   "origin": "original"
+  },
+  {
+   "id": "D-035-E23",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You must size the feeder neutral (maximum unbalanced load).",
+   "options": {
+    "A": "250.122",
+    "B": "220.61",
+    "C": "220.45",
+    "D": "215.2"
+   },
+   "correct": "B",
+   "correct_ref": "220.61",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 220.61.",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-035",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-036",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You need the minimum lighting load per square foot for a commercial occupancy.",
+   "options": {
+    "A": "Table 120.55",
+    "B": "Table 120.45",
+    "C": "Table 120.42(A)",
+    "D": "120.13"
+   },
+   "correct": "C",
+   "correct_ref": "Table 120.42(A)",
+   "hint": "2026 Article 120, general lighting by occupancy.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-036-E23",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You need the minimum lighting load per square foot for a commercial occupancy.",
+   "options": {
+    "A": "Table 220.55",
+    "B": "Table 220.45",
+    "C": "Table 220.42(A)",
+    "D": "220.13"
+   },
+   "correct": "C",
+   "correct_ref": "Table 220.42(A)",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at Table 220.42(A).",
+   "nec_editions": [
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-036",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-037",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You need to protect a feeder tap that is not over 10 ft long.",
+   "options": {
+    "A": "240.21(B)(2)",
+    "B": "240.21(C)",
+    "C": "240.21(B)(1)",
+    "D": "430.28"
+   },
+   "correct": "C",
+   "correct_ref": "240.21(B)(1)",
+   "hint": "Overcurrent article, location in circuit, feeder taps.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-038",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You need the rules for a 25-ft feeder tap.",
+   "options": {
+    "A": "240.21(B)(2)",
+    "B": "240.21(B)(1)",
+    "C": "210.19",
+    "D": "240.21(B)(3)"
+   },
+   "correct": "A",
+   "correct_ref": "240.21(B)(2)",
+   "hint": "Overcurrent article, feeder taps, the second option.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-039",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "hard",
+   "situation": "You need the rules for conductors on the secondary side of a transformer.",
+   "options": {
+    "A": "450.5",
+    "B": "240.21(B)",
+    "C": "240.21(C)",
+    "D": "215.4"
+   },
+   "correct": "C",
+   "correct_ref": "240.21(C)",
+   "hint": "Overcurrent article, location in circuit, transformer secondary conductors.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-040",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "A detached garage is supplied by a feeder; how many feeders may supply it?",
+   "options": {
+    "A": "215.4",
+    "B": "225.30",
+    "C": "230.4",
+    "D": "225.32"
+   },
+   "correct": "B",
+   "correct_ref": "225.30",
+   "hint": "Outside branch circuits and feeders article, number of supplies.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-041",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You need the feeder EGC sizing table.",
+   "options": {
+    "A": "Table 310.16",
+    "B": "Table 250.122",
+    "C": "Table 250.66",
+    "D": "Table 250.102(C)(1)"
+   },
+   "correct": "B",
+   "correct_ref": "Table 250.122",
+   "hint": "Grounding article, the EGC table based on OCPD rating.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-042",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You must ground a detached building supplied by a feeder.",
+   "options": {
+    "A": "225.32",
+    "B": "250.32",
+    "C": "250.24",
+    "D": "250.30"
+   },
+   "correct": "B",
+   "correct_ref": "250.32",
+   "hint": "Grounding article, buildings supplied by feeders or branch circuits.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-043",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You need the feeder conductor ampacity rules for dwelling services and feeders using the 83% adjustment.",
+   "options": {
+    "A": "310.12",
+    "B": "120.82",
+    "C": "230.42",
+    "D": "310.16"
+   },
+   "correct": "A",
+   "correct_ref": "310.12",
+   "hint": "Conductor article, single-phase dwelling services and feeders.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-044",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You must identify the high leg in a 4-wire delta feeder.",
+   "options": {
+    "A": "408.3(E)",
+    "B": "200.7",
+    "C": "230.56",
+    "D": "110.15"
+   },
+   "correct": "D",
+   "correct_ref": "110.15",
+   "hint": "General article and service article both have orange marking rules; this one is in Chapter 1.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-045",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "easy",
+   "situation": "You need the list of locations requiring GFCI protection in a dwelling.",
+   "options": {
+    "A": "210.8(A)",
+    "B": "210.8(B)",
+    "C": "210.12",
+    "D": "406.4"
+   },
+   "correct": "A",
+   "correct_ref": "210.8(A)",
+   "hint": "Branch circuit article, GFCI section, first subsection.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-046",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You need GFCI requirements for a commercial kitchen.",
+   "options": {
+    "A": "422.5",
+    "B": "210.8(B)",
+    "C": "210.12",
+    "D": "210.8(A)"
+   },
+   "correct": "B",
+   "correct_ref": "210.8(B)",
+   "hint": "Branch circuit article, GFCI section, other than dwelling units.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-047",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You must provide AFCI protection for bedroom circuits.",
+   "options": {
+    "A": "406.4(D)",
+    "B": "210.8(A)",
+    "C": "210.11",
+    "D": "210.12(A)"
+   },
+   "correct": "D",
+   "correct_ref": "210.12(A)",
+   "hint": "Branch circuit article, arc-fault section.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-048",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You must decide whether a replaced receptacle needs AFCI or GFCI protection.",
+   "options": {
+    "A": "404.22",
+    "B": "210.8",
+    "C": "210.12(D)",
+    "D": "406.12(D)"
+   },
+   "correct": "D",
+   "correct_ref": "406.12(D)",
+   "hint": "Receptacle article; in 2026 the replacement rules moved from 406.4(D).",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-048-E23",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You must decide whether a replaced receptacle needs AFCI or GFCI protection.",
+   "options": {
+    "A": "404.22",
+    "B": "210.8",
+    "C": "210.12(D)",
+    "D": "406.4(D)(3)"
+   },
+   "correct": "D",
+   "correct_ref": "406.4(D)(3)",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 406.4(D)(3).",
+   "nec_editions": [
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-048",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-049",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You need to know how many 20-A small-appliance circuits a kitchen requires.",
+   "options": {
+    "A": "210.52(B)",
+    "B": "210.23",
+    "C": "120.52",
+    "D": "210.11(C)(1)"
+   },
+   "correct": "D",
+   "correct_ref": "210.11(C)(1)",
+   "hint": "Branch circuit article, required dwelling branch circuits.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-050",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You need the bathroom branch circuit requirement.",
+   "options": {
+    "A": "210.8(A)",
+    "B": "210.52(D)",
+    "C": "210.11(C)(3)",
+    "D": "210.23"
+   },
+   "correct": "C",
+   "correct_ref": "210.11(C)(3)",
+   "hint": "Branch circuit article, required dwelling circuits, bathrooms.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-051",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You must space receptacles along dwelling walls (6 ft / 12 ft rule).",
+   "options": {
+    "A": "210.52(C)",
+    "B": "210.52(A)",
+    "C": "406.4",
+    "D": "210.50"
+   },
+   "correct": "B",
+   "correct_ref": "210.52(A)",
+   "hint": "Branch circuit article, required receptacle outlets, general provisions.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-052",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You must locate kitchen countertop receptacles.",
+   "options": {
+    "A": "406.5",
+    "B": "210.52(C)",
+    "C": "210.52(A)",
+    "D": "210.52(B)"
+   },
+   "correct": "B",
+   "correct_ref": "210.52(C)",
+   "hint": "Branch circuit article, receptacle outlets, countertops.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-053",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You need the required outdoor receptacles at a one-family dwelling.",
+   "options": {
+    "A": "210.8(A)",
+    "B": "210.52(E)",
+    "C": "406.9",
+    "D": "210.52(G)"
+   },
+   "correct": "B",
+   "correct_ref": "210.52(E)",
+   "hint": "Branch circuit article, receptacle outlets, outdoor.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-054",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You need the receptacle required within 25 ft of HVAC equipment.",
+   "options": {
+    "A": "210.52(E)",
+    "B": "210.63",
+    "C": "210.8",
+    "D": "440.14"
+   },
+   "correct": "B",
+   "correct_ref": "210.63",
+   "hint": "Branch circuit article, equipment requiring servicing.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-055",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You must provide lighting outlets at stairways and entrances in a dwelling.",
+   "options": {
+    "A": "404.8",
+    "B": "210.70(A)",
+    "C": "410.10",
+    "D": "210.70(C)"
+   },
+   "correct": "B",
+   "correct_ref": "210.70(A)",
+   "hint": "Branch circuit article, lighting outlets required.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-056",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You need permissible loads on a 20-A branch circuit serving fixed equipment and lighting.",
+   "options": {
+    "A": "210.21(B)",
+    "B": "210.19",
+    "C": "210.23(A)",
+    "D": "210.20"
+   },
+   "correct": "C",
+   "correct_ref": "210.23(A)",
+   "hint": "Branch circuit article, permissible loads, individual and multiple-outlet.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-057",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You need the maximum cord-and-plug load on a 20-A receptacle.",
+   "options": {
+    "A": "210.23",
+    "B": "Table 210.24",
+    "C": "Table 210.21(B)(2)",
+    "D": "Table 210.21(B)(3)"
+   },
+   "correct": "C",
+   "correct_ref": "Table 210.21(B)(2)",
+   "hint": "Branch circuit article, receptacle ratings and loading.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-058",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You must rate receptacles on a multi-outlet circuit.",
+   "options": {
+    "A": "406.3",
+    "B": "Table 210.21(B)(2)",
+    "C": "Table 210.24",
+    "D": "Table 210.21(B)(3)"
+   },
+   "correct": "D",
+   "correct_ref": "Table 210.21(B)(3)",
+   "hint": "Branch circuit article, receptacle rating table for circuits with two or more receptacles.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-059",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You need rules for multiwire branch circuits and simultaneous disconnect.",
+   "options": {
+    "A": "240.15",
+    "B": "210.7",
+    "C": "210.4",
+    "D": "300.13"
+   },
+   "correct": "C",
+   "correct_ref": "210.4",
+   "hint": "Branch circuit article, near the beginning.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-060",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You need branch-circuit conductor ampacity sizing with continuous loads.",
+   "options": {
+    "A": "210.19(A)",
+    "B": "215.4(A)",
+    "C": "310.14",
+    "D": "210.20"
+   },
+   "correct": "A",
+   "correct_ref": "210.19(A)",
+   "hint": "Branch circuit article, conductors minimum ampacity.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-061",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You need the branch-circuit OCPD rule with continuous loads.",
+   "options": {
+    "A": "210.20(A)",
+    "B": "210.19(A)",
+    "C": "215.5",
+    "D": "240.4"
+   },
+   "correct": "A",
+   "correct_ref": "210.20(A)",
+   "hint": "Branch circuit article, overcurrent protection.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-062",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You need the ampacity table for insulated conductors in raceway.",
+   "options": {
+    "A": "Table 310.16",
+    "B": "Table 400.5(A)",
+    "C": "Table 310.12",
+    "D": "Table 310.17"
+   },
+   "correct": "A",
+   "correct_ref": "Table 310.16",
+   "hint": "Conductor article, the main ampacity table.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-063",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You must correct ampacity for ambient temperature.",
+   "options": {
+    "A": "310.15(C)",
+    "B": "310.16",
+    "C": "110.14(C)",
+    "D": "310.15(B)"
+   },
+   "correct": "D",
+   "correct_ref": "310.15(B)",
+   "hint": "Conductor article, ampacity correction factors.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-064",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You must adjust ampacity for more than three current-carrying conductors.",
+   "options": {
+    "A": "310.15(C)(1)",
+    "B": "310.15(E)",
+    "C": "Chapter 9, Table 1",
+    "D": "310.15(B)"
+   },
+   "correct": "A",
+   "correct_ref": "310.15(C)(1)",
+   "hint": "Conductor article, adjustment factors table.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-065",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You need the small-conductor OCPD limits (14, 12, 10 AWG).",
+   "options": {
+    "A": "210.19",
+    "B": "240.6(A)",
+    "C": "310.16",
+    "D": "240.4(D)"
+   },
+   "correct": "D",
+   "correct_ref": "240.4(D)",
+   "hint": "Overcurrent article, protection of conductors.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-066",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You need the list of standard OCPD ratings.",
+   "options": {
+    "A": "240.83",
+    "B": "210.3",
+    "C": "240.6(A)",
+    "D": "240.4(B)"
+   },
+   "correct": "C",
+   "correct_ref": "240.6(A)",
+   "hint": "Overcurrent article, standard ampere ratings.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-067",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You must check the termination temperature limit for a 100-A circuit.",
+   "options": {
+    "A": "110.14(C)",
+    "B": "310.15(B)",
+    "C": "310.16",
+    "D": "240.4"
+   },
+   "correct": "A",
+   "correct_ref": "110.14(C)",
+   "hint": "General requirements article, electrical connections, temperature limitations.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-068",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You must locate overcurrent devices so they are readily accessible and not over 6 ft 7 in.",
+   "options": {
+    "A": "240.24(D)",
+    "B": "110.26",
+    "C": "240.24(A)",
+    "D": "404.8"
+   },
+   "correct": "C",
+   "correct_ref": "240.24(A)",
+   "hint": "Overcurrent article, location in or on premises.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-069",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "OCPDs may not be in bathrooms of dwelling units.",
+   "options": {
+    "A": "408.37",
+    "B": "240.24(E)",
+    "C": "240.24(D)",
+    "D": "210.8(A)"
+   },
+   "correct": "B",
+   "correct_ref": "240.24(E)",
+   "hint": "Overcurrent article, location in premises.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-070",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You need color rules for the grounded conductor.",
+   "options": {
+    "A": "210.5",
+    "B": "200.7",
+    "C": "250.119",
+    "D": "310.10"
+   },
+   "correct": "B",
+   "correct_ref": "200.7",
+   "hint": "2026 renumbered the grounded conductor identification section from 200.6.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-070-E23",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You need color rules for the grounded conductor.",
+   "options": {
+    "A": "210.5",
+    "B": "200.6",
+    "C": "250.119",
+    "D": "310.10"
+   },
+   "correct": "B",
+   "correct_ref": "200.6",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 200.6.",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-070",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-071",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You need color rules for equipment grounding conductors.",
+   "options": {
+    "A": "210.5",
+    "B": "310.10",
+    "C": "200.7",
+    "D": "250.119"
+   },
+   "correct": "D",
+   "correct_ref": "250.119",
+   "hint": "Grounding article, identification of EGCs.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-072",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You need the list of acceptable equipment grounding conductor types.",
+   "options": {
+    "A": "250.122",
+    "B": "250.146",
+    "C": "250.118",
+    "D": "250.119"
+   },
+   "correct": "C",
+   "correct_ref": "250.118",
+   "hint": "Grounding article, types of EGCs.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-073",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You must connect a receptacle grounding terminal to a box.",
+   "options": {
+    "A": "250.118",
+    "B": "406.4",
+    "C": "250.148",
+    "D": "250.146"
+   },
+   "correct": "D",
+   "correct_ref": "250.146",
+   "hint": "Grounding article, connecting receptacle grounding terminal to box.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-074",
+   "type": "drill",
+   "topic_code": "BRN",
+   "topic": "Branch Circuits",
+   "difficulty": "medium",
+   "situation": "You must connect EGCs spliced inside a box.",
+   "options": {
+    "A": "250.146",
+    "B": "314.16",
+    "C": "250.8",
+    "D": "250.148"
+   },
+   "correct": "D",
+   "correct_ref": "250.148",
+   "hint": "Grounding article, continuity of EGCs in boxes.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-075",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "easy",
+   "situation": "You need the support spacing for EMT.",
+   "options": {
+    "A": "344.30(B)",
+    "B": "352.30",
+    "C": "348.30",
+    "D": "358.30(A)"
+   },
+   "correct": "D",
+   "correct_ref": "358.30(A)",
+   "hint": "EMT article, securing and supporting.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-076",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need the support spacing for rigid metal conduit based on trade size.",
+   "options": {
+    "A": "352.30",
+    "B": "344.30(B)",
+    "C": "358.30",
+    "D": "342.30"
+   },
+   "correct": "B",
+   "correct_ref": "344.30(B)",
+   "hint": "RMC article, securing and supporting, the table for straight runs.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-077",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need support spacing for PVC conduit by trade size.",
+   "options": {
+    "A": "Table 344.30(B)(2)",
+    "B": "Table 300.7(A)",
+    "C": "358.30",
+    "D": "Table 352.30"
+   },
+   "correct": "D",
+   "correct_ref": "Table 352.30",
+   "hint": "PVC article, the support table.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-078",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You must install expansion fittings on a long PVC run exposed to temperature changes.",
+   "options": {
+    "A": "352.30",
+    "B": "300.9",
+    "C": "358.44",
+    "D": "352.44"
+   },
+   "correct": "D",
+   "correct_ref": "352.44",
+   "hint": "PVC article, expansion fittings.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-079",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need securing rules for flexible metal conduit.",
+   "options": {
+    "A": "320.30",
+    "B": "358.30",
+    "C": "350.30",
+    "D": "348.30(A)"
+   },
+   "correct": "D",
+   "correct_ref": "348.30(A)",
+   "hint": "FMC article, securing and supporting.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-080",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need securing rules for liquidtight flexible metal conduit.",
+   "options": {
+    "A": "356.30",
+    "B": "350.30(A)",
+    "C": "348.30",
+    "D": "358.30"
+   },
+   "correct": "B",
+   "correct_ref": "350.30(A)",
+   "hint": "LFMC article, securing and supporting.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-081",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need securing rules for liquidtight flexible nonmetallic conduit.",
+   "options": {
+    "A": "356.30",
+    "B": "352.30",
+    "C": "350.30",
+    "D": "362.30"
+   },
+   "correct": "A",
+   "correct_ref": "356.30",
+   "hint": "LFNC article, securing and supporting.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-082",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need securing rules for ENT.",
+   "options": {
+    "A": "352.30",
+    "B": "334.30",
+    "C": "362.30(A)",
+    "D": "356.30"
+   },
+   "correct": "C",
+   "correct_ref": "362.30(A)",
+   "hint": "ENT article, securing and supporting.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-083",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need the total bend limit between pull points for any raceway run.",
+   "options": {
+    "A": "300.24",
+    "B": "314.28",
+    "C": "344.26",
+    "D": "358.24"
+   },
+   "correct": "A",
+   "correct_ref": "300.24",
+   "hint": "2026 added a general rule in Article 300 for this.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-084",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need the maximum percent fill for conduit with three or more conductors.",
+   "options": {
+    "A": "Chapter 9, Table 1",
+    "B": "Chapter 9, Table 4",
+    "C": "Annex C",
+    "D": "Chapter 9, Table 5"
+   },
+   "correct": "A",
+   "correct_ref": "Chapter 9, Table 1",
+   "hint": "Chapter 9, the first table.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-085",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need the cross-sectional area of a specific conduit type and size.",
+   "options": {
+    "A": "Chapter 9, Table 5",
+    "B": "Chapter 9, Table 1",
+    "C": "Chapter 9, Table 8",
+    "D": "Chapter 9, Table 4"
+   },
+   "correct": "D",
+   "correct_ref": "Chapter 9, Table 4",
+   "hint": "Chapter 9, raceway dimensions.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-086",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need the area of a THHN conductor for a fill calculation.",
+   "options": {
+    "A": "Table 310.16",
+    "B": "Chapter 9, Table 8",
+    "C": "Chapter 9, Table 5",
+    "D": "Chapter 9, Table 4"
+   },
+   "correct": "C",
+   "correct_ref": "Chapter 9, Table 5",
+   "hint": "Chapter 9, conductor dimensions.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-087",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need the circular-mil area or DC resistance of a conductor for a voltage drop calc.",
+   "options": {
+    "A": "Chapter 9, Table 8",
+    "B": "Chapter 9, Table 5",
+    "C": "Table 310.16",
+    "D": "Chapter 9, Table 9"
+   },
+   "correct": "A",
+   "correct_ref": "Chapter 9, Table 8",
+   "hint": "Chapter 9, conductor properties.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-088",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need the AC resistance and reactance of conductors in conduit.",
+   "options": {
+    "A": "Chapter 9, Table 8",
+    "B": "Chapter 9, Table 5",
+    "C": "Chapter 9, Table 9",
+    "D": "Annex D"
+   },
+   "correct": "C",
+   "correct_ref": "Chapter 9, Table 9",
+   "hint": "Chapter 9, AC resistance and reactance table.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-089",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need the maximum number of same-size conductors in a conduit without calculating.",
+   "options": {
+    "A": "Chapter 9, Table 4",
+    "B": "Annex C",
+    "C": "314.16",
+    "D": "Chapter 9, Table 1"
+   },
+   "correct": "B",
+   "correct_ref": "Annex C",
+   "hint": "Informative annex with conduit fill tables.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-090",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need fill limits for a wireway.",
+   "options": {
+    "A": "Chapter 9, Table 1",
+    "B": "392.22",
+    "C": "314.16",
+    "D": "376.22"
+   },
+   "correct": "D",
+   "correct_ref": "376.22",
+   "hint": "Metal wireway article, number of conductors and ampacity.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-091",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "easy",
+   "situation": "You need minimum cover depths for underground wiring methods.",
+   "options": {
+    "A": "Table 352.30",
+    "B": "Table 300.5",
+    "C": "300.13",
+    "D": "Table 300.7(A)"
+   },
+   "correct": "D",
+   "correct_ref": "Table 300.7(A)",
+   "hint": "2026 renumbered the burial depth table.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-091-E23",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "easy",
+   "situation": "You need minimum cover depths for underground wiring methods.",
+   "options": {
+    "A": "Table 352.30",
+    "B": "Table 300.5",
+    "C": "300.11",
+    "D": "Table 300.5(A)"
+   },
+   "correct": "D",
+   "correct_ref": "Table 300.5(A)",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at Table 300.5(A).",
+   "nec_editions": [
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-091",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-092",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You must protect direct-buried conductors where they emerge from grade.",
+   "options": {
+    "A": "300.6",
+    "B": "230.50",
+    "C": "300.7(D)",
+    "D": "300.7(A)"
+   },
+   "correct": "C",
+   "correct_ref": "300.7(D)",
+   "hint": "2026 underground installations section, protection from damage subsection.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-092-E23",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You must protect direct-buried conductors where they emerge from grade.",
+   "options": {
+    "A": "300.4",
+    "B": "230.50",
+    "C": "300.5(D)",
+    "D": "300.5(A)"
+   },
+   "correct": "C",
+   "correct_ref": "300.5(D)",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 300.5(D).",
+   "nec_editions": [
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-092",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-093",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "All conductors of a circuit must run in the same raceway or cable.",
+   "options": {
+    "A": "310.10(G)",
+    "B": "300.17",
+    "C": "300.22",
+    "D": "300.5(B)"
+   },
+   "correct": "D",
+   "correct_ref": "300.5(B)",
+   "hint": "2026 renumbered the conductors section from 300.3.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-093-E23",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "All conductors of a circuit must run in the same raceway or cable.",
+   "options": {
+    "A": "310.10(G)",
+    "B": "300.15",
+    "C": "300.20",
+    "D": "300.3(B)"
+   },
+   "correct": "D",
+   "correct_ref": "300.3(B)",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 300.3(B).",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-093",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-094",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You must protect cables bored through wood studs from nails and screws.",
+   "options": {
+    "A": "300.13",
+    "B": "300.6(A)",
+    "C": "334.17",
+    "D": "300.8"
+   },
+   "correct": "B",
+   "correct_ref": "300.6(A)",
+   "hint": "2026 renumbered the protection against physical damage section from 300.4.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-094-E23",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You must protect cables bored through wood studs from nails and screws.",
+   "options": {
+    "A": "300.11",
+    "B": "300.4(A)",
+    "C": "334.17",
+    "D": "300.6"
+   },
+   "correct": "B",
+   "correct_ref": "300.4(A)",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 300.4(A).",
+   "nec_editions": [
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-094",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-095",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You must avoid inductive heating by grouping conductors in metal enclosures.",
+   "options": {
+    "A": "300.5",
+    "B": "300.20",
+    "C": "300.22",
+    "D": "310.10"
+   },
+   "correct": "C",
+   "correct_ref": "300.22",
+   "hint": "2026 renumbered the induced currents section from 300.20.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-095-E23",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You must avoid inductive heating by grouping conductors in metal enclosures.",
+   "options": {
+    "A": "300.3",
+    "B": "300.18",
+    "C": "300.20",
+    "D": "310.10"
+   },
+   "correct": "C",
+   "correct_ref": "300.20",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 300.20.",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-095",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-096",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need the minimum free conductor length at a box.",
+   "options": {
+    "A": "110.14",
+    "B": "300.16",
+    "C": "300.17",
+    "D": "314.16"
+   },
+   "correct": "B",
+   "correct_ref": "300.16",
+   "hint": "2026 renumbered from 300.14.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-096-E23",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need the minimum free conductor length at a box.",
+   "options": {
+    "A": "110.14",
+    "B": "300.14",
+    "C": "300.15",
+    "D": "314.16"
+   },
+   "correct": "B",
+   "correct_ref": "300.14",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 300.14.",
+   "nec_editions": [
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-096",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-097",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need to know where a box is required at splice and pull points.",
+   "options": {
+    "A": "300.20",
+    "B": "300.16",
+    "C": "314.29",
+    "D": "300.17"
+   },
+   "correct": "D",
+   "correct_ref": "300.17",
+   "hint": "2026 renumbered from 300.15.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-097-E23",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need to know where a box is required at splice and pull points.",
+   "options": {
+    "A": "300.18",
+    "B": "300.14",
+    "C": "314.29",
+    "D": "300.15"
+   },
+   "correct": "D",
+   "correct_ref": "300.15",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 300.15.",
+   "nec_editions": [
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-097",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-098",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You must firestop penetrations through rated walls.",
+   "options": {
+    "A": "300.26",
+    "B": "300.23",
+    "C": "300.25",
+    "D": "300.13"
+   },
+   "correct": "B",
+   "correct_ref": "300.23",
+   "hint": "2026 renumbered the spread of fire section from 300.21.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-098-E23",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You must firestop penetrations through rated walls.",
+   "options": {
+    "A": "300.23",
+    "B": "300.21",
+    "C": "300.22",
+    "D": "300.11"
+   },
+   "correct": "B",
+   "correct_ref": "300.21",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 300.21.",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-098",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-099",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need rules for wiring in plenums and other air-handling spaces.",
+   "options": {
+    "A": "645.5",
+    "B": "300.23",
+    "C": "300.25",
+    "D": "300.26"
+   },
+   "correct": "C",
+   "correct_ref": "300.25",
+   "hint": "2026 renumbered the ducts and plenums section from 300.22.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-099-E23",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need rules for wiring in plenums and other air-handling spaces.",
+   "options": {
+    "A": "645.5",
+    "B": "300.21",
+    "C": "300.22",
+    "D": "300.23"
+   },
+   "correct": "C",
+   "correct_ref": "300.22",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 300.22.",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-099",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-100",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need rules for supporting raceways and cables (not from ceiling grid wires).",
+   "options": {
+    "A": "300.21",
+    "B": "300.11",
+    "C": "300.13",
+    "D": "314.23"
+   },
+   "correct": "C",
+   "correct_ref": "300.13",
+   "hint": "2026 renumbered the securing and supporting section from 300.11.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-101",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need the conductor support spacing in vertical raceways.",
+   "options": {
+    "A": "Table 310.16",
+    "B": "Table 300.19(A)",
+    "C": "Table 300.7(A)",
+    "D": "Table 300.21(A)"
+   },
+   "correct": "D",
+   "correct_ref": "Table 300.21(A)",
+   "hint": "2026 renumbered the vertical support table.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-102",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "easy",
+   "situation": "You need to calculate box fill and count conductors.",
+   "options": {
+    "A": "300.16",
+    "B": "314.28",
+    "C": "314.16(B)",
+    "D": "314.16(A)"
+   },
+   "correct": "C",
+   "correct_ref": "314.16(B)",
+   "hint": "Boxes article, box fill, conductor counting.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-103",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need the volume of a standard box by size.",
+   "options": {
+    "A": "Table 314.16(A)",
+    "B": "Table 314.16(B)",
+    "C": "314.28",
+    "D": "Chapter 9, Table 4"
+   },
+   "correct": "A",
+   "correct_ref": "Table 314.16(A)",
+   "hint": "Boxes article, metal box table.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "needs-review",
+   "review_reason": "Confirm 2026 table designation for box volumes",
+   "review_check": "314.16",
+   "origin": "original"
+  },
+  {
+   "id": "D-104",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need the volume allowance per conductor size.",
+   "options": {
+    "A": "314.28",
+    "B": "Chapter 9, Table 5",
+    "C": "Table 314.16(A)",
+    "D": "Table 314.16(B)(4)"
+   },
+   "correct": "D",
+   "correct_ref": "Table 314.16(B)(4)",
+   "hint": "Boxes article, the volume-per-conductor table.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "needs-review",
+   "review_reason": "Secondary source maps 2023 Table 314.16(B)(1) to 2026 Table 314.16(B)(4)",
+   "review_check": "314.16(B)",
+   "origin": "original"
+  },
+  {
+   "id": "D-104-E23",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need the volume allowance per conductor size.",
+   "options": {
+    "A": "314.28",
+    "B": "Chapter 9, Table 5",
+    "C": "Table 314.16(A)",
+    "D": "Table 314.16(B)(1)"
+   },
+   "correct": "D",
+   "correct_ref": "Table 314.16(B)(1)",
+   "hint": "Boxes article, the volume-per-conductor table.",
+   "nec_editions": [
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-104",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-105",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You must size a pull box for 4 AWG or larger conductors.",
+   "options": {
+    "A": "314.16",
+    "B": "312.6",
+    "C": "376.23",
+    "D": "314.28(A)"
+   },
+   "correct": "D",
+   "correct_ref": "314.28(A)",
+   "hint": "Boxes article, pull and junction boxes for larger conductors.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-106",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You must set back boxes in walls of combustible material.",
+   "options": {
+    "A": "300.6",
+    "B": "314.20",
+    "C": "312.3",
+    "D": "314.23"
+   },
+   "correct": "B",
+   "correct_ref": "314.20",
+   "hint": "Boxes article, flush-mounted installations.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-107",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You must repair gaps in drywall around a box.",
+   "options": {
+    "A": "314.21",
+    "B": "312.4",
+    "C": "300.23",
+    "D": "314.20"
+   },
+   "correct": "A",
+   "correct_ref": "314.21",
+   "hint": "Boxes article, repairing plaster and drywall.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-108",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You must support a ceiling fan from an outlet box.",
+   "options": {
+    "A": "314.27(C)",
+    "B": "410.36",
+    "C": "422.18",
+    "D": "314.27(B)"
+   },
+   "correct": "D",
+   "correct_ref": "314.27(B)",
+   "hint": "Boxes article, outlet boxes; 2026 relettered the fan-support subsection.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-109",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need securing rules for NM cable.",
+   "options": {
+    "A": "300.13",
+    "B": "334.80",
+    "C": "320.30",
+    "D": "334.30"
+   },
+   "correct": "D",
+   "correct_ref": "334.30",
+   "hint": "NM cable article, securing and supporting.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-110",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need ampacity rules for NM cable (60°C).",
+   "options": {
+    "A": "310.16",
+    "B": "334.80",
+    "C": "334.10",
+    "D": "334.30"
+   },
+   "correct": "B",
+   "correct_ref": "334.80",
+   "hint": "NM cable article, ampacity.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-111",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need to know where NM cable may be used.",
+   "options": {
+    "A": "334.30",
+    "B": "334.15",
+    "C": "334.10",
+    "D": "334.12"
+   },
+   "correct": "C",
+   "correct_ref": "334.10",
+   "hint": "NM cable article, uses permitted.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-112",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need securing rules for MC cable.",
+   "options": {
+    "A": "320.30",
+    "B": "334.30",
+    "C": "330.30",
+    "D": "348.30"
+   },
+   "correct": "C",
+   "correct_ref": "330.30",
+   "hint": "MC cable article, securing and supporting.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-113",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need securing rules for AC cable.",
+   "options": {
+    "A": "320.30",
+    "B": "338.10",
+    "C": "330.30",
+    "D": "334.30"
+   },
+   "correct": "A",
+   "correct_ref": "320.30",
+   "hint": "AC cable article, securing and supporting.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-114",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need uses permitted for UF cable.",
+   "options": {
+    "A": "340.10",
+    "B": "330.10",
+    "C": "334.10",
+    "D": "338.10"
+   },
+   "correct": "A",
+   "correct_ref": "340.10",
+   "hint": "UF cable article, uses permitted.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-115",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need allowed uses for SE cable inside a building.",
+   "options": {
+    "A": "230.40",
+    "B": "338.10",
+    "C": "340.10",
+    "D": "334.10"
+   },
+   "correct": "B",
+   "correct_ref": "338.10",
+   "hint": "Service-entrance cable article, uses permitted.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-116",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need allowed uses for flexible cords.",
+   "options": {
+    "A": "400.14",
+    "B": "400.10",
+    "C": "400.12",
+    "D": "590.6"
+   },
+   "correct": "B",
+   "correct_ref": "400.10",
+   "hint": "Flexible cords article, uses permitted.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-117",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need the prohibited uses of flexible cords (through walls, as a substitute for fixed wiring).",
+   "options": {
+    "A": "400.12",
+    "B": "400.10",
+    "C": "400.14",
+    "D": "590.6"
+   },
+   "correct": "A",
+   "correct_ref": "400.12",
+   "hint": "Flexible cords article, uses not permitted.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-118",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You need flexible cord ampacities.",
+   "options": {
+    "A": "Table 310.16",
+    "B": "Table 402.5",
+    "C": "Table 400.5(A)(1)",
+    "D": "Table 400.4"
+   },
+   "correct": "C",
+   "correct_ref": "Table 400.5(A)(1)",
+   "hint": "Flexible cords article, the ampacity table.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-119",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You must install cabinets in walls with setback limits.",
+   "options": {
+    "A": "312.5",
+    "B": "408.4",
+    "C": "110.26",
+    "D": "314.20"
+   },
+   "correct": "A",
+   "correct_ref": "312.5",
+   "hint": "Cabinets article, position in wall; 2026 renumbered from 312.3.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-119-E23",
+   "type": "drill",
+   "topic_code": "WIR",
+   "topic": "Wiring Methods",
+   "difficulty": "medium",
+   "situation": "You must install cabinets in walls with setback limits.",
+   "options": {
+    "A": "312.3",
+    "B": "408.4",
+    "C": "110.26",
+    "D": "314.20"
+   },
+   "correct": "A",
+   "correct_ref": "312.3",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 312.3.",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-119",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-120",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "easy",
+   "situation": "You need working space depth in front of a 240-V panel.",
+   "options": {
+    "A": "110.27",
+    "B": "110.34",
+    "C": "110.26(A)",
+    "D": "408.18"
+   },
+   "correct": "C",
+   "correct_ref": "110.26(A)",
+   "hint": "General article, working space about equipment.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-121",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need the dedicated equipment space above a panelboard.",
+   "options": {
+    "A": "408.18",
+    "B": "110.26(E)",
+    "C": "110.26(A)",
+    "D": "110.27"
+   },
+   "correct": "B",
+   "correct_ref": "110.26(E)",
+   "hint": "General article, working space, the dedicated equipment space subsection.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-122",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need the entrance requirements for large equipment working spaces.",
+   "options": {
+    "A": "110.27",
+    "B": "110.33",
+    "C": "110.26(C)",
+    "D": "110.26(A)"
+   },
+   "correct": "C",
+   "correct_ref": "110.26(C)",
+   "hint": "General article, working space, entrance to and egress.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-123",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need illumination requirements for working spaces at panels.",
+   "options": {
+    "A": "110.26(E)",
+    "B": "410.10",
+    "C": "110.26(D)",
+    "D": "210.70"
+   },
+   "correct": "C",
+   "correct_ref": "110.26(D)",
+   "hint": "General article, working space, illumination.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-124",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You must label equipment with available fault current.",
+   "options": {
+    "A": "110.24",
+    "B": "408.4",
+    "C": "110.16",
+    "D": "110.21"
+   },
+   "correct": "A",
+   "correct_ref": "110.24",
+   "hint": "General article, available fault current marking.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-125",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need arc-flash warning label requirements.",
+   "options": {
+    "A": "408.4",
+    "B": "110.24",
+    "C": "110.21",
+    "D": "110.16"
+   },
+   "correct": "D",
+   "correct_ref": "110.16",
+   "hint": "General article, arc-flash hazard warning.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-126",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need the panelboard circuit directory requirements.",
+   "options": {
+    "A": "408.4(A)",
+    "B": "408.3",
+    "C": "408.36",
+    "D": "110.22"
+   },
+   "correct": "A",
+   "correct_ref": "408.4(A)",
+   "hint": "Switchboards and panelboards article, circuit directory.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-127",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need panelboard overcurrent protection rules.",
+   "options": {
+    "A": "408.36",
+    "B": "408.4",
+    "C": "240.21",
+    "D": "408.30"
+   },
+   "correct": "A",
+   "correct_ref": "408.36",
+   "hint": "Panelboards article, overcurrent protection.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-128",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You must install tamper-resistant receptacles in a dwelling.",
+   "options": {
+    "A": "406.9",
+    "B": "406.12",
+    "C": "210.52",
+    "D": "406.26"
+   },
+   "correct": "D",
+   "correct_ref": "406.26",
+   "hint": "2026 renumbered the tamper-resistant section from 406.12.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-128-E23",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You must install tamper-resistant receptacles in a dwelling.",
+   "options": {
+    "A": "406.9",
+    "B": "406.4(A)",
+    "C": "210.52",
+    "D": "406.12"
+   },
+   "correct": "D",
+   "correct_ref": "406.12",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 406.12.",
+   "nec_editions": [
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-128",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-129",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need rules for receptacles in wet locations (in-use covers).",
+   "options": {
+    "A": "406.14",
+    "B": "406.26",
+    "C": "406.9",
+    "D": "210.8"
+   },
+   "correct": "C",
+   "correct_ref": "406.9",
+   "hint": "Receptacle article, damp and wet locations.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "needs-review",
+   "review_reason": "Confirm 2026 numbering for wet location receptacles",
+   "review_check": "406.9",
+   "origin": "original"
+  },
+  {
+   "id": "D-130",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You must replace a two-wire receptacle where no EGC exists.",
+   "options": {
+    "A": "406.12(D)",
+    "B": "406.26",
+    "C": "210.8",
+    "D": "250.130"
+   },
+   "correct": "A",
+   "correct_ref": "406.12(D)",
+   "hint": "2026 receptacle replacement rules moved from 406.4(D).",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-130-E23",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You must replace a two-wire receptacle where no EGC exists.",
+   "options": {
+    "A": "406.4(D)(3)",
+    "B": "406.12",
+    "C": "210.8",
+    "D": "250.130"
+   },
+   "correct": "A",
+   "correct_ref": "406.4(D)(3)",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 406.4(D)(3).",
+   "nec_editions": [
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-130",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-131",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need the rule on the grounded conductor at switch locations.",
+   "options": {
+    "A": "406.30",
+    "B": "200.7",
+    "C": "404.2",
+    "D": "314.16"
+   },
+   "correct": "A",
+   "correct_ref": "406.30",
+   "hint": "2026 moved switch-loop grounded conductor rules out of Article 404.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-131-E23",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need the rule on the grounded conductor at switch locations.",
+   "options": {
+    "A": "404.2(C)",
+    "B": "200.6",
+    "C": "404.2",
+    "D": "314.16"
+   },
+   "correct": "A",
+   "correct_ref": "404.2(C)",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 404.2(A)-(B).",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-131",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-132",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need the grip-height limit for switches and breaker handles.",
+   "options": {
+    "A": "404.8",
+    "B": "110.26",
+    "C": "240.24",
+    "D": "404.10"
+   },
+   "correct": "D",
+   "correct_ref": "404.10",
+   "hint": "2026 renumbered from 404.8.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-132-E23",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need the grip-height limit for switches and breaker handles.",
+   "options": {
+    "A": "404.6",
+    "B": "110.26",
+    "C": "240.24",
+    "D": "404.8"
+   },
+   "correct": "D",
+   "correct_ref": "404.8",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 404.8.",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-132",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-133",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need rules for switches in damp or wet locations.",
+   "options": {
+    "A": "404.6",
+    "B": "406.9",
+    "C": "404.10",
+    "D": "410.10"
+   },
+   "correct": "A",
+   "correct_ref": "404.6",
+   "hint": "2026 renumbered from 404.4.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-133-E23",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need rules for switches in damp or wet locations.",
+   "options": {
+    "A": "404.4",
+    "B": "406.9",
+    "C": "404.8",
+    "D": "410.10(A)-(C)"
+   },
+   "correct": "A",
+   "correct_ref": "404.4",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 404.4.",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-133",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-134",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need clearance rules for luminaires over bathtubs and shower stalls.",
+   "options": {
+    "A": "410.10",
+    "B": "410.36",
+    "C": "410.16",
+    "D": "410.116"
+   },
+   "correct": "A",
+   "correct_ref": "410.10",
+   "hint": "Luminaires article, luminaires in specific locations.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-134-E23",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need clearance rules for luminaires over bathtubs and shower stalls.",
+   "options": {
+    "A": "410.10(D)",
+    "B": "410.36",
+    "C": "410.16",
+    "D": "410.116"
+   },
+   "correct": "A",
+   "correct_ref": "410.10(D)",
+   "hint": "Luminaires article, luminaires in specific locations.",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-134",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-135",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need the clothes closet luminaire clearance rules.",
+   "options": {
+    "A": "410.116",
+    "B": "410.10",
+    "C": "422.16",
+    "D": "410.16"
+   },
+   "correct": "D",
+   "correct_ref": "410.16",
+   "hint": "Luminaires article, closets.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "needs-review",
+   "review_reason": "Confirm 2026 numbering for closet luminaires",
+   "review_check": "410.16",
+   "origin": "original"
+  },
+  {
+   "id": "D-136",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need the clearance for recessed luminaires from thermal insulation.",
+   "options": {
+    "A": "410.16",
+    "B": "424.36",
+    "C": "410.116",
+    "D": "410.10"
+   },
+   "correct": "C",
+   "correct_ref": "410.116",
+   "hint": "Luminaires article, recessed luminaire clearance.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-137",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need branch-circuit rating rules for appliances.",
+   "options": {
+    "A": "422.13",
+    "B": "422.11",
+    "C": "422.10",
+    "D": "210.23"
+   },
+   "correct": "C",
+   "correct_ref": "422.10",
+   "hint": "Appliances article, branch-circuit rating.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-138",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need rules for storage water heaters (continuous load, 125%).",
+   "options": {
+    "A": "422.13",
+    "B": "422.10",
+    "C": "422.11",
+    "D": "120.53"
+   },
+   "correct": "A",
+   "correct_ref": "422.13",
+   "hint": "Appliances article, storage-type water heaters.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-139",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need the disconnecting means rules for appliances.",
+   "options": {
+    "A": "422.34",
+    "B": "422.33",
+    "C": "430.102",
+    "D": "422.31"
+   },
+   "correct": "D",
+   "correct_ref": "422.31",
+   "hint": "Appliances article, permanently connected appliances.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-140",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need cord rules for dishwashers and disposals.",
+   "options": {
+    "A": "400.10",
+    "B": "422.33",
+    "C": "422.16(B)",
+    "D": "210.52"
+   },
+   "correct": "C",
+   "correct_ref": "422.16(B)",
+   "hint": "Appliances article, flexible cords, specific appliances.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-141",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need branch-circuit sizing for A/C equipment.",
+   "options": {
+    "A": "440.22",
+    "B": "440.32",
+    "C": "430.22",
+    "D": "440.12"
+   },
+   "correct": "B",
+   "correct_ref": "440.32",
+   "hint": "A/C article, single motor-compressor conductors.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-142",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need the maximum OCPD for an A/C unit.",
+   "options": {
+    "A": "440.22(A)",
+    "B": "440.32",
+    "C": "430.52",
+    "D": "440.12"
+   },
+   "correct": "A",
+   "correct_ref": "440.22(A)",
+   "hint": "A/C article, short-circuit and ground-fault protection rating.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-143",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need the disconnect location for A/C equipment.",
+   "options": {
+    "A": "440.12",
+    "B": "440.14",
+    "C": "422.31",
+    "D": "430.102"
+   },
+   "correct": "B",
+   "correct_ref": "440.14",
+   "hint": "A/C article, disconnect location.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-144",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need room air conditioner branch circuit rules.",
+   "options": {
+    "A": "422.10",
+    "B": "440.62",
+    "C": "210.23",
+    "D": "440.32"
+   },
+   "correct": "B",
+   "correct_ref": "440.62",
+   "hint": "A/C article, room air conditioners.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-145",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need transformer overcurrent protection.",
+   "options": {
+    "A": "450.5",
+    "B": "240.21",
+    "C": "408.36",
+    "D": "450.3"
+   },
+   "correct": "A",
+   "correct_ref": "450.5",
+   "hint": "2026 renumbered the transformer OCPD section from 450.3.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-146",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need transformer ventilation requirements.",
+   "options": {
+    "A": "110.13",
+    "B": "450.21",
+    "C": "450.11",
+    "D": "450.5"
+   },
+   "correct": "C",
+   "correct_ref": "450.11",
+   "hint": "Transformer article, ventilation; 2026 renumbered from 450.9.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-146-E23",
+   "type": "drill",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "difficulty": "medium",
+   "situation": "You need transformer ventilation requirements.",
+   "options": {
+    "A": "110.13",
+    "B": "450.21",
+    "C": "450.9",
+    "D": "450.3"
+   },
+   "correct": "C",
+   "correct_ref": "450.9",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 450.9.",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-146",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-147",
+   "type": "drill",
+   "topic_code": "MOT",
+   "topic": "Motors and Generators",
+   "difficulty": "medium",
+   "situation": "You need full-load current for a three-phase motor.",
+   "options": {
+    "A": "Table 430.250",
+    "B": "Table 430.7(B)",
+    "C": "Table 430.248",
+    "D": "Table 430.52"
+   },
+   "correct": "A",
+   "correct_ref": "Table 430.250",
+   "hint": "Motors article, three-phase FLC table.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-148",
+   "type": "drill",
+   "topic_code": "MOT",
+   "topic": "Motors and Generators",
+   "difficulty": "medium",
+   "situation": "You need full-load current for a single-phase motor.",
+   "options": {
+    "A": "Table 430.247",
+    "B": "Table 430.250",
+    "C": "Table 430.248",
+    "D": "Table 430.52"
+   },
+   "correct": "C",
+   "correct_ref": "Table 430.248",
+   "hint": "Motors article, single-phase FLC table.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-149",
+   "type": "drill",
+   "topic_code": "MOT",
+   "topic": "Motors and Generators",
+   "difficulty": "medium",
+   "situation": "You need the maximum short-circuit protective device rating for a motor branch circuit.",
+   "options": {
+    "A": "430.32",
+    "B": "Table 430.250",
+    "C": "Table 430.52",
+    "D": "430.62"
+   },
+   "correct": "C",
+   "correct_ref": "Table 430.52",
+   "hint": "Motors article, branch-circuit short-circuit and ground-fault protection table.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-150",
+   "type": "drill",
+   "topic_code": "MOT",
+   "topic": "Motors and Generators",
+   "difficulty": "medium",
+   "situation": "You need overload sizing for a motor.",
+   "options": {
+    "A": "430.110",
+    "B": "430.32",
+    "C": "430.22",
+    "D": "430.52"
+   },
+   "correct": "B",
+   "correct_ref": "430.32",
+   "hint": "Motors article, overload protection for continuous-duty motors.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-151",
+   "type": "drill",
+   "topic_code": "MOT",
+   "topic": "Motors and Generators",
+   "difficulty": "medium",
+   "situation": "You need conductor sizing for a single motor.",
+   "options": {
+    "A": "430.22",
+    "B": "210.19",
+    "C": "430.24",
+    "D": "430.32"
+   },
+   "correct": "A",
+   "correct_ref": "430.22",
+   "hint": "Motors article, single motor conductors.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-152",
+   "type": "drill",
+   "topic_code": "MOT",
+   "topic": "Motors and Generators",
+   "difficulty": "medium",
+   "situation": "You need conductor sizing for several motors on a feeder.",
+   "options": {
+    "A": "430.24",
+    "B": "215.4",
+    "C": "430.22",
+    "D": "430.62"
+   },
+   "correct": "A",
+   "correct_ref": "430.24",
+   "hint": "Motors article, several motors or a motor and other loads.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-153",
+   "type": "drill",
+   "topic_code": "MOT",
+   "topic": "Motors and Generators",
+   "difficulty": "medium",
+   "situation": "You need the motor feeder OCPD sizing rule.",
+   "options": {
+    "A": "430.52",
+    "B": "215.5",
+    "C": "430.62",
+    "D": "430.24"
+   },
+   "correct": "C",
+   "correct_ref": "430.62",
+   "hint": "Motors article, motor feeder short-circuit protection.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-154",
+   "type": "drill",
+   "topic_code": "MOT",
+   "topic": "Motors and Generators",
+   "difficulty": "medium",
+   "situation": "You need the ampere rating required for a motor disconnect.",
+   "options": {
+    "A": "430.102",
+    "B": "430.32",
+    "C": "430.110",
+    "D": "430.109"
+   },
+   "correct": "C",
+   "correct_ref": "430.110",
+   "hint": "Motors article, ampere rating and interrupting capacity of disconnect.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-155",
+   "type": "drill",
+   "topic_code": "MOT",
+   "topic": "Motors and Generators",
+   "difficulty": "medium",
+   "situation": "You need the types of devices allowed as a motor disconnect.",
+   "options": {
+    "A": "430.110",
+    "B": "404.14",
+    "C": "430.109",
+    "D": "430.102"
+   },
+   "correct": "C",
+   "correct_ref": "430.109",
+   "hint": "Motors article, type of disconnecting means.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-156",
+   "type": "drill",
+   "topic_code": "MOT",
+   "topic": "Motors and Generators",
+   "difficulty": "medium",
+   "situation": "You need the location of a motor disconnect relative to controller and motor.",
+   "options": {
+    "A": "430.107",
+    "B": "440.14",
+    "C": "430.109",
+    "D": "430.102"
+   },
+   "correct": "D",
+   "correct_ref": "430.102",
+   "hint": "Motors article, location of disconnect.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-157",
+   "type": "drill",
+   "topic_code": "MOT",
+   "topic": "Motors and Generators",
+   "difficulty": "medium",
+   "situation": "You need locked-rotor code letters.",
+   "options": {
+    "A": "Table 430.52",
+    "B": "Table 430.7(B)",
+    "C": "430.6",
+    "D": "Table 430.250"
+   },
+   "correct": "B",
+   "correct_ref": "Table 430.7(B)",
+   "hint": "Motors article, marking, code letters table.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-158",
+   "type": "drill",
+   "topic_code": "MOT",
+   "topic": "Motors and Generators",
+   "difficulty": "medium",
+   "situation": "You must determine whether to use nameplate or table current.",
+   "options": {
+    "A": "430.32",
+    "B": "430.7",
+    "C": "430.22",
+    "D": "430.6(A)"
+   },
+   "correct": "D",
+   "correct_ref": "430.6(A)",
+   "hint": "Motors article, ampacity and motor rating determination.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-159",
+   "type": "drill",
+   "topic_code": "MOT",
+   "topic": "Motors and Generators",
+   "difficulty": "medium",
+   "situation": "You need conductor sizing on the supply side of an adjustable-speed drive.",
+   "options": {
+    "A": "430.24",
+    "B": "430.122",
+    "C": "430.22",
+    "D": "430.132"
+   },
+   "correct": "B",
+   "correct_ref": "430.122",
+   "hint": "Motors article, adjustable-speed drive part.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "needs-review",
+   "review_reason": "Confirm 2026 numbering in the ASD part (430.120-430.124)",
+   "review_check": "430.122",
+   "origin": "original"
+  },
+  {
+   "id": "D-160",
+   "type": "drill",
+   "topic_code": "MOT",
+   "topic": "Motors and Generators",
+   "difficulty": "medium",
+   "situation": "You need the motor control circuit protection rules.",
+   "options": {
+    "A": "430.72",
+    "B": "430.52",
+    "C": "724.43",
+    "D": "240.4"
+   },
+   "correct": "A",
+   "correct_ref": "430.72",
+   "hint": "Motors article, motor control circuits.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-161",
+   "type": "drill",
+   "topic_code": "MOT",
+   "topic": "Motors and Generators",
+   "difficulty": "medium",
+   "situation": "You need the rule for generator overcurrent protection.",
+   "options": {
+    "A": "430.32",
+    "B": "240.4",
+    "C": "445.13",
+    "D": "445.12"
+   },
+   "correct": "D",
+   "correct_ref": "445.12",
+   "hint": "Generators article, overcurrent protection.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-162",
+   "type": "drill",
+   "topic_code": "MOT",
+   "topic": "Motors and Generators",
+   "difficulty": "medium",
+   "situation": "You need generator conductor ampacity (115% of nameplate).",
+   "options": {
+    "A": "430.22",
+    "B": "445.13",
+    "C": "215.4",
+    "D": "445.12"
+   },
+   "correct": "B",
+   "correct_ref": "445.13",
+   "hint": "Generators article, ampacity of conductors.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-163",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need receptacle distance and GFCI rules around a permanent pool.",
+   "options": {
+    "A": "680.32",
+    "B": "210.8(A)",
+    "C": "680.22(A)",
+    "D": "680.43"
+   },
+   "correct": "C",
+   "correct_ref": "680.22(A)",
+   "hint": "Pools article, the area lighting, receptacles and equipment section.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-164",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need the height of luminaires and string lights over an outdoor pool.",
+   "options": {
+    "A": "410.10",
+    "B": "680.22(B)",
+    "C": "680.43",
+    "D": "680.23"
+   },
+   "correct": "B",
+   "correct_ref": "680.22(B)",
+   "hint": "Pools article, area lighting.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-165",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need underwater luminaire rules for a pool.",
+   "options": {
+    "A": "410.10",
+    "B": "680.23",
+    "C": "680.22",
+    "D": "680.51"
+   },
+   "correct": "B",
+   "correct_ref": "680.23",
+   "hint": "Pools article, underwater luminaires.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-166",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need pool junction box location rules for wet-niche luminaires.",
+   "options": {
+    "A": "314.29",
+    "B": "680.26",
+    "C": "680.24",
+    "D": "680.23"
+   },
+   "correct": "C",
+   "correct_ref": "680.24",
+   "hint": "Pools article, junction boxes and electrical enclosures.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-167",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need equipotential bonding requirements for a pool.",
+   "options": {
+    "A": "680.24",
+    "B": "680.7",
+    "C": "250.104",
+    "D": "680.26"
+   },
+   "correct": "D",
+   "correct_ref": "680.26",
+   "hint": "Pools article, equipotential bonding.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-168",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need the GFCI/SPGFCI requirements for pool equipment circuits.",
+   "options": {
+    "A": "680.5",
+    "B": "210.8",
+    "C": "680.21",
+    "D": "680.22"
+   },
+   "correct": "A",
+   "correct_ref": "680.5",
+   "hint": "Pools article, general part, ground-fault protection.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-169",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need rules for pool pump motors.",
+   "options": {
+    "A": "680.26",
+    "B": "430.22",
+    "C": "680.21",
+    "D": "680.5"
+   },
+   "correct": "C",
+   "correct_ref": "680.21",
+   "hint": "Pools article, motors.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-170",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need the pool equipment disconnect location.",
+   "options": {
+    "A": "680.13",
+    "B": "680.41",
+    "C": "680.12",
+    "D": "430.102"
+   },
+   "correct": "A",
+   "correct_ref": "680.13",
+   "hint": "Pools article, general part, maintenance disconnecting means.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-171",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need rules for storable pools and spas.",
+   "options": {
+    "A": "680.22",
+    "B": "680.42",
+    "C": "680.43",
+    "D": "680.32"
+   },
+   "correct": "D",
+   "correct_ref": "680.32",
+   "hint": "Pools article, storable pools part.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-172",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need rules for indoor spas and hot tubs.",
+   "options": {
+    "A": "680.42",
+    "B": "680.71",
+    "C": "680.43",
+    "D": "680.22"
+   },
+   "correct": "C",
+   "correct_ref": "680.43",
+   "hint": "Pools article, spas and hot tubs, indoor installations.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-173",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need rules for outdoor spas and hot tubs.",
+   "options": {
+    "A": "680.22",
+    "B": "680.42",
+    "C": "680.32",
+    "D": "680.43"
+   },
+   "correct": "B",
+   "correct_ref": "680.42",
+   "hint": "Pools article, spas and hot tubs, outdoor installations.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-174",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need the emergency shutoff for a commercial spa.",
+   "options": {
+    "A": "700.12",
+    "B": "680.41",
+    "C": "680.13",
+    "D": "680.42"
+   },
+   "correct": "B",
+   "correct_ref": "680.41",
+   "hint": "Pools article, spas part, emergency switch.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-175",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need hydromassage bathtub circuit rules.",
+   "options": {
+    "A": "422.13",
+    "B": "210.8(A)",
+    "C": "680.71",
+    "D": "680.43"
+   },
+   "correct": "C",
+   "correct_ref": "680.71",
+   "hint": "Pools article, hydromassage bathtubs part.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-176",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need fountain rules.",
+   "options": {
+    "A": "680.23",
+    "B": "680.71",
+    "C": "680.51",
+    "D": "680.26"
+   },
+   "correct": "C",
+   "correct_ref": "680.51",
+   "hint": "Pools article, fountains part.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-177",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need the classification of hazardous locations by class and division.",
+   "options": {
+    "A": "500.8",
+    "B": "500.5",
+    "C": "501.10",
+    "D": "505.5"
+   },
+   "correct": "B",
+   "correct_ref": "500.5",
+   "hint": "Hazardous locations article, classifications.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-178",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need wiring methods allowed in Class I, Division 1.",
+   "options": {
+    "A": "501.10(A)",
+    "B": "502.10",
+    "C": "500.8",
+    "D": "501.10(B)"
+   },
+   "correct": "A",
+   "correct_ref": "501.10(A)",
+   "hint": "Class I article, wiring methods.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-179",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need sealing requirements in Class I locations.",
+   "options": {
+    "A": "500.8",
+    "B": "502.15",
+    "C": "501.10",
+    "D": "501.15"
+   },
+   "correct": "D",
+   "correct_ref": "501.15",
+   "hint": "Class I article, sealing and drainage.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-180",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need wiring methods for Class II (dust) locations.",
+   "options": {
+    "A": "503.10",
+    "B": "501.10",
+    "C": "500.8",
+    "D": "502.10"
+   },
+   "correct": "D",
+   "correct_ref": "502.10",
+   "hint": "Class II article, wiring methods.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-181",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need area classification for commercial repair garages.",
+   "options": {
+    "A": "513.3",
+    "B": "500.5",
+    "C": "511.3",
+    "D": "514.3"
+   },
+   "correct": "C",
+   "correct_ref": "511.3",
+   "hint": "Commercial garages article, area classification.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "needs-review",
+   "review_reason": "Confirm 2026 numbering in Article 511",
+   "review_check": "511.3",
+   "origin": "original"
+  },
+  {
+   "id": "D-182",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need classified areas around fuel dispensers.",
+   "options": {
+    "A": "514.3",
+    "B": "515.3",
+    "C": "501.10",
+    "D": "511.3"
+   },
+   "correct": "A",
+   "correct_ref": "514.3",
+   "hint": "Motor fuel dispensing article, classification.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-183",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need the emergency shutoff for fuel dispensers.",
+   "options": {
+    "A": "514.11",
+    "B": "700.12",
+    "C": "514.3",
+    "D": "511.3"
+   },
+   "correct": "A",
+   "correct_ref": "514.11",
+   "hint": "Motor fuel dispensing article, circuit disconnects.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-184",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need wiring rules for places of assembly.",
+   "options": {
+    "A": "518.2",
+    "B": "300.25",
+    "C": "518.4",
+    "D": "520.5"
+   },
+   "correct": "C",
+   "correct_ref": "518.4",
+   "hint": "Assembly occupancies article, wiring methods.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-185",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need wiring rules for patient care spaces.",
+   "options": {
+    "A": "517.20",
+    "B": "517.13",
+    "C": "250.118",
+    "D": "517.18"
+   },
+   "correct": "B",
+   "correct_ref": "517.13",
+   "hint": "Health care article, grounding in patient care spaces.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-186",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need receptacle rules in operating rooms with GFCI protection.",
+   "options": {
+    "A": "210.8(B)",
+    "B": "517.13",
+    "C": "517.20",
+    "D": "517.18"
+   },
+   "correct": "C",
+   "correct_ref": "517.20",
+   "hint": "Health care article, wet procedure locations.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-187",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need mobile home service equipment rules.",
+   "options": {
+    "A": "550.32",
+    "B": "551.71",
+    "C": "230.70",
+    "D": "550.33"
+   },
+   "correct": "A",
+   "correct_ref": "550.32",
+   "hint": "Manufactured and mobile homes article, service equipment.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-188",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need mobile home feeder rules.",
+   "options": {
+    "A": "550.33",
+    "B": "215.4",
+    "C": "550.32",
+    "D": "551.73"
+   },
+   "correct": "A",
+   "correct_ref": "550.33",
+   "hint": "Manufactured and mobile homes article, feeder.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-189",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need RV site receptacle requirements.",
+   "options": {
+    "A": "551.71",
+    "B": "550.32",
+    "C": "552.44",
+    "D": "555.33"
+   },
+   "correct": "A",
+   "correct_ref": "551.71",
+   "hint": "RV parks article, type of receptacles provided.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-190",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need shore power receptacle rules at a marina.",
+   "options": {
+    "A": "551.71",
+    "B": "680.22",
+    "C": "555.35",
+    "D": "555.33"
+   },
+   "correct": "D",
+   "correct_ref": "555.33",
+   "hint": "Marinas article, receptacles.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-191",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need ground-fault protection rules at docks.",
+   "options": {
+    "A": "555.33",
+    "B": "555.35",
+    "C": "680.5",
+    "D": "210.8"
+   },
+   "correct": "B",
+   "correct_ref": "555.35",
+   "hint": "Marinas article, ground-fault protection.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-192",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need GFCI rules for temporary wiring.",
+   "options": {
+    "A": "590.6",
+    "B": "590.7",
+    "C": "406.12",
+    "D": "210.8"
+   },
+   "correct": "B",
+   "correct_ref": "590.7",
+   "hint": "2026 renumbered the temporary GFCI section from 590.6.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-192-E23",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need GFCI rules for temporary wiring.",
+   "options": {
+    "A": "590.4",
+    "B": "590.6",
+    "C": "406.4(A)",
+    "D": "210.8"
+   },
+   "correct": "B",
+   "correct_ref": "590.6",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 590.6.",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-192",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-193",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need time limits for temporary power.",
+   "options": {
+    "A": "590.3",
+    "B": "590.6",
+    "C": "590.5",
+    "D": "590.7"
+   },
+   "correct": "C",
+   "correct_ref": "590.5",
+   "hint": "2026 renumbered the time constraints section from 590.3.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-194",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need wiring method rules for temporary installations.",
+   "options": {
+    "A": "590.7",
+    "B": "590.6",
+    "C": "590.4",
+    "D": "590.5"
+   },
+   "correct": "B",
+   "correct_ref": "590.6",
+   "hint": "2026 renumbered the temporary wiring methods section from 590.4.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-194-E23",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need wiring method rules for temporary installations.",
+   "options": {
+    "A": "590.6",
+    "B": "590.4",
+    "C": "590.2",
+    "D": "590.3"
+   },
+   "correct": "B",
+   "correct_ref": "590.4",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 590.4.",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-194",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-195",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need the required sign outlet at commercial buildings.",
+   "options": {
+    "A": "600.6",
+    "B": "600.5",
+    "C": "210.62",
+    "D": "220.14"
+   },
+   "correct": "B",
+   "correct_ref": "600.5",
+   "hint": "Signs article, branch circuits.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-196",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need the sign disconnect rules.",
+   "options": {
+    "A": "430.102",
+    "B": "600.6",
+    "C": "600.5",
+    "D": "404.10"
+   },
+   "correct": "B",
+   "correct_ref": "600.6",
+   "hint": "Signs article, disconnects.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-197",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need disconnect rules in IT equipment rooms.",
+   "options": {
+    "A": "430.102",
+    "B": "645.10",
+    "C": "700.12",
+    "D": "645.5"
+   },
+   "correct": "B",
+   "correct_ref": "645.10",
+   "hint": "Information technology equipment article, disconnecting means.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-198",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need emergency power source duration and timing.",
+   "options": {
+    "A": "700.10",
+    "B": "701.12",
+    "C": "702.12",
+    "D": "700.12"
+   },
+   "correct": "D",
+   "correct_ref": "700.12",
+   "hint": "Emergency systems article, general requirements for sources.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-199",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need emergency wiring separation rules.",
+   "options": {
+    "A": "701.10",
+    "B": "700.12",
+    "C": "300.5",
+    "D": "700.10"
+   },
+   "correct": "D",
+   "correct_ref": "700.10",
+   "hint": "Emergency systems article, wiring.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-200",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need transfer switch rules for emergency systems.",
+   "options": {
+    "A": "701.5",
+    "B": "230.82",
+    "C": "702.5",
+    "D": "700.5"
+   },
+   "correct": "D",
+   "correct_ref": "700.5",
+   "hint": "Emergency systems article, transfer equipment.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-201",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need legally required standby source rules (60 seconds).",
+   "options": {
+    "A": "702.12",
+    "B": "445.12",
+    "C": "700.12",
+    "D": "701.12"
+   },
+   "correct": "D",
+   "correct_ref": "701.12",
+   "hint": "Legally required standby article, sources.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-202",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need optional standby system transfer equipment rules.",
+   "options": {
+    "A": "700.5",
+    "B": "701.5",
+    "C": "445.18",
+    "D": "702.5"
+   },
+   "correct": "D",
+   "correct_ref": "702.5",
+   "hint": "Optional standby article, transfer equipment.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-203",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need elevator disconnect and SPD rules.",
+   "options": {
+    "A": "620.51",
+    "B": "285.25",
+    "C": "430.102",
+    "D": "620.53"
+   },
+   "correct": "A",
+   "correct_ref": "620.51",
+   "hint": "Elevators article, disconnecting means.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-204",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need fire pump power source rules.",
+   "options": {
+    "A": "695.3",
+    "B": "430.52",
+    "C": "700.12",
+    "D": "695.6"
+   },
+   "correct": "A",
+   "correct_ref": "695.3",
+   "hint": "Fire pumps article, power sources.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-205",
+   "type": "drill",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "difficulty": "medium",
+   "situation": "You need equipotential plane rules in livestock buildings.",
+   "options": {
+    "A": "250.104",
+    "B": "547.10",
+    "C": "680.26",
+    "D": "547.44"
+   },
+   "correct": "D",
+   "correct_ref": "547.44",
+   "hint": "Agricultural buildings article, equipotential planes.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-206",
+   "type": "drill",
+   "topic_code": "REN",
+   "topic": "Renewable Energy and EV Charging",
+   "difficulty": "medium",
+   "situation": "You need maximum PV system voltage calculations.",
+   "options": {
+    "A": "690.9",
+    "B": "690.8",
+    "C": "705.12",
+    "D": "690.7"
+   },
+   "correct": "D",
+   "correct_ref": "690.7",
+   "hint": "PV article, maximum voltage.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-207",
+   "type": "drill",
+   "topic_code": "REN",
+   "topic": "Renewable Energy and EV Charging",
+   "difficulty": "medium",
+   "situation": "You need PV circuit current and conductor sizing.",
+   "options": {
+    "A": "690.8",
+    "B": "690.9",
+    "C": "310.15",
+    "D": "690.7"
+   },
+   "correct": "A",
+   "correct_ref": "690.8",
+   "hint": "PV article, circuit sizing and current.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-208",
+   "type": "drill",
+   "topic_code": "REN",
+   "topic": "Renewable Energy and EV Charging",
+   "difficulty": "medium",
+   "situation": "You need PV overcurrent protection rules.",
+   "options": {
+    "A": "240.4",
+    "B": "690.9",
+    "C": "690.8",
+    "D": "705.30"
+   },
+   "correct": "B",
+   "correct_ref": "690.9",
+   "hint": "PV article, overcurrent protection.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-209",
+   "type": "drill",
+   "topic_code": "REN",
+   "topic": "Renewable Energy and EV Charging",
+   "difficulty": "medium",
+   "situation": "You need PV rapid shutdown requirements.",
+   "options": {
+    "A": "690.12",
+    "B": "690.13",
+    "C": "705.20",
+    "D": "690.56"
+   },
+   "correct": "A",
+   "correct_ref": "690.12",
+   "hint": "PV article, rapid shutdown.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-210",
+   "type": "drill",
+   "topic_code": "REN",
+   "topic": "Renewable Energy and EV Charging",
+   "difficulty": "medium",
+   "situation": "You need the disconnect rule shared by PV and battery systems.",
+   "options": {
+    "A": "230.70",
+    "B": "705.20",
+    "C": "690.13",
+    "D": "706.15"
+   },
+   "correct": "B",
+   "correct_ref": "705.20",
+   "hint": "Interconnected power sources article; 2026 PV disconnects point here.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-211",
+   "type": "drill",
+   "topic_code": "REN",
+   "topic": "Renewable Energy and EV Charging",
+   "difficulty": "medium",
+   "situation": "You need the 120% busbar rule for load-side PV connections.",
+   "options": {
+    "A": "705.12",
+    "B": "690.9",
+    "C": "408.36",
+    "D": "705.11"
+   },
+   "correct": "A",
+   "correct_ref": "705.12",
+   "hint": "Interconnected sources article, load-side connections.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-212",
+   "type": "drill",
+   "topic_code": "REN",
+   "topic": "Renewable Energy and EV Charging",
+   "difficulty": "medium",
+   "situation": "You need supply-side PV connection rules.",
+   "options": {
+    "A": "690.13",
+    "B": "230.82",
+    "C": "705.11",
+    "D": "705.12"
+   },
+   "correct": "C",
+   "correct_ref": "705.11",
+   "hint": "Interconnected sources article, supply-side connections.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-213",
+   "type": "drill",
+   "topic_code": "REN",
+   "topic": "Renewable Energy and EV Charging",
+   "difficulty": "medium",
+   "situation": "You need backfed breaker rules for inverters.",
+   "options": {
+    "A": "240.83",
+    "B": "408.36",
+    "C": "705.30",
+    "D": "705.12"
+   },
+   "correct": "C",
+   "correct_ref": "705.30",
+   "hint": "Interconnected sources article, overcurrent protection.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-214",
+   "type": "drill",
+   "topic_code": "REN",
+   "topic": "Renewable Energy and EV Charging",
+   "difficulty": "medium",
+   "situation": "You need the rounding rule for PV calculations.",
+   "options": {
+    "A": "690.4(H)",
+    "B": "690.8",
+    "C": "690.7",
+    "D": "90.9"
+   },
+   "correct": "A",
+   "correct_ref": "690.4(H)",
+   "hint": "PV article, general requirements; new 2026 subsection.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-215",
+   "type": "drill",
+   "topic_code": "REN",
+   "topic": "Renewable Energy and EV Charging",
+   "difficulty": "medium",
+   "situation": "You need EV charging load classification (continuous).",
+   "options": {
+    "A": "625.42",
+    "B": "120.57",
+    "C": "625.41",
+    "D": "625.40"
+   },
+   "correct": "C",
+   "correct_ref": "625.41",
+   "hint": "EV article, overcurrent protection/rating section.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-216",
+   "type": "drill",
+   "topic_code": "REN",
+   "topic": "Renewable Energy and EV Charging",
+   "difficulty": "medium",
+   "situation": "You need the individual branch circuit rule for EV outlets.",
+   "options": {
+    "A": "625.43",
+    "B": "625.41",
+    "C": "625.40",
+    "D": "210.17"
+   },
+   "correct": "C",
+   "correct_ref": "625.40",
+   "hint": "EV article, electric vehicle branch circuit.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-217",
+   "type": "drill",
+   "topic_code": "REN",
+   "topic": "Renewable Energy and EV Charging",
+   "difficulty": "medium",
+   "situation": "You need the disconnect rules for EV chargers.",
+   "options": {
+    "A": "625.43",
+    "B": "430.102",
+    "C": "625.40",
+    "D": "625.42"
+   },
+   "correct": "A",
+   "correct_ref": "625.43",
+   "hint": "EV article, disconnecting means.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-218",
+   "type": "drill",
+   "topic_code": "REN",
+   "topic": "Renewable Energy and EV Charging",
+   "difficulty": "medium",
+   "situation": "You need EVSE load in a dwelling calculation.",
+   "options": {
+    "A": "120.57",
+    "B": "625.41",
+    "C": "120.82",
+    "D": "120.53"
+   },
+   "correct": "A",
+   "correct_ref": "120.57",
+   "hint": "2026 Article 120, EVSE load.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-218-E23",
+   "type": "drill",
+   "topic_code": "REN",
+   "topic": "Renewable Energy and EV Charging",
+   "difficulty": "medium",
+   "situation": "You need EVSE load in a dwelling calculation.",
+   "options": {
+    "A": "220.57",
+    "B": "625.41",
+    "C": "220.82",
+    "D": "220.53"
+   },
+   "correct": "A",
+   "correct_ref": "220.57",
+   "hint": "Same rule as in the 2026 edition; in this edition it is found at 220.57.",
+   "nec_editions": [
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-218",
+   "variant_method": "auto-renumber",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-219",
+   "type": "drill",
+   "topic_code": "REN",
+   "topic": "Renewable Energy and EV Charging",
+   "difficulty": "medium",
+   "situation": "You need energy storage system requirements.",
+   "options": {
+    "A": "Art. 690",
+    "B": "Art. 705",
+    "C": "Art. 706",
+    "D": "Art. 480"
+   },
+   "correct": "C",
+   "correct_ref": "Art. 706",
+   "hint": "Energy storage systems have their own article.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-220",
+   "type": "drill",
+   "topic_code": "CTL",
+   "topic": "Control, Signaling and Fire Alarm Circuits",
+   "difficulty": "medium",
+   "situation": "You need power limitations for Class 2 circuits.",
+   "options": {
+    "A": "Chapter 9, Table 11(A)",
+    "B": "Table 310.16",
+    "C": "Table 400.5(A)(1)",
+    "D": "Chapter 9, Table 1"
+   },
+   "correct": "A",
+   "correct_ref": "Chapter 9, Table 11(A)",
+   "hint": "Chapter 9, Class 2 power source limitation tables.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-221",
+   "type": "drill",
+   "topic_code": "CTL",
+   "topic": "Control, Signaling and Fire Alarm Circuits",
+   "difficulty": "medium",
+   "situation": "You need installation rules specific to Class 2 and Class 3 power-limited circuits.",
+   "options": {
+    "A": "Art. 760",
+    "B": "Art. 800",
+    "C": "Art. 725",
+    "D": "Art. 724"
+   },
+   "correct": "C",
+   "correct_ref": "Art. 725",
+   "hint": "Since 2023, Class 1 has its own article (724); general cable rules are in 722; Class 2/3 kept the old article number.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "needs-review",
+   "review_reason": "Confirm 2026 article for Class 2/3 circuits (725)",
+   "review_check": "Art. 725",
+   "origin": "original"
+  },
+  {
+   "id": "D-222",
+   "type": "drill",
+   "topic_code": "CTL",
+   "topic": "Control, Signaling and Fire Alarm Circuits",
+   "difficulty": "medium",
+   "situation": "You need Class 1 circuit rules.",
+   "options": {
+    "A": "Art. 725",
+    "B": "Art. 722",
+    "C": "Art. 724",
+    "D": "Art. 430"
+   },
+   "correct": "C",
+   "correct_ref": "Art. 724",
+   "hint": "Class 1 circuits got their own article in 2023.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-223",
+   "type": "drill",
+   "topic_code": "CTL",
+   "topic": "Control, Signaling and Fire Alarm Circuits",
+   "difficulty": "medium",
+   "situation": "You need fire alarm system wiring rules.",
+   "options": {
+    "A": "Art. 800",
+    "B": "Art. 760",
+    "C": "Art. 700",
+    "D": "Art. 724"
+   },
+   "correct": "B",
+   "correct_ref": "Art. 760",
+   "hint": "Fire alarm systems article.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-224",
+   "type": "drill",
+   "topic_code": "CTL",
+   "topic": "Control, Signaling and Fire Alarm Circuits",
+   "difficulty": "medium",
+   "situation": "You need motor control circuit overcurrent rules.",
+   "options": {
+    "A": "724.43",
+    "B": "430.72",
+    "C": "240.4",
+    "D": "430.52"
+   },
+   "correct": "B",
+   "correct_ref": "430.72",
+   "hint": "Motors article, motor control circuits part.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-225",
+   "type": "drill",
+   "topic_code": "DEF",
+   "topic": "Definitions and General Requirements",
+   "difficulty": "easy",
+   "situation": "You need the definition of \"readily accessible.\"",
+   "options": {
+    "A": "Art. 90",
+    "B": "Art. 100",
+    "C": "Art. 300",
+    "D": "Art. 110"
+   },
+   "correct": "B",
+   "correct_ref": "Art. 100",
+   "hint": "All definitions are now in one article.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-226",
+   "type": "drill",
+   "topic_code": "DEF",
+   "topic": "Definitions and General Requirements",
+   "difficulty": "easy",
+   "situation": "You need the scope and purpose of the code.",
+   "options": {
+    "A": "Art. 90",
+    "B": "Art. 110",
+    "C": "Art. 300",
+    "D": "Art. 100"
+   },
+   "correct": "A",
+   "correct_ref": "Art. 90",
+   "hint": "Introduction article.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-227",
+   "type": "drill",
+   "topic_code": "DEF",
+   "topic": "Definitions and General Requirements",
+   "difficulty": "medium",
+   "situation": "You need the general requirement for approval and listed equipment use per instructions.",
+   "options": {
+    "A": "110.12",
+    "B": "110.3",
+    "C": "90.4",
+    "D": "110.2"
+   },
+   "correct": "B",
+   "correct_ref": "110.3",
+   "hint": "General article, examination, installation and use.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-228",
+   "type": "drill",
+   "topic_code": "DEF",
+   "topic": "Definitions and General Requirements",
+   "difficulty": "medium",
+   "situation": "You need interrupting rating rules for equipment.",
+   "options": {
+    "A": "110.10",
+    "B": "110.24",
+    "C": "240.83",
+    "D": "110.9"
+   },
+   "correct": "D",
+   "correct_ref": "110.9",
+   "hint": "General article, interrupting rating.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-229",
+   "type": "drill",
+   "topic_code": "DEF",
+   "topic": "Definitions and General Requirements",
+   "difficulty": "medium",
+   "situation": "You need short-circuit current rating rules.",
+   "options": {
+    "A": "110.10",
+    "B": "408.6",
+    "C": "110.24",
+    "D": "110.9"
+   },
+   "correct": "A",
+   "correct_ref": "110.10",
+   "hint": "General article, circuit impedance and SCCR.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-230",
+   "type": "drill",
+   "topic_code": "DEF",
+   "topic": "Definitions and General Requirements",
+   "difficulty": "medium",
+   "situation": "You need requirements for neat and workmanlike installation.",
+   "options": {
+    "A": "110.3",
+    "B": "300.13",
+    "C": "110.12",
+    "D": "110.14"
+   },
+   "correct": "C",
+   "correct_ref": "110.12",
+   "hint": "General article, mechanical execution of work.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-231",
+   "type": "drill",
+   "topic_code": "DEF",
+   "topic": "Definitions and General Requirements",
+   "difficulty": "medium",
+   "situation": "You need conductor termination and splice rules.",
+   "options": {
+    "A": "110.14",
+    "B": "110.15",
+    "C": "250.8",
+    "D": "110.12"
+   },
+   "correct": "A",
+   "correct_ref": "110.14",
+   "hint": "General article, electrical connections.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-232",
+   "type": "drill",
+   "topic_code": "DEF",
+   "topic": "Definitions and General Requirements",
+   "difficulty": "medium",
+   "situation": "You need equipment marking and field-applied hazard label rules.",
+   "options": {
+    "A": "408.4",
+    "B": "110.16",
+    "C": "110.22",
+    "D": "110.21"
+   },
+   "correct": "D",
+   "correct_ref": "110.21",
+   "hint": "General article, marking.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-233",
+   "type": "drill",
+   "topic_code": "DEF",
+   "topic": "Definitions and General Requirements",
+   "difficulty": "medium",
+   "situation": "You need disconnect identification rules.",
+   "options": {
+    "A": "230.70",
+    "B": "408.4",
+    "C": "110.22",
+    "D": "110.21"
+   },
+   "correct": "C",
+   "correct_ref": "110.22",
+   "hint": "General article, identification of disconnecting means.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-234",
+   "type": "drill",
+   "topic_code": "DEF",
+   "topic": "Definitions and General Requirements",
+   "difficulty": "medium",
+   "situation": "You need guarding of live parts rules.",
+   "options": {
+    "A": "110.27",
+    "B": "110.26",
+    "C": "110.28",
+    "D": "110.31"
+   },
+   "correct": "A",
+   "correct_ref": "110.27",
+   "hint": "General article, guarding.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-235",
+   "type": "drill",
+   "topic_code": "DEF",
+   "topic": "Definitions and General Requirements",
+   "difficulty": "medium",
+   "situation": "You need enclosure type ratings by environment.",
+   "options": {
+    "A": "312.2",
+    "B": "314.15",
+    "C": "110.27",
+    "D": "110.28"
+   },
+   "correct": "D",
+   "correct_ref": "110.28",
+   "hint": "General article, enclosure types table.",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-236",
+   "type": "drill",
+   "topic_code": "DEF",
+   "topic": "Definitions and General Requirements",
+   "difficulty": "medium",
+   "situation": "You need the AHJ's authority to interpret rules and waive requirements.",
+   "options": {
+    "A": "90.3",
+    "B": "110.2",
+    "C": "90.4",
+    "D": "90.2"
+   },
+   "correct": "C",
+   "correct_ref": "90.4",
+   "hint": "Introduction article, enforcement.",
+   "nec_editions": [
+    "2023",
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-237",
+   "type": "drill",
+   "topic_code": "DEF",
+   "topic": "Definitions and General Requirements",
+   "difficulty": "medium",
+   "situation": "You need the structure of chapters (general vs specific).",
+   "options": {
+    "A": "90.2",
+    "B": "Art. 100",
+    "C": "90.4",
+    "D": "90.3"
+   },
+   "correct": "D",
+   "correct_ref": "90.3",
+   "hint": "Introduction article, code arrangement.",
+   "nec_editions": [
+    "2026"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": true,
+   "variant_of": null,
+   "variant_method": null,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-027-E20",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You need the demand factors for general lighting in a dwelling load calculation.",
+   "options": {
+    "A": "Table 220.84",
+    "B": "Table 220.42",
+    "C": "Table 220.55",
+    "D": "Table 220.54"
+   },
+   "correct": "B",
+   "correct_ref": "Table 220.42",
+   "hint": "2020 Article 220, lighting load demand factors (moved to Table 220.45 in 2023).",
+   "nec_editions": [
+    "2020"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-027",
+   "variant_method": "authored",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "D-036-E20",
+   "type": "drill",
+   "topic_code": "FDR",
+   "topic": "Feeders",
+   "difficulty": "medium",
+   "situation": "You need the minimum lighting load per square foot for a commercial occupancy.",
+   "options": {
+    "A": "Table 220.55",
+    "B": "Table 220.45",
+    "C": "Table 220.12",
+    "D": "220.13"
+   },
+   "correct": "C",
+   "correct_ref": "Table 220.12",
+   "hint": "2020 Article 220, general lighting loads by occupancy (moved to Table 220.42(A) in 2023).",
+   "nec_editions": [
+    "2020"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "variant_of": "D-036",
+   "variant_method": "authored",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  }
+ ]
+}

@@ -1,0 +1,628 @@
+{
+ "$schema": "./state_config.schema.json",
+ "schema_version": 3,
+ "state": "UT",
+ "state_name": "Utah",
+ "license": "Journeyman Electrician",
+ "exam_name": "Utah Journeyman Electrician Written Exam",
+ "regulator": "Utah Division of Professional Licensing (DOPL)",
+ "exam_provider": "Prov",
+ "sources": [
+  {
+   "title": "Prov Candidate Information Bulletin - Utah Electrical (document UT UtahElectrical CIB 2026.12.11, v1.28)",
+   "url": "https://provexam.com/CIBs/Utah/UtahElectrical",
+   "accessed": "2026-12-14",
+   "version": "1.28; effective 2026-10-31; last revised 2026-12-11"
+  },
+  {
+   "title": "Utah Admin. Code R156-55b (effective 2026-11-05)",
+   "url": "https://adminrules.utah.gov/Rule/285/51/8197/R156-55B",
+   "accessed": "2026-12-14"
+  }
+ ],
+ "nec_edition": "2023",
+ "nec_effective_date": null,
+ "nec_edition_note": "The CIB (effective 2026-10-31) lists NFPA 70 2023 as the open-book reference. The CIB gives no separate effective date for the code edition.",
+ "format": {
+  "open_book": true,
+  "references_provided": false,
+  "own_references_allowed": true,
+  "references": [
+   "NFPA 70 National Electrical Code, 2023",
+   "Ugly's Electrical References, 2023",
+   "Utah Code 58-1-301 and 58-1-501",
+   "Utah Admin. Code R156-1-102, R156-1-308, R156-1-309",
+   "Utah Admin. Code R156-55b",
+   "Utah Code Title 58, Chapter 55"
+  ],
+  "reference_rules": "Per the CIB's reference rules",
+  "calculator": "per CIB"
+ },
+ "pass_rule": "single_section",
+ "weights_status": "published",
+ "sections": [
+  {
+   "id": "written",
+   "title": "Journeyman Electrician Written Exam",
+   "items_total": 100,
+   "items_scored": 100,
+   "items_unscored": null,
+   "mock_unscored": 0,
+   "time_limit_min": 240,
+   "pass_percent": 75,
+   "pass_score": 75,
+   "outline": [
+    {
+     "id": "ocp",
+     "code": null,
+     "label": "Overcurrent Protection",
+     "items": 9,
+     "source": "knowledge",
+     "ref_prefixes": [
+      "240"
+     ]
+    },
+    {
+     "id": "svc_fdr_brn",
+     "code": null,
+     "label": "Services, Feeders & Branch Circuits",
+     "items": 8,
+     "source": "knowledge",
+     "topics": [
+      "SVC",
+      "FDR",
+      "BRN"
+     ]
+    },
+    {
+     "id": "raceways",
+     "code": null,
+     "label": "Raceways & Enclosures",
+     "items": 7,
+     "source": "knowledge",
+     "ref_prefixes": [
+      "300",
+      "312",
+      "314",
+      "342",
+      "344",
+      "348",
+      "350",
+      "352",
+      "353",
+      "354",
+      "355",
+      "356",
+      "358",
+      "360",
+      "362",
+      "366",
+      "368",
+      "370",
+      "372",
+      "374",
+      "376",
+      "378",
+      "380",
+      "382",
+      "384",
+      "386",
+      "388",
+      "390",
+      "392",
+      "393",
+      "394",
+      "396",
+      "398",
+      "399",
+      "CH9"
+     ]
+    },
+    {
+     "id": "def_general",
+     "code": null,
+     "label": "Definitions & General Requirements",
+     "items": 6,
+     "source": "knowledge",
+     "ref_prefixes": [
+      "90",
+      "100",
+      "110"
+     ],
+     "also_topics": [
+      "DEF"
+     ]
+    },
+    {
+     "id": "conductors",
+     "code": null,
+     "label": "Conductors & Cables",
+     "items": 7,
+     "source": "knowledge",
+     "ref_prefixes": [
+      "310",
+      "320",
+      "322",
+      "324",
+      "326",
+      "328",
+      "330",
+      "332",
+      "334",
+      "336",
+      "337",
+      "338",
+      "340",
+      "400",
+      "402"
+     ]
+    },
+    {
+     "id": "vdrop",
+     "code": null,
+     "label": "Voltage Drop",
+     "items": 7,
+     "source": "generators",
+     "generator_map": [
+      {
+       "type": "voltage_drop"
+      }
+     ]
+    },
+    {
+     "id": "power",
+     "code": null,
+     "label": "Power",
+     "items": 5,
+     "source": "generators",
+     "generator_map": [
+      {
+       "type": "ohms_law",
+       "kwargs": {
+        "mode": "power"
+       }
+      },
+      {
+       "type": "theory_3ph",
+       "kwargs": {
+        "mode": "power"
+       }
+      }
+     ]
+    },
+    {
+     "id": "grounding",
+     "code": null,
+     "label": "Grounding & Bonding",
+     "items": 10,
+     "source": "knowledge",
+     "ref_prefixes": [
+      "250"
+     ]
+    },
+    {
+     "id": "lighting_equip",
+     "code": null,
+     "label": "Lighting & General Use Equipment",
+     "items": 7,
+     "source": "knowledge",
+     "ref_prefixes": [
+      "410",
+      "411",
+      "404",
+      "406",
+      "408",
+      "409",
+      "422",
+      "424",
+      "425",
+      "426",
+      "427",
+      "440"
+     ]
+    },
+    {
+     "id": "special",
+     "code": null,
+     "label": "Special Occupancies & Equipment",
+     "items": 6,
+     "source": "knowledge",
+     "ref_prefixes": [
+      "500",
+      "501",
+      "502",
+      "503",
+      "504",
+      "505",
+      "506",
+      "507",
+      "508",
+      "509",
+      "510",
+      "511",
+      "512",
+      "513",
+      "514",
+      "515",
+      "516",
+      "517",
+      "518",
+      "519",
+      "520",
+      "521",
+      "522",
+      "523",
+      "524",
+      "525",
+      "526",
+      "527",
+      "528",
+      "529",
+      "530",
+      "531",
+      "532",
+      "533",
+      "534",
+      "535",
+      "536",
+      "537",
+      "538",
+      "539",
+      "540",
+      "541",
+      "542",
+      "543",
+      "544",
+      "545",
+      "546",
+      "547",
+      "548",
+      "549",
+      "550",
+      "551",
+      "552",
+      "553",
+      "554",
+      "555",
+      "556",
+      "557",
+      "558",
+      "559",
+      "560",
+      "561",
+      "562",
+      "563",
+      "564",
+      "565",
+      "566",
+      "567",
+      "568",
+      "569",
+      "570",
+      "571",
+      "572",
+      "573",
+      "574",
+      "575",
+      "576",
+      "577",
+      "578",
+      "579",
+      "580",
+      "581",
+      "582",
+      "583",
+      "584",
+      "585",
+      "586",
+      "587",
+      "588",
+      "589",
+      "590",
+      "591",
+      "592",
+      "593",
+      "594",
+      "595",
+      "596",
+      "597",
+      "598",
+      "599",
+      "601",
+      "602",
+      "603",
+      "604",
+      "605",
+      "606",
+      "607",
+      "608",
+      "609",
+      "610",
+      "611",
+      "612",
+      "613",
+      "614",
+      "615",
+      "616",
+      "617",
+      "618",
+      "619",
+      "620",
+      "621",
+      "622",
+      "623",
+      "624",
+      "625",
+      "626",
+      "627",
+      "628",
+      "629",
+      "630",
+      "631",
+      "632",
+      "633",
+      "634",
+      "635",
+      "636",
+      "637",
+      "638",
+      "639",
+      "640",
+      "641",
+      "642",
+      "643",
+      "644",
+      "645",
+      "646",
+      "647",
+      "648",
+      "649",
+      "650",
+      "651",
+      "652",
+      "653",
+      "654",
+      "655",
+      "656",
+      "657",
+      "658",
+      "659",
+      "660",
+      "661",
+      "662",
+      "663",
+      "664",
+      "665",
+      "666",
+      "667",
+      "668",
+      "669",
+      "670",
+      "671",
+      "672",
+      "673",
+      "674",
+      "675",
+      "676",
+      "677",
+      "678",
+      "679",
+      "680",
+      "681",
+      "682",
+      "683",
+      "684",
+      "685",
+      "686",
+      "687",
+      "688",
+      "689",
+      "690",
+      "691",
+      "692",
+      "693",
+      "694",
+      "695",
+      "696",
+      "697",
+      "698",
+      "699",
+      "700",
+      "701",
+      "702",
+      "703",
+      "704",
+      "705",
+      "706",
+      "707",
+      "708",
+      "709",
+      "710",
+      "711",
+      "712",
+      "713",
+      "714",
+      "715",
+      "716",
+      "717",
+      "718",
+      "719",
+      "721",
+      "723",
+      "729",
+      "730",
+      "731",
+      "732",
+      "733",
+      "734",
+      "735",
+      "736",
+      "737",
+      "738",
+      "739",
+      "740",
+      "741",
+      "742",
+      "743",
+      "744",
+      "745",
+      "746",
+      "747",
+      "748",
+      "749",
+      "750",
+      "751",
+      "752",
+      "753",
+      "754",
+      "755",
+      "756",
+      "757",
+      "758",
+      "759"
+     ]
+    },
+    {
+     "id": "motors",
+     "code": null,
+     "label": "Motors & Controllers",
+     "items": 6,
+     "source": "knowledge",
+     "topics": [
+      "MOT"
+     ]
+    },
+    {
+     "id": "law",
+     "code": null,
+     "label": "State Laws & Rules",
+     "items": 4,
+     "source": "state_law"
+    },
+    {
+     "id": "voltage",
+     "code": null,
+     "label": "Voltage",
+     "items": 6,
+     "source": "generators",
+     "generator_map": [
+      {
+       "type": "ohms_law",
+       "kwargs": {
+        "mode": "voltage"
+       }
+      },
+      {
+       "type": "ohms_law",
+       "kwargs": {
+        "mode": "series"
+       }
+      }
+     ],
+     "mapping_note": "series questions ask current at medium and voltage at hard difficulty"
+    },
+    {
+     "id": "current",
+     "code": null,
+     "label": "Current",
+     "items": 6,
+     "source": "generators",
+     "generator_map": [
+      {
+       "type": "ohms_law",
+       "kwargs": {
+        "mode": "current"
+       }
+      },
+      {
+       "type": "theory_3ph",
+       "kwargs": {
+        "mode": "current"
+       }
+      },
+      {
+       "type": "ohms_law",
+       "kwargs": {
+        "mode": "parallel"
+       }
+      }
+     ]
+    },
+    {
+     "id": "resistance",
+     "code": null,
+     "label": "Resistance",
+     "items": 6,
+     "source": "generators",
+     "generator_map": [
+      {
+       "type": "ohms_law",
+       "kwargs": {
+        "mode": "resistance"
+       }
+      },
+      {
+       "type": "ohms_law",
+       "kwargs": {
+        "mode": "parallel"
+       }
+      },
+      {
+       "type": "ohms_law",
+       "kwargs": {
+        "mode": "series"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "state_law": {
+  "in_exam": true,
+  "items_in_exam": 4,
+  "outline_rows": [
+   "law"
+  ],
+  "pack": "state_law/UT.json",
+  "optional": false,
+  "note": "4 of 100 items test the Utah law and rules."
+ },
+ "retake": {
+  "waiting_period": "30 days after a failure, for up to six failures; 120 days after each later failure (R156-55b-302b(6)).",
+  "attempt_limit": null,
+  "fee_usd": 85
+ },
+ "practical_exam": {
+  "exists": true,
+  "in_scope": false,
+  "time_limit_min": 130,
+  "description": "Utah Electrician Practical Exam: 6 tasks (torque, transformer termination, conduit bending, motor control, 3-way/4-way switching, schematic). Hands-on; not covered by this content."
+ },
+ "unknowns": [
+  "Whether the 100 items include unscored pretest items (CIB does not say)"
+ ],
+ "uncertainties": [
+  "Utah Title 58 Chapter 55 electrician provisions are renumbered effective 2027-01-01 (2026 Gen. Sess. Ch. 42); law-pack citations updated in v4 to 58-55-303/304/601/602/604 (re-check DOPL exam transition timing)",
+  "The 30 theory/calculation items (Voltage Drop, Power, Voltage, Current, Resistance) are served by generators; the official item style is unknown"
+ ],
+ "topic_labels": {
+  "DEF": "Definitions and General Requirements",
+  "SVC": "Services",
+  "FDR": "Feeders",
+  "BRN": "Branch Circuits",
+  "WIR": "Wiring Methods",
+  "EQP": "Equipment for General Use",
+  "MOT": "Motors and Generators",
+  "CTL": "Control, Signaling and Fire Alarm Circuits",
+  "SPC": "Special Occupancies, Equipment and Conditions",
+  "REN": "Renewable Energy and EV Charging",
+  "SAF": "Electrical Safety (NFPA 70E / OSHA)",
+  "COM": "Communications Systems (Chapter 8)",
+  "THEORY": "Electrical Theory (generators)"
+ },
+ "notes": [
+  "Questions are original; no bulletin sample questions or real exam items are used.",
+  "NEC text is never quoted; only section and table numbers are cited."
+ ]
+}

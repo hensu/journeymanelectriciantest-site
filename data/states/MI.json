@@ -1,0 +1,276 @@
+{
+ "$schema": "./state_config.schema.json",
+ "schema_version": 3,
+ "state": "MI",
+ "state_name": "Michigan",
+ "license": "Electrical Journeyman",
+ "exam_name": "Michigan Electrical Journeyman examination",
+ "regulator": "Michigan LARA, Bureau of Construction Codes (Electrical Division)",
+ "exam_provider": "PSI",
+ "sources": [
+  {
+   "title": "PSI Candidate Information Bulletin, Michigan electrical examinations (bulletin 4375, effective 2026-08-20)",
+   "url": "https://test-takers.psiexams.com/api/content/bulletin/4375",
+   "accessed": "2026-12-14",
+   "version": "effective 2026-08-20"
+  },
+  {
+   "title": "LARA Electrical licensing page",
+   "url": "https://www.michigan.gov/lara/bureau-list/bcc/divisions/electrical",
+   "accessed": "2026-12-14"
+  },
+  {
+   "title": "Mich. Admin. Code R 408.30801 (adopts NEC 2023)",
+   "url": "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-408-30801",
+   "accessed": "2026-12-14"
+  }
+ ],
+ "nec_edition": "2023",
+ "nec_effective_date": "2024-03-12",
+ "nec_edition_note": "The bulletin says items are based on the 2023 NEC; other editions may be used in the exam room. The effective date is when R 408.30801 (adopting the 2023 NEC) took effect, not an exam-specific date.",
+ "format": {
+  "open_book": true,
+  "references_provided": false,
+  "own_references_allowed": true,
+  "references": [
+   "NEC (factory tabs only; the NEC Handbook is not allowed)",
+   "Skilled Trades Regulation Act, 2016 PA 407",
+   "Stille-DeRossett-Hale Single State Construction Code Act, 1972 PA 230",
+   "Michigan Electrical Code Rules, Part 8"
+  ],
+  "reference_rules": "Bound references; factory tabs only; a straight edge without calculations is allowed.",
+  "calculator": "per PSI bulletin rules"
+ },
+ "pass_rule": "single_section",
+ "weights_status": "estimated",
+ "sections": [
+  {
+   "id": "journeyman",
+   "title": "Electrical Journeyman",
+   "items_total": 80,
+   "items_scored": 80,
+   "items_unscored": null,
+   "mock_unscored": 0,
+   "time_limit_min": 150,
+   "pass_percent": 75,
+   "pass_score": 60,
+   "outline_note": "The bulletin lists topics but publishes NO item counts. All counts below are our estimates and are flagged for review.",
+   "outline": [
+    {
+     "id": "law",
+     "code": null,
+     "label": "Skilled Trades Regulation Act, rules, Part 8, PA 230 (estimated)",
+     "items": 8,
+     "source": "state_law"
+    },
+    {
+     "id": "grounding",
+     "code": null,
+     "label": "Grounding and bonding (estimated)",
+     "items": 9,
+     "source": "knowledge",
+     "ref_prefixes": [
+      "250"
+     ]
+    },
+    {
+     "id": "ocp",
+     "code": null,
+     "label": "Overcurrent protection (estimated)",
+     "items": 6,
+     "source": "knowledge",
+     "ref_prefixes": [
+      "240"
+     ]
+    },
+    {
+     "id": "wiring_boxes",
+     "code": null,
+     "label": "Wiring methods and installations; boxes and cabinets (estimated)",
+     "items": 10,
+     "source": "knowledge",
+     "topics": [
+      "WIR"
+     ]
+    },
+    {
+     "id": "services",
+     "code": null,
+     "label": "Services (estimated)",
+     "items": 6,
+     "source": "knowledge",
+     "topics": [
+      "SVC"
+     ]
+    },
+    {
+     "id": "feeders",
+     "code": null,
+     "label": "Feeders (estimated)",
+     "items": 4,
+     "source": "knowledge",
+     "topics": [
+      "FDR"
+     ]
+    },
+    {
+     "id": "branch",
+     "code": null,
+     "label": "Branch circuits (estimated)",
+     "items": 6,
+     "source": "knowledge",
+     "topics": [
+      "BRN"
+     ]
+    },
+    {
+     "id": "motors",
+     "code": null,
+     "label": "Motors and motor controls (estimated)",
+     "items": 6,
+     "source": "knowledge",
+     "topics": [
+      "MOT"
+     ]
+    },
+    {
+     "id": "special",
+     "code": null,
+     "label": "Special occupancies (estimated)",
+     "items": 6,
+     "source": "knowledge",
+     "topics": [
+      "SPC",
+      "REN"
+     ]
+    },
+    {
+     "id": "loadcalc",
+     "code": null,
+     "label": "Load calculations (estimated)",
+     "items": 5,
+     "source": "generators",
+     "generator_map": [
+      {
+       "type": "dwelling_load"
+      },
+      {
+       "type": "feeder_sizing"
+      }
+     ]
+    },
+    {
+     "id": "fill",
+     "code": null,
+     "label": "Box and raceway fill (estimated)",
+     "items": 3,
+     "source": "generators",
+     "generator_map": [
+      {
+       "type": "box_fill"
+      },
+      {
+       "type": "conduit_fill"
+      }
+     ]
+    },
+    {
+     "id": "lighting_appl",
+     "code": null,
+     "label": "Lighting and appliances (estimated)",
+     "items": 5,
+     "source": "knowledge",
+     "ref_prefixes": [
+      "410",
+      "411",
+      "422",
+      "424"
+     ]
+    },
+    {
+     "id": "power_limited",
+     "code": null,
+     "label": "Power-limited circuits (estimated)",
+     "items": 2,
+     "source": "knowledge",
+     "topics": [
+      "CTL"
+     ]
+    },
+    {
+     "id": "trade",
+     "code": null,
+     "label": "Trade knowledge and general requirements (estimated)",
+     "items": 2,
+     "source": "knowledge",
+     "topics": [
+      "DEF"
+     ],
+     "also_topics": [
+      "EQP",
+      "COM"
+     ]
+    },
+    {
+     "id": "theory",
+     "code": null,
+     "label": "Electrical theory (estimated)",
+     "items": 2,
+     "source": "generators",
+     "generator_map": [
+      {
+       "type": "ohms_law"
+      },
+      {
+       "type": "theory_3ph"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "state_law": {
+  "in_exam": true,
+  "items_in_exam": null,
+  "items_in_mock": 8,
+  "outline_rows": [
+   "law"
+  ],
+  "pack": "state_law/MI.json",
+  "optional": false,
+  "note": "The bulletin says the exam includes the Skilled Trades Regulation Act, its rules, Part 8, and 1972 PA 230; the share is not published (the mock uses 8 of 80 as an estimate)."
+ },
+ "retake": {
+  "waiting_period": "Statute (MCL 339.5715(3)): after 2 failures within 2 years, wait at least 1 year and complete a board-approved course. PSI bulletin: 2 attempts within 1 year of approval, then reapply.",
+  "attempt_limit": "2 attempts per approval period (PSI)",
+  "fee_usd": 100
+ },
+ "practical_exam": null,
+ "unknowns": [
+  "Topic weights / item counts (not published)",
+  "Whether unscored items are included"
+ ],
+ "uncertainties": [
+  "All outline counts are estimates",
+  "Pass score assumed as 75% of 80 = 60"
+ ],
+ "topic_labels": {
+  "DEF": "Definitions and General Requirements",
+  "SVC": "Services",
+  "FDR": "Feeders",
+  "BRN": "Branch Circuits",
+  "WIR": "Wiring Methods",
+  "EQP": "Equipment for General Use",
+  "MOT": "Motors and Generators",
+  "CTL": "Control, Signaling and Fire Alarm Circuits",
+  "SPC": "Special Occupancies, Equipment and Conditions",
+  "REN": "Renewable Energy and EV Charging",
+  "SAF": "Electrical Safety (NFPA 70E / OSHA)",
+  "COM": "Communications Systems (Chapter 8)",
+  "THEORY": "Electrical Theory (generators)"
+ },
+ "notes": [
+  "Questions are original; no bulletin sample questions or real exam items are used.",
+  "NEC text is never quoted; only section and table numbers are cited."
+ ]
+}

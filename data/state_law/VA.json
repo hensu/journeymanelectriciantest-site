@@ -1,0 +1,1976 @@
+{
+ "schema": "../schemas/state_law.schema.json",
+ "state": "VA",
+ "state_name": "Virginia",
+ "title": "Virginia Board for Contractors tradesman regulations (18VAC50-30)",
+ "status": "exam section",
+ "optional_study": false,
+ "sources": [
+  {
+   "url": "https://law.lis.virginia.gov/admincodefull/title18/agency50/chapter30/",
+   "accessed": "2026-12-14"
+  }
+ ],
+ "count": 65,
+ "by_category": {
+  "practice": 13,
+  "conduct": 14,
+  "renewal": 15,
+  "definitions": 7,
+  "qualification": 10,
+  "revocation": 6
+ },
+ "needs_review": 0,
+ "items": [
+  {
+   "id": "L-VA-001",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "practice",
+   "difficulty": "easy",
+   "stem": "Within how many days must a Virginia tradesman report a change of address to the Board for Contractors?",
+   "options": {
+    "A": "10 days",
+    "B": "30 days",
+    "C": "60 days",
+    "D": "90 days"
+   },
+   "correct": "B",
+   "explanation": "Address changes go to the board in writing within 30 days.",
+   "legal_ref": "18VAC50-30-160",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-002",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "practice",
+   "difficulty": "medium",
+   "stem": "Which address alone is NOT acceptable as a tradesman's address on file with the board?",
+   "options": {
+    "A": "A home street address",
+    "B": "A rural route address with a physical location",
+    "C": "A post office box with no physical address",
+    "D": "A business street address"
+   },
+   "correct": "C",
+   "explanation": "A P.O. box is only acceptable when a physical address is also given.",
+   "legal_ref": "18VAC50-30-160",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-003",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "practice",
+   "difficulty": "easy",
+   "stem": "May a Virginia journeyman electrician license be transferred or assigned to another person?",
+   "options": {
+    "A": "Yes, to a family member",
+    "B": "Yes, to an employer",
+    "C": "Yes, with board approval and a fee",
+    "D": "No, licenses may not be assigned or transferred"
+   },
+   "correct": "D",
+   "explanation": "Licenses and certifications issued by the board cannot be assigned or transferred.",
+   "legal_ref": "18VAC50-30-170",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-004",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "practice",
+   "difficulty": "medium",
+   "stem": "A tradesman wants to add a second trade designation (such as plumbing) to an existing license. What must be submitted?",
+   "options": {
+    "A": "Evidence of experience, and examination where applicable, for the new designation on a board form",
+    "B": "A letter from an employer",
+    "C": "Only a fee",
+    "D": "Nothing; designations are automatic"
+   },
+   "correct": "A",
+   "explanation": "Adding a designation requires the same qualifications and exam (where applicable) as that trade.",
+   "legal_ref": "18VAC50-30-150",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-005",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "practice",
+   "difficulty": "medium",
+   "stem": "When a tradesman adds a trade designation, the license renewal date is based on:",
+   "options": {
+    "A": "The date the license was originally issued",
+    "B": "January 1 of each year",
+    "C": "The date the newest designation was added",
+    "D": "The date of the most recent exam"
+   },
+   "correct": "A",
+   "explanation": "Renewal follows the original issue date, not the date of the latest designation.",
+   "legal_ref": "18VAC50-30-150",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-006",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "practice",
+   "difficulty": "medium",
+   "stem": "A tradesman holding only one trade designation asks to delete it. What happens?",
+   "options": {
+    "A": "The license converts to a master license",
+    "B": "The license becomes inactive for 2 years",
+    "C": "The license is terminated",
+    "D": "Nothing changes"
+   },
+   "correct": "C",
+   "explanation": "Deleting the only designation ends the license.",
+   "legal_ref": "18VAC50-30-150",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-007",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "practice",
+   "difficulty": "medium",
+   "stem": "To delete a trade designation from a license, the tradesman must provide:",
+   "options": {
+    "A": "A reinstatement fee",
+    "B": "A new exam",
+    "C": "A building official's letter",
+    "D": "A signed statement listing the designation to be deleted"
+   },
+   "correct": "D",
+   "explanation": "A signed statement identifying the designation is required.",
+   "legal_ref": "18VAC50-30-150",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-008",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "practice",
+   "difficulty": "medium",
+   "stem": "An applicant who does not complete the application process within how long of the board receiving it must submit a new application?",
+   "options": {
+    "A": "24 months",
+    "B": "12 months",
+    "C": "90 days",
+    "D": "6 months"
+   },
+   "correct": "B",
+   "explanation": "Incomplete applications expire after 12 months.",
+   "legal_ref": "18VAC50-30-25",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-009",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "practice",
+   "difficulty": "medium",
+   "stem": "By submitting a license application, the applicant certifies that they:",
+   "options": {
+    "A": "Have passed the exam",
+    "B": "Carry liability insurance",
+    "C": "Have a contractor license",
+    "D": "Have read and understand the applicable statutes and board regulations"
+   },
+   "correct": "D",
+   "explanation": "The application includes a certification of having read the statutes and regulations.",
+   "legal_ref": "18VAC50-30-25",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-010",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "practice",
+   "difficulty": "medium",
+   "stem": "Virginia board fees are generally:",
+   "options": {
+    "A": "Refundable within 30 days",
+    "B": "Nonrefundable and not prorated",
+    "C": "Waived for veterans automatically",
+    "D": "Prorated by month"
+   },
+   "correct": "B",
+   "explanation": "All board fees are nonrefundable and are not prorated.",
+   "legal_ref": "18VAC50-30-90",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-011",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "practice",
+   "difficulty": "medium",
+   "stem": "Fees paid to the board remain active for how long from the date of receipt?",
+   "options": {
+    "A": "Until the license expires",
+    "B": "One year",
+    "C": "Two years",
+    "D": "Six months"
+   },
+   "correct": "B",
+   "explanation": "Fees remain active for one year, and applications must be completed in that time.",
+   "legal_ref": "18VAC50-30-90",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-012",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "practice",
+   "difficulty": "hard",
+   "stem": "For deciding whether a fee is on time, the board uses:",
+   "options": {
+    "A": "The date it was mailed",
+    "B": "The date the check clears",
+    "C": "The date the department or its agent receives it",
+    "D": "The postmark date"
+   },
+   "correct": "C",
+   "explanation": "Receipt date by the department or its agent controls timeliness.",
+   "legal_ref": "18VAC50-30-90",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-013",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "conduct",
+   "difficulty": "easy",
+   "stem": "Which act by a licensed tradesman is prohibited by the board's regulations?",
+   "options": {
+    "A": "Failing to obtain a required building permit or inspection",
+    "B": "Owning tools",
+    "C": "Working for more than one employer",
+    "D": "Taking a CE class out of state"
+   },
+   "correct": "A",
+   "explanation": "Failure to obtain a required permit or inspection is a prohibited act.",
+   "legal_ref": "18VAC50-30-190",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-014",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "conduct",
+   "difficulty": "easy",
+   "stem": "Practicing in a classification or specialty for which the tradesman is not licensed is:",
+   "options": {
+    "A": "A prohibited act subject to discipline",
+    "B": "Allowed if the customer agrees",
+    "C": "Allowed with a supervisor present",
+    "D": "Allowed for small jobs"
+   },
+   "correct": "A",
+   "explanation": "Working outside one's licensed classification is prohibited.",
+   "legal_ref": "18VAC50-30-190",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-015",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "conduct",
+   "difficulty": "medium",
+   "stem": "Allowing an unlicensed individual to use your license is:",
+   "options": {
+    "A": "Permitted if you inspect the work",
+    "B": "Only a contractor-board issue",
+    "C": "A prohibited act (aiding or abetting unlicensed activity)",
+    "D": "Permitted for apprentices"
+   },
+   "correct": "C",
+   "explanation": "Lending a license to an unlicensed person is prohibited.",
+   "legal_ref": "18VAC50-30-190",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-016",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "conduct",
+   "difficulty": "medium",
+   "stem": "Within how many days must a regulant inform the board in writing of a felony conviction?",
+   "options": {
+    "A": "30 days",
+    "B": "10 days",
+    "C": "60 days",
+    "D": "At the next renewal"
+   },
+   "correct": "A",
+   "explanation": "Qualifying convictions must be reported within 30 days.",
+   "legal_ref": "18VAC50-30-190",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-017",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "conduct",
+   "difficulty": "medium",
+   "stem": "For tradesmen doing jobs under $1,000, unjustified stopping of contracted work for how long is considered evidence of abandonment?",
+   "options": {
+    "A": "60 days or more",
+    "B": "10 days or more",
+    "C": "30 days or more",
+    "D": "90 days or more"
+   },
+   "correct": "C",
+   "explanation": "An unjustified cessation of 30 days or more is evidence of abandonment.",
+   "legal_ref": "18VAC50-30-190",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-018",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "conduct",
+   "difficulty": "medium",
+   "stem": "Failure to comply with which code is listed as a prohibited act for Virginia tradesmen?",
+   "options": {
+    "A": "The Virginia Uniform Statewide Building Code",
+    "B": "OSHA 1910 only",
+    "C": "The NFPA 70E only",
+    "D": "The International Fire Code only"
+   },
+   "correct": "A",
+   "explanation": "Not complying with the USBC (13VAC5-63) is a prohibited act.",
+   "legal_ref": "18VAC50-30-190",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-019",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "conduct",
+   "difficulty": "medium",
+   "stem": "Giving anything of value to a building inspector to get them to overlook a code requirement is:",
+   "options": {
+    "A": "Acceptable if under $50",
+    "B": "Allowed for small jobs",
+    "C": "Only a criminal matter, not a licensing matter",
+    "D": "A prohibited act"
+   },
+   "correct": "D",
+   "explanation": "Offering value to influence a government employee is a prohibited act.",
+   "legal_ref": "18VAC50-30-190",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-020",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "conduct",
+   "difficulty": "medium",
+   "stem": "Furnishing substantially inaccurate information to the board when renewing a license is:",
+   "options": {
+    "A": "A prohibited act",
+    "B": "Only a late-fee issue",
+    "C": "Allowed once",
+    "D": "Acceptable if corrected later"
+   },
+   "correct": "A",
+   "explanation": "Inaccurate or incomplete information in obtaining or renewing is prohibited.",
+   "legal_ref": "18VAC50-30-190",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-021",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "conduct",
+   "difficulty": "medium",
+   "stem": "A regulant must report in writing to the board a conviction for which type of code violation?",
+   "options": {
+    "A": "A tax filing error",
+    "B": "A traffic violation",
+    "C": "A zoning setback dispute",
+    "D": "A building code violation"
+   },
+   "correct": "D",
+   "explanation": "Failing to report a building code violation conviction is a prohibited act.",
+   "legal_ref": "18VAC50-30-190",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-022",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "conduct",
+   "difficulty": "hard",
+   "stem": "Discipline of a tradesman by a locality for actions related to the trade:",
+   "options": {
+    "A": "Is ignored by the board",
+    "B": "Will be reviewed by the board before it takes its own action",
+    "C": "Automatically revokes the state license",
+    "D": "Must be appealed to the locality only"
+   },
+   "correct": "B",
+   "explanation": "The board reviews local or other discipline before deciding its own action.",
+   "legal_ref": "18VAC50-30-190",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-023",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "conduct",
+   "difficulty": "medium",
+   "stem": "Negligence or incompetence in the practice of the trade is:",
+   "options": {
+    "A": "Allowed for journeymen under supervision",
+    "B": "Only a civil matter",
+    "C": "Not regulated by the board",
+    "D": "A prohibited act that may lead to discipline"
+   },
+   "correct": "D",
+   "explanation": "Negligence or incompetence is a listed prohibited act.",
+   "legal_ref": "18VAC50-30-190",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-024",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "conduct",
+   "difficulty": "medium",
+   "stem": "Making a false promise likely to influence or persuade a customer is:",
+   "options": {
+    "A": "Ordinary sales practice",
+    "B": "Only prohibited for masters",
+    "C": "A prohibited act",
+    "D": "Allowed if in writing"
+   },
+   "correct": "C",
+   "explanation": "Misrepresentation or false promises likely to influence are prohibited.",
+   "legal_ref": "18VAC50-30-190",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-025",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "conduct",
+   "difficulty": "hard",
+   "stem": "Which misdemeanor conviction after licensure is listed as grounds for discipline?",
+   "options": {
+    "A": "A noise ordinance violation",
+    "B": "One involving lying, cheating, or stealing",
+    "C": "A fishing license violation",
+    "D": "Any parking violation"
+   },
+   "correct": "B",
+   "explanation": "Misdemeanors involving lying, cheating, stealing (and other listed types) are grounds.",
+   "legal_ref": "18VAC50-30-190",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-026",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "conduct",
+   "difficulty": "medium",
+   "stem": "Failing to report to the board the suspension of your license in another state is:",
+   "options": {
+    "A": "Only required for masters",
+    "B": "A prohibited act",
+    "C": "Not required",
+    "D": "Required only within 1 year"
+   },
+   "correct": "B",
+   "explanation": "Out-of-state suspension or revocation must be reported in writing.",
+   "legal_ref": "18VAC50-30-190",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-027",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "practice",
+   "difficulty": "medium",
+   "stem": "What is the minimum age to be licensed as a Virginia tradesman?",
+   "options": {
+    "A": "19",
+    "B": "18",
+    "C": "21",
+    "D": "16"
+   },
+   "correct": "B",
+   "explanation": "Applicants must be at least 18 years old.",
+   "legal_ref": "18VAC50-30-30",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-028",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "renewal",
+   "difficulty": "easy",
+   "stem": "How long is a Virginia electrician tradesman license valid before it expires?",
+   "options": {
+    "A": "Three years from the last day of the month issued",
+    "B": "Two years",
+    "C": "One year",
+    "D": "Five years"
+   },
+   "correct": "A",
+   "explanation": "Electrician tradesman licenses expire three years from the last day of the month of issue.",
+   "legal_ref": "18VAC50-30-120",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-029",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "renewal",
+   "difficulty": "easy",
+   "stem": "How many hours of continuing education must a tradesman with the electrical designation complete to renew?",
+   "options": {
+    "A": "16 hours",
+    "B": "1 hour",
+    "C": "3 hours",
+    "D": "8 hours"
+   },
+   "correct": "C",
+   "explanation": "Electrical, plumbing, and HVAC designations each require 3 hours of CE per designation.",
+   "legal_ref": "18VAC50-30-120",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-030",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "A tradesman holds both electrical and plumbing designations. How many CE hours are required for renewal?",
+   "options": {
+    "A": "8 hours total",
+    "B": "1 hour per designation",
+    "C": "3 hours for each designation (6 total)",
+    "D": "3 hours total"
+   },
+   "correct": "C",
+   "explanation": "CE is required for each designation.",
+   "legal_ref": "18VAC50-30-120",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-031",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "Continuing education courses for electrical tradesmen must cover:",
+   "options": {
+    "A": "OSHA recordkeeping only",
+    "B": "Business management",
+    "C": "The current edition of the National Electrical Code, including changes",
+    "D": "Any construction topic"
+   },
+   "correct": "C",
+   "explanation": "Electrical CE must cover the current NEC and its changes.",
+   "legal_ref": "18VAC50-30-220",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-032",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "CE for renewal must be taken from:",
+   "options": {
+    "A": "The employer",
+    "B": "A provider approved by the board",
+    "C": "Any online source",
+    "D": "Any trade school"
+   },
+   "correct": "B",
+   "explanation": "Only board-approved providers count.",
+   "legal_ref": "18VAC50-30-120",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-033",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "If a tradesman does not receive a renewal notice from the board:",
+   "options": {
+    "A": "The board waives the fee",
+    "B": "They get an automatic extension",
+    "C": "The license renews automatically",
+    "D": "They are still responsible for renewing on time"
+   },
+   "correct": "D",
+   "explanation": "Failure to receive the notice does not remove the obligation to renew.",
+   "legal_ref": "18VAC50-30-120",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-034",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "renewal",
+   "difficulty": "hard",
+   "stem": "A tradesman who did not receive a renewal notice may submit a copy of the license with the fee as a renewal application within:",
+   "options": {
+    "A": "60 days",
+    "B": "10 days",
+    "C": "30 days of the expiration date",
+    "D": "6 months"
+   },
+   "correct": "C",
+   "explanation": "A copy of the license plus fee within 30 days of expiration may be used.",
+   "legal_ref": "18VAC50-30-120",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-035",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "If renewal requirements are not completed within how many days of expiration, a reinstatement fee is required?",
+   "options": {
+    "A": "90 days",
+    "B": "60 days",
+    "C": "10 days",
+    "D": "30 days"
+   },
+   "correct": "D",
+   "explanation": "After 30 days past expiration, reinstatement applies.",
+   "legal_ref": "18VAC50-30-130",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-036",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "For how long after expiration may a tradesman license be reinstated?",
+   "options": {
+    "A": "Up to 12 months",
+    "B": "Up to 5 years",
+    "C": "Up to 6 months",
+    "D": "Up to 24 months"
+   },
+   "correct": "D",
+   "explanation": "Reinstatement is possible for up to 24 months after expiration.",
+   "legal_ref": "18VAC50-30-130",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-037",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "renewal",
+   "difficulty": "hard",
+   "stem": "A tradesman fails to reinstate within 24 months of expiration. What must they do?",
+   "options": {
+    "A": "Apply for a new license and meet the entry requirements in effect at that time",
+    "B": "Take only a CE class",
+    "C": "Nothing; the license stays valid",
+    "D": "Pay double the renewal fee"
+   },
+   "correct": "A",
+   "explanation": "After 24 months, a new application under current entry rules is required.",
+   "legal_ref": "18VAC50-30-130",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-038",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "Doing regulated electrical work after your license has expired:",
+   "options": {
+    "A": "Is allowed during the 24-month reinstatement window",
+    "B": "Is allowed with a permit",
+    "C": "May be treated as unlicensed activity",
+    "D": "Is allowed for one year"
+   },
+   "correct": "C",
+   "explanation": "Work after expiration may constitute unlicensed activity.",
+   "legal_ref": "18VAC50-30-130",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-039",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "A reinstated tradesman license is treated as:",
+   "options": {
+    "A": "Probationary for one year",
+    "B": "A new license with a new number",
+    "C": "Continuously licensed without interruption",
+    "D": "Inactive until the next renewal"
+   },
+   "correct": "C",
+   "explanation": "Reinstated regulants are regarded as continuously licensed and remain under board discipline.",
+   "legal_ref": "18VAC50-30-140",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-040",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "renewal",
+   "difficulty": "hard",
+   "stem": "When a tradesman license is reinstated, the new expiration date is:",
+   "options": {
+    "A": "The end of the calendar year",
+    "B": "Three years from the previous expiration date",
+    "C": "One year from reinstatement",
+    "D": "Three years from the reinstatement date"
+   },
+   "correct": "B",
+   "explanation": "For tradesmen, reinstated licenses expire three years from the prior expiration date.",
+   "legal_ref": "18VAC50-30-140",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-041",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "The board determines whether a regulant may renew or must reinstate based on:",
+   "options": {
+    "A": "The date the renewal fee is received",
+    "B": "The CE completion date",
+    "C": "The date of the last job",
+    "D": "The postmark date"
+   },
+   "correct": "A",
+   "explanation": "Receipt date of the fee controls.",
+   "legal_ref": "18VAC50-30-120",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-042",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "renewal",
+   "difficulty": "medium",
+   "stem": "Failure to pay a monetary penalty assessed in a board order will result in:",
+   "options": {
+    "A": "Delay or withholding of services such as renewal",
+    "B": "Automatic license upgrade",
+    "C": "Nothing",
+    "D": "A warning only"
+   },
+   "correct": "A",
+   "explanation": "Unpaid penalties delay or block renewal and other services.",
+   "legal_ref": "18VAC50-30-120",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-043",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "definitions",
+   "difficulty": "easy",
+   "stem": "Under the board's regulations, a \"journeyman\" is a person who can:",
+   "options": {
+    "A": "Plan, lay out, and supervise electrical installations",
+    "B": "Inspect work for the locality",
+    "C": "Install, repair, and maintain materials and equipment with working knowledge sufficient to comply with the USBC, according to plans and specifications",
+    "D": "Only assist a licensed electrician"
+   },
+   "correct": "C",
+   "explanation": "Journeymen install, repair, and maintain per plans; masters also plan, lay out, and supervise.",
+   "legal_ref": "18VAC50-30-10",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-044",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "definitions",
+   "difficulty": "medium",
+   "stem": "Which person, by definition, can plan and lay out details for installation and supervise the work?",
+   "options": {
+    "A": "A journeyman",
+    "B": "An apprentice",
+    "C": "A master",
+    "D": "A helper"
+   },
+   "correct": "C",
+   "explanation": "The master definition adds planning, layout, and supervision.",
+   "legal_ref": "18VAC50-30-10",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-045",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "definitions",
+   "difficulty": "medium",
+   "stem": "An \"electrician,\" under the regulations, performs work on electrical systems regulated under:",
+   "options": {
+    "A": "The Virginia Fire Code only",
+    "B": "The National Electrical Safety Code",
+    "C": "Federal OSHA rules",
+    "D": "The Virginia Uniform Statewide Building Code"
+   },
+   "correct": "D",
+   "explanation": "Electricians work on systems regulated under the USBC (13VAC5-63).",
+   "legal_ref": "18VAC50-30-10",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-046",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "definitions",
+   "difficulty": "medium",
+   "stem": "Which activity is included in the regulatory definition of \"electrical work\"?",
+   "options": {
+    "A": "Measuring, cutting, bending, threading, and installing electrical conduit",
+    "B": "Selling electrical supplies",
+    "C": "Writing utility bills",
+    "D": "Painting electrical rooms"
+   },
+   "correct": "A",
+   "explanation": "Conduit work, layout, maintenance, observation for hazards, and repair are listed.",
+   "legal_ref": "18VAC50-30-10",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-047",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "definitions",
+   "difficulty": "medium",
+   "stem": "\"Reinstatement\" means:",
+   "options": {
+    "A": "Upgrading from journeyman to master",
+    "B": "Making an expired license valid without applying as a new applicant",
+    "C": "Retaking the exam",
+    "D": "Adding a designation"
+   },
+   "correct": "B",
+   "explanation": "Reinstatement restores an expired license without a new application.",
+   "legal_ref": "18VAC50-30-10",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-048",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "definitions",
+   "difficulty": "medium",
+   "stem": "\"Formal vocational training\" includes:",
+   "options": {
+    "A": "Only on-the-job hours",
+    "B": "Trade courses at accredited facilities or board-approved training by associations, businesses, or the military",
+    "C": "Only college degrees",
+    "D": "Any online video"
+   },
+   "correct": "B",
+   "explanation": "Accredited and board-approved formal training both count.",
+   "legal_ref": "18VAC50-30-10",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-049",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "definitions",
+   "difficulty": "hard",
+   "stem": "\"Incidental\" work, as defined by the board, is work that:",
+   "options": {
+    "A": "Is done without a permit",
+    "B": "Is performed after hours",
+    "C": "Is necessary for a particular repair or installation but outside the regulant's licensed scope",
+    "D": "Costs under $1,000"
+   },
+   "correct": "C",
+   "explanation": "Incidental work is necessary to the job but outside the license scope.",
+   "legal_ref": "18VAC50-30-10",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-050",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "With no formal vocational training, how many years of practical experience must a journeyman electrician applicant show?",
+   "options": {
+    "A": "Six years",
+    "B": "Ten years",
+    "C": "Four years",
+    "D": "Eight years"
+   },
+   "correct": "D",
+   "explanation": "With no training, eight years of experience are required.",
+   "legal_ref": "18VAC50-30-39",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-051",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "An applicant with 240 hours of formal vocational training needs how many years of practical experience to sit for the journeyman exam?",
+   "options": {
+    "A": "Six years",
+    "B": "Five years",
+    "C": "Four years",
+    "D": "Two years"
+   },
+   "correct": "C",
+   "explanation": "240 hours plus four years of experience qualifies.",
+   "legal_ref": "18VAC50-30-39",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-052",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "An applicant with a bachelor's degree in a related engineering curriculum needs how much practical experience for the journeyman exam?",
+   "options": {
+    "A": "Two years",
+    "B": "None",
+    "C": "Four years",
+    "D": "One year"
+   },
+   "correct": "D",
+   "explanation": "A related engineering bachelor's degree plus one year qualifies.",
+   "legal_ref": "18VAC50-30-39",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-053",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "An associate degree from at least a two-year tradesman-related program plus how much experience qualifies for the journeyman exam?",
+   "options": {
+    "A": "Six years",
+    "B": "Two years",
+    "C": "Four years",
+    "D": "One year"
+   },
+   "correct": "B",
+   "explanation": "An associate degree or two-year certificate plus two years qualifies.",
+   "legal_ref": "18VAC50-30-39",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-054",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "qualification",
+   "difficulty": "hard",
+   "stem": "An applicant has 80 hours of formal vocational training. How many years of experience are required for the journeyman electrician exam?",
+   "options": {
+    "A": "Seven years",
+    "B": "Five years",
+    "C": "Four years",
+    "D": "Six years"
+   },
+   "correct": "D",
+   "explanation": "80 hours pairs with six years of experience.",
+   "legal_ref": "18VAC50-30-39",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-055",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "To sit for the master electrician exam, a journeyman must have held the journeyman license for at least:",
+   "options": {
+    "A": "One year",
+    "B": "Two years",
+    "C": "Three years",
+    "D": "Six months"
+   },
+   "correct": "A",
+   "explanation": "Holding a journeyman license for one year meets the master experience standard (other routes exist).",
+   "legal_ref": "18VAC50-30-39",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-056",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "A person who completes an apprenticeship approved by the Virginia workforce agency (as allowed by statute) is:",
+   "options": {
+    "A": "Required to wait two more years",
+    "B": "Required to take the master exam",
+    "C": "Exempt from all licensing",
+    "D": "Exempt from the journeyman examination"
+   },
+   "correct": "D",
+   "explanation": "Approved apprenticeship completion can exempt a candidate from the journeyman exam.",
+   "legal_ref": "18VAC50-30-50",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-057",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "At most how many hours of board-approved continuing education can count toward the formal vocational training requirement?",
+   "options": {
+    "A": "240 hours",
+    "B": "80 hours",
+    "C": "20 hours",
+    "D": "40 hours"
+   },
+   "correct": "D",
+   "explanation": "Up to 40 hours of approved CE may count as vocational training.",
+   "legal_ref": "18VAC50-30-48",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-058",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "Practical experience for a tradesman application may be verified by reference letters from:",
+   "options": {
+    "A": "Family members only",
+    "B": "Building officials, inspectors, employers, contractors, engineers, architects, or clients",
+    "C": "Only the PSI testing center",
+    "D": "Only the applicant"
+   },
+   "correct": "B",
+   "explanation": "Experience is verified by reference letters from listed sources.",
+   "legal_ref": "18VAC50-30-47",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-059",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "qualification",
+   "difficulty": "medium",
+   "stem": "An applicant must disclose to the board:",
+   "options": {
+    "A": "Nothing about criminal history",
+    "B": "Any felony or non-marijuana misdemeanor conviction in any jurisdiction",
+    "C": "Only Virginia traffic tickets",
+    "D": "Only federal convictions"
+   },
+   "correct": "B",
+   "explanation": "Convictions must be disclosed under the Code of Virginia's licensing provisions.",
+   "legal_ref": "18VAC50-30-30",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-060",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "revocation",
+   "difficulty": "medium",
+   "stem": "Which action may the board take against a tradesman found to have violated its regulations?",
+   "options": {
+    "A": "Only require more CE",
+    "B": "Only fine the employer",
+    "C": "Only issue a warning",
+    "D": "Suspend, place on probation, refuse to renew, or revoke the license, or impose a penalty or remedial education"
+   },
+   "correct": "D",
+   "explanation": "The board may impose penalties, remedial education, suspension, probation, non-renewal, or revocation.",
+   "legal_ref": "18VAC50-30-185",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-061",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "revocation",
+   "difficulty": "medium",
+   "stem": "Besides suspension or revocation, the board may require a violator to complete:",
+   "options": {
+    "A": "Remedial education",
+    "B": "A college degree",
+    "C": "Nothing else",
+    "D": "A new apprenticeship"
+   },
+   "correct": "A",
+   "explanation": "Remedial education is one of the listed sanctions.",
+   "legal_ref": "18VAC50-30-185",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-062",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "revocation",
+   "difficulty": "hard",
+   "stem": "The board's authority to discipline tradesmen is grounded in which part of the Code of Virginia?",
+   "options": {
+    "A": "Title 54.1, Chapters 1 and 11",
+    "B": "Title 46.2 (motor vehicles)",
+    "C": "Title 36 (USBC) only",
+    "D": "Title 40.1 (labor) only"
+   },
+   "correct": "A",
+   "explanation": "Discipline follows from Chapters 1 and 11 of Title 54.1.",
+   "legal_ref": "18VAC50-30-185",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-063",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "revocation",
+   "difficulty": "medium",
+   "stem": "A reinstated tradesman can be disciplined for violations that happened while the license was expired because:",
+   "options": {
+    "A": "Violations are forgiven on reinstatement",
+    "B": "Reinstatement treats the license as continuous",
+    "C": "The board never loses jurisdiction over anyone",
+    "D": "Expired licenses are automatically suspended"
+   },
+   "correct": "B",
+   "explanation": "Continuous licensure means the board keeps disciplinary authority over that period.",
+   "legal_ref": "18VAC50-30-140",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-064",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "revocation",
+   "difficulty": "medium",
+   "stem": "The board may deny an application based on:",
+   "options": {
+    "A": "Prior discipline of the applicant's license in another jurisdiction",
+    "B": "The applicant's age over 60",
+    "C": "Previous out-of-state experience",
+    "D": "The applicant's choice of employer"
+   },
+   "correct": "A",
+   "explanation": "Prior action by another board can be grounds for denial.",
+   "legal_ref": "18VAC50-30-30",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  },
+  {
+   "id": "L-VA-065",
+   "type": "state_law",
+   "state_scope": [
+    "VA"
+   ],
+   "category": "revocation",
+   "difficulty": "medium",
+   "stem": "An applicant denied a license by the board may request further review under:",
+   "options": {
+    "A": "The Administrative Process Act",
+    "B": "The Procurement Act",
+    "C": "The Freedom of Information Act",
+    "D": "The Virginia Tort Claims Act"
+   },
+   "correct": "A",
+   "explanation": "Review of board decisions follows the Administrative Process Act.",
+   "legal_ref": "18VAC50-30-30",
+   "nec_editions": [
+    "2020",
+    "2023",
+    "2026"
+   ],
+   "edition_independent": true,
+   "optional_study": false,
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original (paraphrased from public statute/rule text)"
+  }
+ ]
+}
