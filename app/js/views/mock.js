@@ -66,7 +66,7 @@ export async function mockHome(ctx) {
       h("section", { class: "band" }, h("div", { class: "grow" }, h("h2", null, "Unlock every practice exam"),
         h("p", null, `A plan opens all ${cap} ${cfg.state_name} exams and takes away the daily question limit.`)),
         h("a", { class: "btn primary", href: "#/upgrade" }, "See plans"))] : null,
-    h("p", { class: "small muted" }, `${cap} mocks for ${cfg.state_name} share no knowledge${cfg.state_law?.in_exam ? " or law" : ""} question. Calculation questions are generated for each practice exam.`),
+    h("p", { class: "small muted" }, `${cap} practice exams for ${cfg.state_name} share no knowledge${cfg.state_law?.in_exam ? " or law" : ""} question. Calculation questions are generated for each practice exam.`),
     done.length ? [h("h2", { class: "sec" }, "Past results"), h("ul", { class: "list" }, done.slice(0, 8).map((m) => linkRow(`#/mock/result/${m.id}`, `Practice exam ${m.index + 1}`,
       `${new Date(m.date).toLocaleDateString()} · ${m.sections.map((s) => `${s.correct}/${s.scored}`).join(" + ")}`, m.passed ? "Pass" : "Fail")))] : null);
 }
