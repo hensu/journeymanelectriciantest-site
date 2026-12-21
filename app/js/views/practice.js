@@ -26,7 +26,7 @@ export async function practiceHub(ctx) {
   const due = dueIds(cards.map((c) => c.id), ctx.store.data.cards).length;
   const pool = [...knowledge, ...drills, ...law.items];
   const missed = pickIds(pool, ctx.store.mistakeIds()).length, marked = pickIds(pool, ctx.store.bookmarkIds()).length;
-  return h("div", null,
+  return h("div", null, back("#/", "Study"),
     h("h1", null, "Practice"),
     h("p", { class: "muted" }, `${ctx.cfg.state_name} · NEC ${ctx.cfg.nec_edition} edition`),
     h("div", { class: "cols" }, h("div", null, h("h2", null, "By topic"),

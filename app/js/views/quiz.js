@@ -1,5 +1,5 @@
 // Shared question rendering and the practice session runner.
-import { h, mount, pct, back } from "../dom.js";
+import { h, mount, pct, back, icon, ICON } from "../dom.js";
 import { RNG } from "../lib/rng.js";
 import { FREE_DAILY, dayKey } from "../lib/access.js";
 import { limitCard } from "./upgrade.js";
@@ -99,15 +99,16 @@ export function quizView(ctx, { title, eyebrow = null, backHref, source, emptyTe
       hintBox = h("p", null, h("button", { class: "btn", type: "button", onclick: (e) => e.currentTarget.replaceWith(h("span", { class: "note", style: "display:block" }, q.hint)) }, "Show hint"));
     }
     mount(root, 
-      h("div", { class: "qhead" }, back(backHref, "End"), h("span", { class: "muted small num" }, total ? `${n + 1} of ${total}` : `Question ${n + 1}`)),
-      total ? h("div", { class: "bar" }, h("i", { style: `width:${Math.round(100 * (n + (answered ? 1 : 0)) / total)}%` })) : null,
+      h("div", { class: "qhead" }, back(backHref, "End"),
+        total ? h("div", { class: "bar" }, h("i", { style: `width:${Math.round(100 * (n + (answered ? 1 : 0)) / total)}%` })) : h("span", { class: "grow" }),
+        h("span", { class: "muted small num" }, total ? `${n + 1} of ${total}` : `Question ${n + 1}`)),
       eyebrow ? h("p", { class: "eyebrow" }, eyebrow) : null,
-      h("p", { class: "small muted" }, q.tag),
+      h("p", { class: "kicker" }, n ? `${q.tag} · ${right} of ${n} correct` : q.tag),
       q.lead ? h("p", { class: "muted" }, q.lead) : null,
       h("p", { class: "stem" }, q.prompt),
       optionList(q, { picked, reveal: answered, onPick: answer }),
       hintBox, fb, itemTools(ctx, q.id, { report: answered }),
-      answered ? h("div", { class: "btns actionbar" }, h("button", { class: "btn primary", type: "button", id: "next", onclick: advance }, "Next"),
+      answered ? h("div", { class: "btns actionbar end" }, h("button", { class: "btn primary", type: "button", id: "next", onclick: advance }, "Next", icon(ICON.arrow)),
         total ? null : h("button", { class: "btn", type: "button", onclick: () => { n++; summary(); } }, "Finish")) : null);
   }
 

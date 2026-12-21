@@ -1,8 +1,8 @@
-import { h, mount, pct, back, linkRow } from "../dom.js";
+import { h, mount, pct, back, linkRow, icon, ICON } from "../dom.js";
 import { loadKnowledgeRaw, loadLaw, topicLabel } from "../data.js";
 import { MockBuilder, score, rowBreakdown } from "../lib/mock.js";
 import { toQ, optionList, explain, letterOf, itemTools } from "./quiz.js";
-import { passText } from "./main.js";
+import { passText, fmtMins, totalMins } from "./main.js";
 
 async function builderFor(ctx, state, dev) {
   const [knowledge, law] = await Promise.all([loadKnowledgeRaw(), loadLaw(state)]);
@@ -26,29 +26,49 @@ export async function mockHome(ctx) {
     ctx.go("#/mock/run");
   };
   const done = st.mocks.filter((m) => m.state === cfg.state);
-  return h("div", null, h("h1", null, "Mock exam"),
-    h("p", { class: "muted" }, `Shaped like the ${cfg.exam_name}: same topic mix, question count, time limit and pass mark.`),
-    h("div", { class: "cols" }, h("div", null,
-    h("div", { class: "card" }, cfg.sections.map((s) => h("p", null, h("b", null, cfg.sections.length > 1 ? `${s.title}: ` : ""),
-      `${s.items_scored + (s.mock_unscored || 0)} questions`, s.mock_unscored ? ` (${s.mock_unscored} unscored)` : "",
-      s.time_limit_min != null ? ` · ${s.time_limit_min} min` : "", ` · pass: ${passText(s)}`)),
-      cfg.pass_rule === "each_section" && cfg.sections.length > 1 ? h("p", { class: "small muted" }, "Sections are taken one after the other, each on its own timer. You must pass each section.") : null,
-      cfg.sections.some((s) => s.mock_unscored) ? h("p", { class: "small muted" }, "Unscored questions are mixed in and not marked, like pretest items on the real exam.") : null),
-    active ? h("div", { class: "note" }, h("b", null, `In progress: ${active.state} mock ${active.index + 1}`),
+  const runs = (i) => done.filter((m) => m.index === i);
+  const lastText = (mine) => `Last: ${mine[0].sections.map((s) => `${s.correct}/${s.scored}`).join(" + ")} · taken ${mine.length}x`;
+  const tag = (m) => h("span", { class: `tag ${m.passed ? "pass" : "fail"}` }, m.passed ? "Pass" : "Fail");
+  const all = Array.from({ length: cap }, (_, i) => i);
+  const open = all.filter((i) => ctx.access.canMock(i)), locked = all.filter((i) => !ctx.access.canMock(i));
+  // Featured: the next exam this user can take and has not taken yet (exam 1 on the free plan until it is done).
+  const feat = open.find((i) => !runs(i).length) ?? open[0] ?? null;
+  const multi = cfg.sections.length > 1; const mins = totalMins(cfg);
+  const qCount = (s) => s.items_scored + (s.mock_unscored || 0);
+  const shape = [`${cfg.sections.reduce((n, s) => n + qCount(s), 0)} questions`, mins != null ? fmtMins(mins) : null].filter(Boolean).join(" · ");
+  const small = (i) => {
+    const mine = runs(i); const lock = !ctx.access.canMock(i);
+    return h("button", { class: `rowtile${lock ? " locked" : ""}`, type: "button", "aria-label": lock ? `Practice exam ${i + 1}, needs full access` : null, onclick: () => start(i) },
+      h("span", { class: `ib${lock ? " gray" : ""}` }, icon(lock ? ICON.lock : ICON.clock)),
+      h("span", { class: "grow" }, h("b", null, `Practice exam ${i + 1}`), h("span", { class: "sub" }, mine.length ? lastText(mine) : shape)),
+      mine.length ? tag(mine[0]) : null);
+  };
+  const featMine = feat == null ? [] : runs(feat);
+  return h("div", null, h("h1", null, "Practice exams"),
+    h("p", { class: "lead muted" }, `Built like the ${cfg.exam_name}: same topic mix, question count, time limit and pass mark.`),
+    active ? h("div", { class: "note" }, h("b", null, `In progress: ${active.state} practice exam ${active.index + 1}`),
       h("div", { class: "btns", style: "margin-bottom:4px" }, h("a", { class: "btn primary", href: "#/mock/run" }, "Resume"),
-        h("button", { class: "btn danger", type: "button", onclick: () => { if (confirm("Discard the mock in progress?")) { st.setActiveMock(null); ctx.rerender(); } } }, "Discard"))) : null),
-    h("div", null, h("h2", null, "Choose a mock"),
-    h("ul", { class: "list" }, Array.from({ length: cap }, (_, i) => {
-      const mine = done.filter((m) => m.index === i);
-      const lastRun = mine[0];
-      return h("li", null, h("button", { class: "row link", type: "button", onclick: () => start(i) },
-        h("span", { class: "grow" }, h("span", { class: "title" }, `Mock ${i + 1}`),
-          h("span", { class: "sub" }, lastRun ? `Last: ${lastRun.sections.map((s) => `${s.correct}/${s.scored}`).join(" + ")} · taken ${mine.length}x` : "Not taken yet")),
-        lastRun ? h("span", { class: `tag ${lastRun.passed ? "pass" : "fail"}` }, lastRun.passed ? "Pass" : "Fail") : !ctx.access.canMock(i) ? h("span", { class: "tag" }, "Full access") : null));
-    })),
+        h("button", { class: "btn danger", type: "button", onclick: () => { if (confirm("Discard the mock in progress?")) { st.setActiveMock(null); ctx.rerender(); } } }, "Discard"))) : null,
+    feat == null ? null : h("section", { class: "card feature" },
+      h("div", { class: "grow" },
+        locked.length ? h("p", { class: "badge" }, "Free") : null,
+        h("h2", null, `Practice exam ${feat + 1}`, featMine.length ? [" ", tag(featMine[0])] : null),
+        h("div", { class: "parts" }, cfg.sections.map((s, n) => h("div", { class: "part" },
+          h("span", { class: "kicker" }, multi ? `Part ${n + 1}: ${s.title}` : s.title),
+          h("b", null, [`${qCount(s)} questions`, s.time_limit_min != null ? fmtMins(s.time_limit_min) : null].filter(Boolean).join(" · ")),
+          h("span", { class: "sub" }, `Pass: ${passText(s)}${s.mock_unscored ? ` · ${s.mock_unscored} unscored` : ""}`)))),
+        cfg.pass_rule === "each_section" && multi ? h("p", { class: "small muted" }, "Parts are taken one after the other, each on its own timer. You must pass each part.") : null,
+        cfg.sections.some((s) => s.mock_unscored) ? h("p", { class: "small muted" }, "Unscored questions are mixed in and not marked, like pretest items on the real exam.") : null,
+        h("p", { class: "small muted" }, featMine.length ? `${lastText(featMine)}. ` : "", "Answers show at the end. The clock stops if you leave, and your place is saved.")),
+      h("button", { class: "btn primary lg", type: "button", onclick: () => start(feat) }, icon(ICON.clock), featMine.length ? "Start again" : "Start exam")),
+    open.length > 1 ? [h("h2", { class: "sec" }, "All your practice exams"), h("div", { class: "rowtiles" }, open.filter((i) => i !== feat).map(small))] : null,
+    locked.length ? [h("h2", { class: "sec" }, `${locked.length} more with full access`), h("div", { class: "rowtiles" }, locked.map(small)),
+      h("section", { class: "band" }, h("div", { class: "grow" }, h("h2", null, "Unlock every practice exam"),
+        h("p", null, `A plan opens all ${cap} ${cfg.state_name} exams and takes away the daily question limit.`)),
+        h("a", { class: "btn primary", href: "#/upgrade" }, "See plans"))] : null,
     h("p", { class: "small muted" }, `${cap} mocks for ${cfg.state_name} share no knowledge${cfg.state_law?.in_exam ? " or law" : ""} question. Calculation questions are generated for each mock.`),
-    done.length ? [h("h2", null, "Past results"), h("ul", { class: "list" }, done.slice(0, 8).map((m) => linkRow(`#/mock/result/${m.id}`, `Mock ${m.index + 1}`,
-      `${new Date(m.date).toLocaleDateString()} · ${m.sections.map((s) => `${s.correct}/${s.scored}`).join(" + ")}`, m.passed ? "Pass" : "Fail")))] : null)));
+    done.length ? [h("h2", { class: "sec" }, "Past results"), h("ul", { class: "list" }, done.slice(0, 8).map((m) => linkRow(`#/mock/result/${m.id}`, `Practice exam ${m.index + 1}`,
+      `${new Date(m.date).toLocaleDateString()} · ${m.sections.map((s) => `${s.correct}/${s.scored}`).join(" + ")}`, m.passed ? "Pass" : "Fail")))] : null);
 }
 
 // ---------- taking a mock ----------

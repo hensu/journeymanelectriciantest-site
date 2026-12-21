@@ -4,7 +4,7 @@ import { signin } from "./views/signin.js";
 import { Access } from "./lib/access.js";
 import { upgrade } from "./views/upgrade.js";
 import { loadStates } from "./data.js";
-import { h } from "./dom.js";
+import { h, icon } from "./dom.js";
 import { home, onboarding, settings, progress } from "./views/main.js";
 import { practiceHub, topicQuiz, drillQuiz, lawHome, lawQuiz, calcHome, calcQuiz, flashcards, mistakesQuiz, bookmarksHome, bookmarksQuiz } from "./views/practice.js";
 import { mockHome, mockRun, mockResult } from "./views/mock.js";
@@ -18,17 +18,17 @@ const ROUTES = [
   [/^\/upgrade$/, upgrade, null],
   [/^\/$/, home, "home"],
   [/^\/onboarding(?:\/([A-Z]{2}))?$/, onboarding, null],
-  [/^\/practice$/, practiceHub, "practice"],
-  [/^\/practice\/topic\/(\w+)$/, topicQuiz, "practice"],
-  [/^\/drills$/, drillQuiz, "practice"],
-  [/^\/flashcards$/, flashcards, "practice"],
-  [/^\/calc$/, calcHome, "practice"],
-  [/^\/calc\/(\w+)\/(\w+)$/, calcQuiz, "practice"],
-  [/^\/law$/, lawHome, "practice"],
-  [/^\/law\/quiz(?:\/([\w-]+))?$/, lawQuiz, "practice"],
-  [/^\/mistakes$/, mistakesQuiz, "practice"],
-  [/^\/bookmarks$/, bookmarksHome, "practice"],
-  [/^\/bookmarks\/quiz$/, bookmarksQuiz, "practice"],
+  [/^\/practice$/, practiceHub, "home"],
+  [/^\/practice\/topic\/(\w+)$/, topicQuiz, "home"],
+  [/^\/drills$/, drillQuiz, "home"],
+  [/^\/flashcards$/, flashcards, "home"],
+  [/^\/calc$/, calcHome, "home"],
+  [/^\/calc\/(\w+)\/(\w+)$/, calcQuiz, "home"],
+  [/^\/law$/, lawHome, "home"],
+  [/^\/law\/quiz(?:\/([\w-]+))?$/, lawQuiz, "home"],
+  [/^\/mistakes$/, mistakesQuiz, "home"],
+  [/^\/bookmarks$/, bookmarksHome, "home"],
+  [/^\/bookmarks\/quiz$/, bookmarksQuiz, "home"],
   [/^\/mock$/, mockHome, "mock"],
   [/^\/mock\/run$/, mockRun, null],
   [/^\/mock\/result\/([\w-]+)$/, mockResult, "mock"],
@@ -38,24 +38,22 @@ const ROUTES = [
 
 const ICONS = {
   home: "M4 11.5 12 4l8 7.5M6.5 10v9.5h11V10",
-  practice: "M5 4.5h14v15H5zM8.5 9h7M8.5 12.5h7M8.5 16h4",
   mock: "M12 7.5v5l3 2M12 3.5a9 9 0 1 0 0 18 9 9 0 0 0 0-18z",
   progress: "M5 20V11M12 20V4.5M19 20v-6",
   settings: "M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5",
 };
-const TABS = [["home", "#/", "Home"], ["practice", "#/practice", "Practice"], ["mock", "#/mock", "Mock"], ["progress", "#/progress", "Progress"], ["settings", "#/settings", "Settings"]];
+const TABS = [["home", "#/", "Study"], ["mock", "#/mock", "Mock exams"], ["progress", "#/progress", "Progress"], ["settings", "#/settings", "Settings"]];
 
-function svgIcon(d) {
-  const NS = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true");
-  const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); svg.append(p);
-  return svg;
-}
+// One nav element: a bottom tab bar on phones, a top bar (logo, tabs, state pill) on wide screens.
 function renderTabs(active) {
   document.body.classList.toggle("no-tabs", !active);
   tabs.hidden = !active;
-  tabs.replaceChildren(h("a", { class: "navbrand", href: "#/" }, h("img", { src: "icon.svg", alt: "" }), h("span", null, h("b", null, "Journeyman"), h("small", null, "Electrician Test"))), h("ul", null, TABS.map(([id, href, label]) =>
-    h("li", null, h("a", { href, "aria-current": id === active ? "page" : null }, svgIcon(ICONS[id]), label)))));
+  const cfg = ctx.cfg;
+  tabs.replaceChildren(h("div", { class: "tabs-in" },
+    h("a", { class: "navbrand", href: "#/" }, h("img", { src: "icon.svg", alt: "" }), h("b", null, "Journeyman")),
+    h("ul", null, TABS.map(([id, href, label]) =>
+      h("li", null, h("a", { href, "aria-current": id === active ? "page" : null }, icon(ICONS[id], ""), label)))),
+    cfg ? h("a", { class: "statepill", href: "#/onboarding", "aria-label": `${cfg.state_name}, ${cfg.nec_edition} code. Change state` }, `${cfg.state_name} · ${cfg.nec_edition} code`) : null));
 }
 
 const ctx = {
@@ -94,6 +92,7 @@ async function route() {
   }
   if (mine !== token) return; // a newer navigation won
   view.replaceChildren(node);
+  document.body.classList.toggle("full", fn === signin);
   renderTabs(tab);
   window.scrollTo(0, 0);
 }

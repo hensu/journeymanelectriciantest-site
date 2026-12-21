@@ -1,5 +1,6 @@
-import { h, pct, back, linkRow } from "../dom.js";
-import { STATE_CODES, DISCLAIMER, APP_NAME, VERSION, topicLabel, OPTIONAL_LABEL } from "../data.js";
+import { h, pct, back, linkRow, icon, ICON } from "../dom.js";
+import { STATE_CODES, DISCLAIMER, APP_NAME, VERSION, topicLabel, OPTIONAL_LABEL, loadKnowledge, loadDrills, loadFlashcards, loadLawVisible } from "../data.js";
+import { dueIds } from "../lib/leitner.js";
 import { WEAK_MIN_ATTEMPTS, WEAK_BELOW } from "../lib/store.js";
 import { planLabel } from "./upgrade.js";
 import { FREE_DAILY } from "../lib/access.js";
@@ -17,6 +18,16 @@ export function examShape(cfg) {
   const mins = cfg.sections.every((s) => s.time_limit_min != null) ? sum(cfg.sections.map((s) => s.time_limit_min)) : null;
   return [`${total} questions`, cfg.sections.length > 1 ? `${cfg.sections.length} timed sections` : null, mins != null ? `${mins} min` : null, `NEC ${cfg.nec_edition}`].filter(Boolean).join(" · ");
 }
+
+// "3 h 30 min"
+export function fmtMins(m) { const hh = Math.floor(m / 60), r = m % 60; return hh ? `${hh} h${r ? ` ${r} min` : ""}` : `${r} min`; }
+export const totalMins = (cfg) => (cfg.sections.every((s) => s.time_limit_min != null) ? sum(cfg.sections.map((s) => s.time_limit_min)) : null);
+// The pass percent when every section publishes the same one, else null.
+export function passPct(cfg) {
+  const all = [...new Set(cfg.sections.map((s) => s.pass_percent ?? null))];
+  return all.length === 1 ? all[0] : null;
+}
+const eachPart = (cfg) => cfg.sections.length > 1 && cfg.pass_rule === "each_section";
 
 const fact = (label, value, ...notes) => h("div", null, h("dt", null, label),
   h("dd", null, value ?? NOT_PUBLISHED, notes.filter(Boolean).map((n) => h("span", { class: "small muted" }, n))));
@@ -72,62 +83,110 @@ export async function onboarding(ctx, code) {
 }
 
 // ---------- home ----------
+const practiceHref = (key) => (key === "LAW" ? "#/law" : key === "THEORY" ? "#/calc" : `#/practice/topic/${key}`);
+const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
+const tile = (href, d, title, sub) => h("a", { class: "tile", href }, h("span", { class: "ib" }, icon(d)),
+  h("span", null, h("b", null, title), h("span", { class: "sub" }, sub)));
+const rowTile = (href, ic, title, sub) => h("a", { class: "rowtile", href }, ic,
+  h("span", { class: "grow" }, h("b", null, title), h("span", { class: "sub" }, sub)), icon(ICON.arrow, "ic go"));
+
 export async function home(ctx) {
   const cfg = ctx.cfg; const st = ctx.store;
-  const stats = st.topicStats(); const seen = sum(stats.map((t) => t.seen)); const right = sum(stats.map((t) => t.correct));
-  const weak = st.weakTopics()[0];
-  const active = st.activeMock;
-  const last = st.mocks.find((m) => m.state === cfg.state);
-  return h("div", null,
-    h("div", { class: "brand" }, h("img", { src: "icon.svg", alt: "" }), h("div", null, h("b", null, "Journeyman Electrician Test"), h("span", null, "Exam prep and practice tests"))),
-    ctx.access.unlimited ? null : h("p", { class: "note" }, `Free plan: ${ctx.access.questionsLeft(st)} of ${FREE_DAILY} practice questions left today. `, h("a", { href: "#/upgrade" }, "Unlock everything")),
-    h("div", { class: "cols" }, h("div", null,
-    h("div", { class: "card" }, h("p", { class: "eyebrow" }, cfg.state_name), h("h3", null, cfg.exam_name),
-      h("p", { class: "muted small" }, `${cfg.exam_provider} · ${examShape(cfg)}`),
-      h("p", { class: "small" }, cfg.sections.map((s) => `${cfg.sections.length > 1 ? s.title + ": " : "Pass mark: "}${passText(s)}`).join(" · "))),
-    active ? h("div", { class: "note" }, h("b", null, `Mock exam in progress (${active.state} mock ${active.index + 1})`),
-      h("div", { class: "btns", style: "margin-bottom:4px" }, h("a", { class: "btn primary", href: "#/mock/run" }, "Resume mock"))) : null,
-    h("div", { class: "stat" },
-      h("div", null, h("b", null, seen), h("span", null, "questions answered")),
-      h("div", null, h("b", null, seen ? `${pct(right, seen)}%` : "–"), h("span", null, "overall accuracy")),
-      h("div", null, h("b", null, last ? (last.passed ? "Pass" : "Fail") : "–"), h("span", null, "last mock")))),
-    h("ul", { class: "list" },
-      weak ? linkRow(practiceHref(weak.key), `Work on ${topicLabel(ctx, weak.key)}`, `Your weakest topic: ${pct(weak.correct, weak.seen)}% correct`) : null,
-      linkRow("#/practice", "Practice by topic", "Questions with explanations and code references"),
-      linkRow("#/drills", "Code-lookup drills", "Find the section that covers a situation"),
-      linkRow("#/flashcards", "Flashcards", "Terms and numbers to know"),
-      linkRow("#/calc", "Calculations", "Generated problems with worked steps"),
-      linkRow("#/law", "State law", cfg.state_law?.optional ? OPTIONAL_LABEL : `On your exam`),
-      linkRow("#/mock", "Mock exam", "Full-length, timed, scored like the real exam"))));
-}
+  const [knowledge, drills, cards, law] = await Promise.all([loadKnowledge(ctx), loadDrills(ctx), loadFlashcards(ctx), loadLawVisible(ctx)]);
+  const pool = new Set([...knowledge, ...drills, ...law.items].map((q) => q.id));
+  const missed = st.mistakeIds().filter((id) => pool.has(id)).length, marked = st.bookmarkIds().filter((id) => pool.has(id)).length;
+  const due = dueIds(cards.map((c) => c.id), st.data.cards).length;
+  const go = (href, label) => h("p", { class: "cta" }, h("a", { class: "btn primary lg", href }, label, icon(ICON.arrow)));
 
-const practiceHref = (key) => (key === "LAW" ? "#/law" : key === "THEORY" ? "#/calc" : `#/practice/topic/${key}`);
+  // One thing to do next: the exam in progress, else the topic last practiced, else a first step.
+  const active = st.activeMock && ctx.states[st.activeMock.state] ? st.activeMock : null;
+  const lastKey = st.lastTopic; let hero;
+  if (active) {
+    const ac = ctx.states[active.state]; const sec = ac.sections[active.sec];
+    hero = [h("p", { class: "kicker" }, "Pick up where you left off"), h("h1", null, `${ac.state_name} practice exam ${active.index + 1}`),
+      h("p", { class: "muted" }, [ac.sections.length > 1 && sec ? sec.title : null, active.phase === "run" ? `Question ${active.pos + 1}` : "Not started yet", "your place is saved"].filter(Boolean).join(" · ")),
+      go("#/mock/run", "Keep going")];
+  } else if (lastKey) {
+    const t = st.data.topics[lastKey];
+    const group = lastKey === "LAW" ? law.items : knowledge.filter((q) => q.topic_code === lastKey);
+    const done = group.filter((q) => st.itemResult(q.id) !== undefined).length;
+    hero = [h("p", { class: "kicker" }, "Pick up where you left off"), h("h1", null, topicLabel(ctx, lastKey)),
+      h("p", { class: "muted" }, [group.length ? `${done} of ${plural(group.length, "question")} answered` : null, `${t.correct} of ${t.seen} correct so far`].filter(Boolean).join(" · ")),
+      group.length ? h("div", { class: "meter big" }, h("i", { style: `width:${pct(done, group.length)}%` })) : null,
+      go(practiceHref(lastKey), "Keep going")];
+  } else {
+    hero = [h("p", { class: "kicker" }, "Start here"), h("h1", null, "Start practicing"),
+      h("p", { class: "muted" }, "Short sets of 10 questions. Every answer tells you why."),
+      go("#/practice", "Start practicing")];
+  }
+
+  const mins = totalMins(cfg); const pass = passPct(cfg);
+  const left = ctx.access.unlimited ? null : ctx.access.questionsLeft(st);
+  return h("div", { class: "home" },
+    h("a", { class: "statepill phone", href: "#/onboarding", "aria-label": `${cfg.state_name}, ${cfg.nec_edition} code. Change state` }, `${cfg.state_name} · ${cfg.nec_edition} code`),
+    h("div", { class: "herorow" },
+      h("section", { class: "card pad hero" }, hero),
+      h("section", { class: "card pad exam" }, h("p", { class: "kicker" }, "Your exam"), h("h2", null, cfg.exam_name),
+        h("div", { class: "nums" },
+          h("div", null, h("b", null, sum(cfg.sections.map((s) => s.items_total || 0))), h("span", null, "questions")),
+          mins != null ? h("div", null, h("b", null, fmtMins(mins)), h("span", null, "time limit")) : null,
+          pass != null ? h("div", null, h("b", null, `${pass}%`), h("span", null, eachPart(cfg) ? "to pass each part" : "to pass")) : null),
+        pass == null ? h("p", { class: "small muted" }, cfg.sections.map((s) => `${cfg.sections.length > 1 ? s.title + ": " : "Pass mark: "}${passText(s)}`).join(" · ")) : null,
+        h("p", { class: "small muted" }, `${cfg.exam_provider} · NEC ${cfg.nec_edition}`),
+        h("p", null, h("a", { class: "strong", href: "#/mock" }, "Take a practice exam")))),
+    left == null ? null : h("div", { class: "freebar" },
+      h("div", { class: "grow" }, h("p", null, `Free plan: ${left} of ${FREE_DAILY} questions left today`),
+        h("div", { class: "meter ink" }, h("i", { style: `width:${pct(FREE_DAILY - left, FREE_DAILY)}%` }))),
+      h("a", { class: "strong", href: "#/upgrade" }, "Get unlimited practice")),
+    h("h2", { class: "sec" }, "Practice"),
+    h("div", { class: "tiles" },
+      tile("#/practice", ICON.list, "Practice by topic", `${plural(knowledge.length, "question")} with the reason for each answer`),
+      tile("#/drills", ICON.search, "Code lookup drills", `${plural(drills.length, "drill")}: find the right section`),
+      tile("#/flashcards", ICON.cards, "Flashcards", `${plural(cards.length, "card")}${due ? ` · ${due} due` : ""}`),
+      tile("#/calc", ICON.calc, "Calculations", "New numbers every time, worked step by step")),
+    h("h2", { class: "sec" }, "Review"),
+    h("div", { class: "rowtiles" },
+      rowTile("#/mistakes", icon(ICON.cross, "ic bad"), "Review my mistakes", missed ? `${missed} answered wrong last time` : "Nothing to review right now"),
+      rowTile("#/bookmarks", icon(ICON.bookmark), "Bookmarks", marked ? `${plural(marked, "saved question")}` : "No saved questions yet"),
+      rowTile("#/law", icon(ICON.book), "State law", cfg.state_law?.optional ? OPTIONAL_LABEL : `On your exam · ${plural(law.items.length, "question")}`)));
+}
 
 // ---------- progress ----------
 const dateText = (ms) => new Date(ms).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
 
 export async function progress(ctx) {
-  const st = ctx.store; const stats = st.topicStats().sort((a, b) => topicLabel(ctx, a.key).localeCompare(topicLabel(ctx, b.key)));
+  const cfg = ctx.cfg; const st = ctx.store;
+  const stats = st.topicStats().sort((a, b) => a.accuracy - b.accuracy || topicLabel(ctx, a.key).localeCompare(topicLabel(ctx, b.key)));
   const seen = sum(stats.map((t) => t.seen)); const right = sum(stats.map((t) => t.correct));
-  const weak = st.weakTopics();
-  const meter = (t) => h("div", { class: `meter ${t.accuracy < WEAK_BELOW ? "low" : t.accuracy >= 0.85 ? "high" : ""}` }, h("i", { style: `width:${pct(t.correct, t.seen)}%` }));
-  return h("div", null, h("h1", null, "Progress"),
-    h("div", { class: "stat" },
-      h("div", null, h("b", null, seen), h("span", null, "questions answered")),
-      h("div", null, h("b", null, seen ? `${pct(right, seen)}%` : "–"), h("span", null, "overall accuracy")),
-      h("div", null, h("b", null, st.mocks.length), h("span", null, "mocks finished"))),
-    h("div", { class: "cols" }, h("div", null,
-    h("h2", null, "Weak topics"),
-    weak.length ? h("ul", { class: "list" }, weak.map((t) => linkRow(practiceHref(t.key), topicLabel(ctx, t.key), `${t.correct} of ${t.seen} correct`, `${pct(t.correct, t.seen)}%`)))
-      : h("p", { class: "muted" }, `No weak topics yet. A topic shows here once you have answered at least ${WEAK_MIN_ATTEMPTS} questions in it and are under ${Math.round(WEAK_BELOW * 100)}%.`),
-    h("h2", null, "Mock history"),
+  const weak = st.weakTopics().slice(0, 3);
+  const pass = passPct(cfg); const acc = pct(right, seen); const gap = pass != null ? acc - pass : null;
+  // With a published pass mark, a bar is green at or above it and red below. Without one, the old bands apply.
+  const tone = (t) => (pass != null ? (pct(t.correct, t.seen) >= pass ? "high" : "low") : t.accuracy < WEAK_BELOW ? "low" : t.accuracy >= 0.85 ? "high" : "");
+  const stat = (label, value, sub) => h("div", { class: "card" }, h("span", { class: "kicker" }, label), h("b", null, value), sub ? h("span", { class: "sub" }, sub) : null);
+  const last = st.mocks[0];
+  return h("div", null, h("h1", null, "Where you stand"),
+    pass != null ? h("p", { class: "lead muted" }, `You need ${pass}% ${eachPart(cfg) ? "on each part " : ""}to pass in ${cfg.state_name}.`) : null,
+    h("div", { class: "stats" },
+      stat("Overall accuracy", seen ? `${acc}%` : "–", !seen ? "No questions answered yet" : gap == null ? null : gap === 0 ? "Right at the pass mark" : `${plural(Math.abs(gap), "point")} ${gap > 0 ? "above" : "below"} the pass mark`),
+      stat("Questions answered", seen, seen ? `across ${plural(stats.length, "topic")}` : null),
+      stat("Practice exams taken", st.mocks.length, last ? `Last one: ${last.passed ? "pass" : "fail"}` : "None yet")),
+    h("div", { class: "split" },
+      h("section", { class: "card pad wide" },
+        h("div", { class: "cardhead" }, h("h2", null, "Accuracy by topic"), pass != null && stats.length ? h("span", { class: "small muted" }, h("i", { class: "passline key", "aria-hidden": "true" }), `Line = ${pass}% pass mark`) : null),
+        stats.length ? stats.map((t) => h("div", { class: "trow" },
+          h("span", { class: "name" }, topicLabel(ctx, t.key), h("small", null, `${t.correct} of ${t.seen} correct`)),
+          h("span", { class: "track" }, h("span", { class: `meter ${tone(t)}` }, h("i", { style: `width:${pct(t.correct, t.seen)}%` })),
+            pass != null ? h("i", { class: "passline", style: `left:${pass}%`, "aria-hidden": "true" }) : null),
+          h("span", { class: `val num ${tone(t)}` }, `${pct(t.correct, t.seen)}%`)))
+          : h("p", { class: "muted" }, "Answer some questions and your accuracy by topic will show here.")),
+      h("section", { class: "card pad soft side" }, h("h2", null, "Work on these next"),
+        weak.length ? [h("p", { class: "muted" }, weak.length === 1 ? "Your weakest topic." : `Your ${["two", "three"][weak.length - 2]} weakest topics.`),
+          h("div", { class: "next" }, weak.map((t) => h("a", { href: practiceHref(t.key) }, h("span", null, topicLabel(ctx, t.key)), h("span", { class: "num" }, `${pct(t.correct, t.seen)}% ›`))))]
+          : h("p", { class: "muted" }, `Nothing yet. A topic shows here once you have answered at least ${WEAK_MIN_ATTEMPTS} questions in it and are under ${Math.round(WEAK_BELOW * 100)}%.`))),
+    h("h2", { class: "sec" }, "Mock history"),
     st.mocks.length ? h("ul", { class: "list" }, st.mocks.map((m) => linkRow(`#/mock/result/${m.id}`, `${m.state} mock ${m.index + 1}`,
       `${dateText(m.date)} · ${m.sections.map((s) => `${s.correct}/${s.scored}`).join(" + ")}`, m.passed ? "Pass" : "Fail")))
-      : h("p", { class: "muted" }, "No mock exams finished yet.")),
-    h("div", null, h("h2", null, "Accuracy by topic"),
-    stats.length ? h("div", { class: "card" }, stats.map((t) => h("div", { style: "padding:8px 0" },
-      h("div", { style: "display:flex;justify-content:space-between;gap:12px" }, h("span", null, topicLabel(ctx, t.key)), h("span", { class: "num muted" }, `${t.correct}/${t.seen} · ${pct(t.correct, t.seen)}%`)), meter(t))))
-      : h("p", { class: "muted" }, "Answer some questions and your accuracy by topic will show here."))));
+      : h("p", { class: "muted" }, "No mock exams finished yet."));
 }
 
 // ---------- settings ----------
@@ -144,8 +203,8 @@ export async function settings(ctx) {
       h("p", { class: "small muted" }, "Items flagged for expert review are included everywhere, in practice and in mocks. Turn off for normal use."))] : null,
     h("h2", null, "Account"),
     h("div", { class: "card" }, h("p", { class: "small" }, ctx.auth.user && ctx.auth.user.email ? `Signed in as ${ctx.auth.user.email}` : "Signed in"),
-      ctx.access.enforced ? h("p", { class: "small" }, planLabel(ctx.access.info), " · ", h("a", { href: "#/upgrade" }, ctx.access.paid ? "Plans" : "Upgrade"),
-        ctx.access.info.plan === "monthly" && ctx.access.cfg.portalUrl ? [" · ", h("a", { href: ctx.access.cfg.portalUrl }, "Manage or cancel")] : null) : null,
+      ctx.access.enforced ? h("p", { class: "small" }, planLabel(ctx.access.info), " · ", h("a", { class: "strong", href: "#/upgrade" }, ctx.access.paid ? "Plans" : "Upgrade"),
+        ctx.access.info.plan === "monthly" && ctx.access.cfg.portalUrl ? [" · ", h("a", { class: "strong", href: ctx.access.cfg.portalUrl }, "Manage or cancel")] : null) : null,
       h("div", { class: "btns" },
         h("button", { class: "btn", type: "button", onclick: async () => { await ctx.auth.signOut(); ctx.go("#/signin"); } }, "Sign out"),
         h("button", { class: "btn danger", type: "button", onclick: async (e) => {

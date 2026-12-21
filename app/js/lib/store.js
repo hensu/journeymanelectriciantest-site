@@ -16,6 +16,7 @@ const blank = () => ({
   activeMock: null,       // in-progress mock, survives a reload
   daily: { day: null, n: 0 }, // practice questions answered today (for the free plan's limit)
   bookmarks: {},          // item id -> 1. Not progress: reset() keeps them
+  last: null,             // topic key of the last practice answer (not mocks), for "pick up where you left off"
 });
 
 export class Store {
@@ -36,13 +37,14 @@ export class Store {
 
   // One answered question. topicKey is a topic code ("BRN") or "LAW".
   recordAnswer(topicKey, correct, itemId = null, day = null) {
-    if (day) this.data.daily = { day, n: this.answeredOn(day) + 1 };
+    if (day) { this.data.daily = { day, n: this.answeredOn(day) + 1 }; this.data.last = topicKey; }
     const t = (this.data.topics[topicKey] ||= { seen: 0, correct: 0 });
     t.seen++; if (correct) t.correct++;
     if (itemId) this.data.items[itemId] = correct ? 1 : 0;
     this.save();
   }
   answeredOn(day) { const d = this.data.daily; return d && d.day === day ? d.n : 0; }
+  get lastTopic() { return this.data.last && this.data.topics[this.data.last] ? this.data.last : null; }
   itemResult(id) { return this.data.items[id]; }
   // Ids whose last answer was wrong. An id leaves the list when it is next answered correctly.
   mistakeIds() { return Object.keys(this.data.items).filter((id) => this.data.items[id] === 0); }
