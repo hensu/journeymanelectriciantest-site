@@ -196,7 +196,7 @@ let versionTaps = 0;
 export async function settings(ctx) {
   const cfg = ctx.cfg; const st = ctx.store;
   const tap = () => { if (++versionTaps >= 7) { versionTaps = 0; st.setDev(!st.dev); ctx.rerender(); } };
-  return h("div", { class: "narrow" }, h("h1", null, "Settings"),
+  return h("div", { class: "narrow" }, h("h1", null, "Account and settings"),
     h("h2", null, "State"),
     h("ul", { class: "list" }, linkRow("#/onboarding", cfg.state_name, examShape(cfg), "Change")),
     h("details", { class: "card" }, h("summary", { style: "cursor:pointer;font-weight:600;min-height:28px" }, `${cfg.state_name} exam details`), examFacts(cfg)),

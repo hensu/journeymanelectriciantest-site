@@ -164,7 +164,17 @@ details.review .body { padding: 0 2px 14px; }
 .tabs li a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: var(--tabs-h); color: var(--muted); text-decoration: none; font-size: 0.72rem; font-weight: 600; border-top: 3px solid transparent; }
 .tabs li a[aria-current="page"] { color: var(--ink); border-top-color: var(--accent); }
 .tabs svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.tabs .navbrand, .tabs .statepill { display: none; }
+.tabs .navbrand, .tabs .statepill, .tabs .acct { display: none; }
+.acct { position: relative; }
+.acct summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px 0 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); cursor: pointer; font-size: 0.88rem; font-weight: 600; }
+.acct summary::-webkit-details-marker { display: none; }
+.acct summary:hover { border-color: var(--muted); }
+.acct .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #1A1814; display: grid; place-items: center; font-weight: 700; }
+.acct .who { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acct-menu { position: absolute; right: 0; top: calc(100% + 8px); width: 280px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 12px 32px rgb(0 0 0 / 0.14); display: grid; gap: 8px; }
+.acct-menu p { margin: 0; }
+.acct-menu .who { max-width: none; }
+.acct-menu .row { margin-top: 4px; }
 .statepill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
 .statepill:hover { border-color: var(--muted); }
 
@@ -208,8 +218,10 @@ body.no-tabs .actionbar { bottom: 0; padding-bottom: calc(10px + env(safe-area-i
   h1 { font-size: 2rem; }
   .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; align-items: start; }
   .tabs { top: 0; bottom: auto; height: var(--top); border-top: 0; border-bottom: 1px solid var(--line); padding: 0; }
-  .tabs-in { max-width: 1088px; height: 100%; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-  .tabs ul { gap: 4px; max-width: none; margin: 0; }
+  .tabs-in { max-width: 1088px; height: 100%; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 16px; }
+  .tabs ul { gap: 4px; max-width: none; margin: 0 auto 0 8px; }
+  .tabs .tab-account { display: none; }
+  .tabs .acct { display: block; }
   .tabs li { flex: none; }
   .tabs li a { flex-direction: row; height: 44px; padding: 0 16px; font-size: 0.94rem; color: var(--ink); border-top: 0; border-radius: 10px; }
   .tabs li a svg { display: none; }

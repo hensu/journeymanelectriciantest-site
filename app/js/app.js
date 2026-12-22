@@ -2,7 +2,7 @@ import { Store } from "./lib/store.js";
 import { Auth, parseAuthHash } from "./lib/auth.js";
 import { signin, reset } from "./views/signin.js";
 import { Access } from "./lib/access.js";
-import { upgrade } from "./views/upgrade.js";
+import { upgrade, planLabel } from "./views/upgrade.js";
 import { loadStates } from "./data.js";
 import { h, icon } from "./dom.js";
 import { track, screen, setUser } from "./lib/analytics.js";
@@ -42,11 +42,24 @@ const ICONS = {
   home: "M4 11.5 12 4l8 7.5M6.5 10v9.5h11V10",
   mock: "M12 7.5v5l3 2M12 3.5a9 9 0 1 0 0 18 9 9 0 0 0 0-18z",
   progress: "M5 20V11M12 20V4.5M19 20v-6",
-  settings: "M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5",
+  settings: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0",
 };
-const TABS = [["home", "#/", "Study"], ["mock", "#/mock", "Mock exams"], ["progress", "#/progress", "Progress"], ["settings", "#/settings", "Settings"]];
+const TABS = [["home", "#/", "Study"], ["mock", "#/mock", "Mock exams"], ["progress", "#/progress", "Progress"], ["settings", "#/settings", "Account"]];
 
-// One nav element: a bottom tab bar on phones, a top bar (logo, tabs, state pill) on wide screens.
+// One nav element: a bottom tab bar on phones (the last tab is Account); on wide screens a top bar with the
+// logo and tabs on the left and the state pill and account menu on the right.
+function accountMenu() {
+  const email = (ctx.auth.user && ctx.auth.user.email) || "";
+  const info = ctx.access.info;
+  return h("details", { class: "acct" },
+    h("summary", { "aria-label": `Account${email ? `, signed in as ${email}` : ""}` },
+      h("span", { class: "avatar", "aria-hidden": "true" }, (email[0] || "?").toUpperCase()), h("span", { class: "who" }, email || "Account")),
+    h("div", { class: "acct-menu" },
+      h("p", { class: "small muted" }, "Signed in as"), h("p", { class: "strong who" }, email || "your account"),
+      ctx.access.enforced ? h("p", { class: "small" }, planLabel(info), " · ", h("a", { class: "strong", href: "#/upgrade/settings" }, ctx.access.paid ? "Plans" : "Upgrade")) : null,
+      h("a", { class: "row link", href: "#/settings" }, "Account and settings"),
+      h("button", { class: "btn", type: "button", onclick: async () => { await ctx.auth.signOut(); ctx.go("#/signin"); } }, "Sign out")));
+}
 function renderTabs(active) {
   document.body.classList.toggle("no-tabs", !active);
   tabs.hidden = !active;
@@ -54,9 +67,11 @@ function renderTabs(active) {
   tabs.replaceChildren(h("div", { class: "tabs-in" },
     h("a", { class: "navbrand", href: "#/" }, h("img", { src: "icon.svg", alt: "" }), h("b", null, "Journeyman")),
     h("ul", null, TABS.map(([id, href, label]) =>
-      h("li", null, h("a", { href, "aria-current": id === active ? "page" : null }, icon(ICONS[id], ""), label)))),
-    cfg ? h("a", { class: "statepill", href: "#/onboarding", "aria-label": `${cfg.state_name}, ${cfg.nec_edition} code. Change state` }, `${cfg.state_name} · ${cfg.nec_edition} code`) : null));
+      h("li", { class: id === "settings" ? "tab-account" : null }, h("a", { href, "aria-current": id === active ? "page" : null }, icon(ICONS[id], ""), label)))),
+    cfg ? h("a", { class: "statepill", href: "#/onboarding", "aria-label": `${cfg.state_name}, ${cfg.nec_edition} code. Change state` }, `${cfg.state_name} · ${cfg.nec_edition} code`) : null,
+    ctx.auth.signedIn ? accountMenu() : null));
 }
+document.addEventListener("click", (e) => { const d = document.querySelector(".acct[open]"); if (d && !d.contains(e.target)) d.open = false; });
 
 const ctx = {
   store: new Store(window.localStorage),
