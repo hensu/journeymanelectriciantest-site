@@ -19,7 +19,7 @@ export function edRefs(edition) {
     gl_va: 2, gl_ref: "120.41", sa_ref: "120.52", demand_tbl: "Table 120.45", fixed_ref: "120.53", dryer_ref: "120.54",
     range_tbl: "Table 120.55", noncoinc_ref: "120.60", ev_ref: "120.57", ev_rule: "nameplate", art: "Article 120",
     fdr_cond: "215.4(A)", fdr_ocpd: "215.5", amb_tbl: "Table 310.15(B)(1)(1)", adj_tbl: "Table 310.15(C)(1)",
-    box_tbl: "Table 314.16(B)(4)", box_conf: "needs-review", xfmr_tbl: "Table 450.5(B)", vd_notes: "210.19 / 215.4 informational notes" };
+    box_tbl: "Table 314.16(B)(1)", box_conf: "high", xfmr_tbl: "Table 450.5(B)", vd_notes: "210.19 / 215.4 informational notes" };
   if (edition === "2023") return {
     gl_va: 3, gl_ref: "220.41", sa_ref: "220.52", demand_tbl: "Table 220.45", fixed_ref: "220.53", dryer_ref: "220.54",
     range_tbl: "Table 220.55", noncoinc_ref: "220.60", ev_ref: "220.57", ev_rule: "max7200", art: "Article 220",
@@ -535,7 +535,6 @@ const gec_egc = {
       steps = [`Table 250.122: OCPD ${ocpd} A -> ${sz(egc)} copper.`];
       if (parallel) steps.push("Parallel runs: a full-size EGC (based on the OCPD) goes in each raceway (250.122(F)).");
       refs = ["Table 250.122"].concat(parallel ? ["250.122(F)"] : []); val = egc;
-      if (parallel) { conf = "needs-review"; rc = "250.122 parallel subsection letter in 2026"; }
     } else {
       const svc = inp.service; const electrode = inp.electrode;
       const i = SIZES.indexOf(svc);

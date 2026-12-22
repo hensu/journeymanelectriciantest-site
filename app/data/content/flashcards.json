@@ -1786,9 +1786,9 @@
    "variant_of": null,
    "variant_method": null,
    "changed_in_2026": true,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 article designation for power control systems",
-   "review_check": "Art. 130",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original (paraphrased)"
   },
   {
@@ -4466,9 +4466,9 @@
    "variant_of": null,
    "variant_method": null,
    "changed_in_2026": false,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 placement of the voltage-drop informational notes",
-   "review_check": "210.19",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original (paraphrased)"
   },
   {

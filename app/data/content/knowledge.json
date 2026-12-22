@@ -6,7 +6,7 @@
   "2026"
  ],
  "ref_numbering_note": "nec_ref is the section number valid in the editions listed in nec_editions",
- "count": 857,
+ "count": 867,
  "items": [
   {
    "id": "K-BRN-001",
@@ -1478,19 +1478,19 @@
     "D": "35 A"
    },
    "correct": "A",
-   "explanation": "Multioutlet branch circuits are rated 10, 15, 20, 30, 40, or 50 A.",
-   "nec_ref": "210.3",
+   "explanation": "Under 2026 NEC 210.18, multioutlet branch circuits are rated 10, 15, 20, 30, 40, or 50 A.",
+   "nec_ref": "210.18",
    "nec_editions": [
     "2026"
    ],
    "state_scope": "all",
-   "changed_in_2026": false,
+   "changed_in_2026": true,
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 location of branch-circuit ratings (210.3 renumbered to 210.14 per secondary source)",
-   "review_check": "210.14",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -2569,9 +2569,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 16 AWG copper entry in 240.4(D) 2026",
-   "review_check": "240.4(D)",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -4075,21 +4075,19 @@
     "D": "Cut back and insulated"
    },
    "correct": "B",
-   "explanation": "The coax shield is bonded near the entrance to limit voltage differences.",
-   "nec_ref": "Art. 820",
+   "explanation": "Under 2026 NEC 750.48(B)(1) (referencing 750.75), the coax shield is bonded near the point of entrance to limit voltage differences.",
+   "nec_ref": "750.48(B)(1)",
    "nec_editions": [
-    "2020",
-    "2023",
     "2026"
    ],
    "state_scope": "all",
-   "changed_in_2026": false,
-   "edition_independent": true,
+   "changed_in_2026": true,
+   "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "flag_check_edition",
-   "review_check": "820.93 (2020/2023) vs 2026 numbering",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -4171,21 +4169,19 @@
     "D": "Permitted if the cable is red"
    },
    "correct": "C",
-   "explanation": "Separation from power conductors is required except as specifically permitted.",
-   "nec_ref": "Art. 800",
+   "explanation": "Under 2026 NEC 722.15(A) (referenced by 723.22(B)(1)), separation from power conductors is required except as specifically permitted.",
+   "nec_ref": "722.15(A)",
    "nec_editions": [
-    "2020",
-    "2023",
     "2026"
    ],
    "state_scope": "all",
-   "changed_in_2026": false,
+   "changed_in_2026": true,
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "flag_check_edition",
-   "review_check": "800.133 (2020) / 805.133 (2023, 2026)",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -4203,21 +4199,19 @@
     "D": "Sprinkler piping"
    },
    "correct": "B",
-   "explanation": "Cables must be supported so the ceiling does not carry them, and not from piping.",
-   "nec_ref": "Art. 800",
+   "explanation": "Under 2026 NEC 720.24(C), cables must be supported by the building structure so the ceiling grid does not carry them.",
+   "nec_ref": "720.24(C)",
    "nec_editions": [
-    "2020",
-    "2023",
     "2026"
    ],
    "state_scope": "all",
-   "changed_in_2026": false,
-   "edition_independent": true,
+   "changed_in_2026": true,
+   "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "flag_check_edition",
-   "review_check": "800.21/800.24 (2020) vs 800.24 (2023+)",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -4235,21 +4229,19 @@
     "D": "Cut flush with the wall"
    },
    "correct": "C",
-   "explanation": "Accessible abandoned cable must be removed unless tagged for future use.",
-   "nec_ref": "Art. 800",
+   "explanation": "Under 2026 NEC 720.25, accessible abandoned cable must be removed unless tagged for future use.",
+   "nec_ref": "720.25",
    "nec_editions": [
-    "2020",
-    "2023",
     "2026"
    ],
    "state_scope": "all",
-   "changed_in_2026": false,
-   "edition_independent": true,
+   "changed_in_2026": true,
+   "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "flag_check_edition",
-   "review_check": "800.25",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -4267,21 +4259,19 @@
     "D": "Type CMX"
    },
    "correct": "B",
-   "explanation": "Plenum spaces need plenum-rated cable or permitted substitutes.",
-   "nec_ref": "Art. 800",
+   "explanation": "Under 2026 NEC 720.24(E), plenum spaces require plenum-rated cable or permitted substitutes.",
+   "nec_ref": "720.24(E)",
    "nec_editions": [
-    "2020",
-    "2023",
     "2026"
    ],
    "state_scope": "all",
-   "changed_in_2026": false,
-   "edition_independent": true,
+   "changed_in_2026": true,
+   "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "flag_check_edition",
-   "review_check": "800.154 / 805.154",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -4723,9 +4713,9 @@
    "edition_independent": true,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "flag_check_edition",
-   "review_check": "760.41(A) / 760.121(B)",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -4755,9 +4745,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "flag_check_edition",
-   "review_check": "760.41(B) / 760.121(B) 2020",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -4883,9 +4873,9 @@
    "edition_independent": true,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "flag_check_edition",
-   "review_check": "725 (2020/2023) vs 722/724/726 (2026)",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -4935,21 +4925,19 @@
     "D": "Generally not permitted unless separated or specifically allowed"
    },
    "correct": "D",
-   "explanation": "Separation from power and Class 1 circuits is required unless permitted.",
-   "nec_ref": "Art. 725",
+   "explanation": "Under 2026 NEC 724.48, separation of power-limited circuits from Class 1 and power conductors is required unless specifically permitted.",
+   "nec_ref": "724.48",
    "nec_editions": [
-    "2020",
-    "2023",
     "2026"
    ],
    "state_scope": "all",
-   "changed_in_2026": false,
-   "edition_independent": true,
+   "changed_in_2026": true,
+   "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "flag_check_edition",
-   "review_check": "725.136 (2020/2023)",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -6330,27 +6318,28 @@
    "topic": "Equipment for General Use",
    "subtopic": "Workspace Clearance",
    "difficulty": "medium",
-   "stem": "Under the 2026 NEC, equipment doors are evaluated in the working space by opening them to:",
+   "stem": "Equipment doors or hinged panels in the required working space must be able to open to at least:",
    "options": {
-    "A": "90 degrees, leaving a clear egress path",
+    "A": "90 degrees",
     "B": "45 degrees",
-    "C": "Their full swing only",
-    "D": "180 degrees"
+    "C": "180 degrees",
+    "D": "60 degrees"
    },
    "correct": "A",
-   "explanation": "2026 requires egress to be checked with doors open 90 degrees.",
-   "nec_ref": "110.26(A)(1)",
+   "explanation": "Section 110.26(A)(2) requires working space width to permit equipment doors or hinged panels to open at least 90 degrees (separate from personnel egress door rules in 110.26(C)(2)-(3)).",
+   "nec_ref": "110.26(A)(2)",
    "nec_editions": [
+    "2023",
     "2026"
    ],
    "state_scope": "all",
-   "changed_in_2026": true,
+   "changed_in_2026": false,
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm subsection containing the 90-degree door rule in 2026 110.26",
-   "review_check": "110.26",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -6656,9 +6645,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 section for damp/wet receptacles (Art. 406 renumbered)",
-   "review_check": "406.9",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -6687,9 +6676,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 section for weather-resistant requirement",
-   "review_check": "406.9",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -7242,9 +7231,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 section number (Art. 200 renumbered in 2026)",
-   "review_check": "200.10",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -7322,8 +7311,8 @@
     "D": "The grounded conductor"
    },
    "correct": "A",
-   "explanation": "Switches generally disconnect the ungrounded conductor; switching the neutral alone is prohibited.",
-   "nec_ref": "406.30",
+   "explanation": "Switches generally disconnect the ungrounded conductor; switching the neutral alone is prohibited unless all ungrounded conductors are opened simultaneously.",
+   "nec_ref": "404.2(C)",
    "nec_editions": [
     "2026"
    ],
@@ -7332,9 +7321,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm switch-connection rule location in 2026 (404.2 moved to 406.30 per secondary source)",
-   "review_check": "406.30",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -7442,8 +7431,8 @@
     "D": "Plastic-coated"
    },
    "correct": "B",
-   "explanation": "Metal faceplates must be grounded, usually through the switch yoke (2026 renumbering per secondary source).",
-   "nec_ref": "404.9",
+   "explanation": "Metal faceplates for switches must be effectively grounded, typically through the switch yoke.",
+   "nec_ref": "404.12",
    "nec_editions": [
     "2026"
    ],
@@ -7452,9 +7441,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 section for faceplate grounding",
-   "review_check": "404.9",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -7574,9 +7563,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 clearance list wording in 410.16",
-   "review_check": "410.16",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -7670,9 +7659,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 support section number in Art. 410",
-   "review_check": "410.36",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -7702,9 +7691,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm subsection in 2026 Art. 410 Part XIII",
-   "review_check": "410.130",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -8046,9 +8035,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 list in 422.5",
-   "review_check": "422.5",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -8076,9 +8065,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 section for space-heating continuous-load/125% sizing (2023 424.4(B); Article 424 front sections renumbered)",
-   "review_check": "424.5",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -8096,21 +8085,19 @@
     "D": "20 A"
    },
    "correct": "C",
-   "explanation": "Space heating is continuous: 12 A x 125% = 15 A.",
+   "explanation": "Space heating is treated as a continuous load under 424.5: 12 A x 125% = 15 A.",
    "nec_ref": "424.5",
    "nec_editions": [
-    "2020",
-    "2023",
     "2026"
    ],
    "state_scope": "all",
-   "changed_in_2026": false,
+   "changed_in_2026": true,
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 section for space-heating continuous-load/125% sizing (2023 424.4(B); Article 424 front sections renumbered)",
-   "review_check": "424.5",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -8160,21 +8147,19 @@
     "D": "Below receptacle outlets, unless the manufacturer's instructions allow"
    },
    "correct": "D",
-   "explanation": "Cords hanging into baseboard heaters create a fire risk, so heaters are not installed below receptacles unless instructions permit.",
-   "nec_ref": "424.9",
+   "explanation": "Cords hanging into baseboard heaters create a fire risk, so heaters are not installed below receptacles unless manufacturer instructions permit (424.10 Informational Note).",
+   "nec_ref": "424.10",
    "nec_editions": [
-    "2020",
-    "2023",
     "2026"
    ],
    "state_scope": "all",
-   "changed_in_2026": false,
+   "changed_in_2026": true,
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm wording and location in 2026 Art. 424",
-   "review_check": "424.9",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -8479,8 +8464,8 @@
     "D": "Insulated with tape"
    },
    "correct": "B",
-   "explanation": "Buses must be rigidly mounted and protected (Art. 408 was renumbered in 2026; general bus requirements remain).",
-   "nec_ref": "408.3",
+   "explanation": "Busbars and conductors in switchboards and panelboards must be rigidly mounted and located so they are free from physical damage.",
+   "nec_ref": "408.10(A)",
    "nec_editions": [
     "2026"
    ],
@@ -8489,9 +8474,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 section for bus arrangement",
-   "review_check": "408.3",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -8521,9 +8506,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 section (408.38 mapped to 408.37–408.39 range)",
-   "review_check": "408.37",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -8615,9 +8600,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 section for maximum number of overcurrent devices",
-   "review_check": "408.54",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -8959,9 +8944,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 section (445.20 vs 590.7(A)(3))",
-   "review_check": "445.20",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -9049,9 +9034,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 section number for transformer location/accessibility (2023 450.13)",
-   "review_check": "450.15",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -9165,8 +9150,8 @@
     "D": "Marked suitable for damp locations"
    },
    "correct": "A",
-   "explanation": "Wet-location luminaires must be marked for wet locations (2026 renumbered Article 410 general sections).",
-   "nec_ref": "410.4(A)",
+   "explanation": "Wet-location luminaires must be marked suitable for wet locations.",
+   "nec_ref": "410.10(A)",
    "nec_editions": [
     "2026"
    ],
@@ -9175,9 +9160,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 section for wet/damp luminaire marking",
-   "review_check": "410.4",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -9323,8 +9308,8 @@
     "D": "Color-coded only"
    },
    "correct": "B",
-   "explanation": "Plugs must not be interchangeable between systems of different voltage or frequency (2026 406.11, formerly 406.3/406.4).",
-   "nec_ref": "406.11",
+   "explanation": "Plugs must not be interchangeable between systems of different voltage, frequency, or current type on the same premises.",
+   "nec_ref": "406.12(F)",
    "nec_editions": [
     "2026"
    ],
@@ -9333,9 +9318,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm exact 2026 subsection",
-   "review_check": "406.11",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -9363,9 +9348,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 mapping",
-   "review_check": "406.20",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -9393,9 +9378,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 mapping for receptacle mounting",
-   "review_check": "406.18",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -9424,9 +9409,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm opening dimensions in 2026",
-   "review_check": "110.26(A)(4)",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -9477,7 +9462,7 @@
    },
    "correct": "B",
    "explanation": "Vending machines require GFCI protection, integral or at the receptacle.",
-   "nec_ref": "422.51",
+   "nec_ref": "422.5(A)(5)",
    "nec_editions": [
     "2020",
     "2023",
@@ -9488,9 +9473,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 location (422.51 vs 422.5 consolidation)",
-   "review_check": "422.5",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -9826,7 +9811,7 @@
    },
    "correct": "C",
    "explanation": "Larger indoor dry-type units need a 1-hour fire-rated room unless an exception applies.",
-   "nec_ref": "Art. 450",
+   "nec_ref": "450.21(B)",
    "nec_editions": [
     "2020",
     "2023",
@@ -9837,9 +9822,9 @@
    "edition_independent": true,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "flag_check_edition",
-   "review_check": "450.21(B)",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -9922,7 +9907,7 @@
    },
    "correct": "B",
    "explanation": "Ventilation openings must stay clear.",
-   "nec_ref": "Art. 450",
+   "nec_ref": "450.9",
    "nec_editions": [
     "2020",
     "2023",
@@ -9933,9 +9918,9 @@
    "edition_independent": true,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "flag_check_edition",
-   "review_check": "450.9",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -10757,9 +10742,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Section number confirm in 2026 Art. 408 (renumbering occurred)",
-   "review_check": "408.40",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -10787,9 +10772,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 70% over 200 A rule location in 2026 (120.61(A) vs (B))",
-   "review_check": "120.61",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -10817,9 +10802,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm subsection in 2026 Art. 120",
-   "review_check": "120.61",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -12275,9 +12260,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 section number for ASD conductor sizing",
-   "review_check": "430.122",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -12733,16 +12718,16 @@
    "topic": "Motors and Generators",
    "subtopic": "Motors",
    "difficulty": "medium",
-   "stem": "A controller rated in amperes for a motor must be rated at least:",
+   "stem": "For a stationary motor rated 2 hp or less and 300 V or less, a general-use switch used as the controller must have an ampere rating of at least:",
    "options": {
-    "A": "The breaker rating",
-    "B": "125% of locked-rotor current",
-    "C": "Twice the motor current",
-    "D": "The motor full-load current at the voltage used"
+    "A": "250% of the full-load current rating of the motor",
+    "B": "125% of the full-load current rating of the motor",
+    "C": "100% of the full-load current rating of the motor",
+    "D": "Twice the full-load current rating of the motor"
    },
    "correct": "D",
-   "explanation": "Controllers may be rated in amperes not less than the motor current (or in horsepower).",
-   "nec_ref": "430.83(E)",
+   "explanation": "Section 430.83(C)(1) permits a general-use switch as a controller for stationary motors of 2 hp or less and 300 V or less if rated at least twice the motor full-load current.",
+   "nec_ref": "430.83(C)(1)",
    "nec_editions": [
     "2020",
     "2023",
@@ -12753,9 +12738,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm subsection letter for ampere-rated controllers",
-   "review_check": "430.83",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -13352,9 +13337,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 subsection lettering in 705.12",
-   "review_check": "705.12",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -13384,9 +13369,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 subsection lettering in 705.12",
-   "review_check": "705.12",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -14124,8 +14109,8 @@
     "D": "1 year"
    },
    "correct": "A",
-   "explanation": "Retraining is required at least every 3 years and when needed.",
-   "nec_ref": "NFPA 70E Art. 110",
+   "explanation": "NFPA 70E 110.4(A)(3) requires retraining in safety-related work practices at intervals not exceeding 3 years and whenever needed.",
+   "nec_ref": "NFPA 70E 110.4(A)(3)",
    "nec_editions": [
     "2020",
     "2023",
@@ -14136,9 +14121,9 @@
    "edition_independent": true,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "flag_check_edition",
-   "review_check": "NFPA 70E 110.6 (2024 numbering)",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -14252,8 +14237,8 @@
     "D": "Methods of release of victims from contact with exposed energized parts"
    },
    "correct": "D",
-   "explanation": "Contact-release training is required for those responding to shock emergencies.",
-   "nec_ref": "NFPA 70E 110.5",
+   "explanation": "NFPA 70E 110.4(C)(1) requires contact-release training (with annual refresher) for employees exposed to shock hazards who respond to emergencies.",
+   "nec_ref": "NFPA 70E 110.4(C)(1)",
    "nec_editions": [
     "2020",
     "2023",
@@ -14264,9 +14249,9 @@
    "edition_independent": true,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "flag_check_edition",
-   "review_check": "NFPA 70E Art. 110 training (2024)",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -14956,8 +14941,8 @@
     "D": "No rating needed"
    },
    "correct": "B",
-   "explanation": "Distribution-level work needs a CAT III (or higher) rated meter for the voltage.",
-   "nec_ref": "NFPA 70E 130.7",
+   "explanation": "NFPA 70E 110.6(B) requires test instruments to be rated for the circuits and equipment to which they are connected; distribution-level work calls for a CAT III (or higher) meter.",
+   "nec_ref": "NFPA 70E 110.6(B)",
    "nec_editions": [
     "2020",
     "2023",
@@ -14968,9 +14953,9 @@
    "edition_independent": true,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "flag_check_edition",
-   "review_check": "NFPA 70E 130.7(C) test instruments",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -15148,8 +15133,8 @@
     "D": "Wooden rungs painted silver"
    },
    "correct": "B",
-   "explanation": "Portable ladders near energized parts must have nonconductive side rails.",
-   "nec_ref": "OSHA 29 CFR 1926.951",
+   "explanation": "OSHA 29 CFR 1926.1053(b)(12) requires portable ladders used where the employee or ladder could contact exposed energized electrical equipment to have nonconductive side rails.",
+   "nec_ref": "OSHA 29 CFR 1926.1053(b)(12)",
    "nec_editions": [
     "2020",
     "2023",
@@ -15160,9 +15145,9 @@
    "edition_independent": true,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "flag_check",
-   "review_check": "29 CFR 1926.1053(b)(12)",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -15572,9 +15557,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 subsection numbering in 680.23 (C)-(E) reorganized",
-   "review_check": "680.23",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -16130,9 +16115,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm fountain luminaire subsection in 2026",
-   "review_check": "680.51",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -16237,16 +16222,16 @@
    "topic": "Special Occupancies, Equipment and Conditions",
    "subtopic": "Special Occupancies",
    "difficulty": "medium",
-   "stem": "Under the 2026 NEC, which material was clarified as a Class III hazard?",
+   "stem": "Under the 2026 NEC, locations where combustible metal fibers or flyings are present are classified as:",
    "options": {
-    "A": "Hydrogen",
-    "B": "Gasoline vapor",
-    "C": "Metal fibers and flyings",
-    "D": "Grain dust"
+    "A": "Class III, Division 1",
+    "B": "Unclassified unless dust is present",
+    "C": "Class II, Division 1 (Group E)",
+    "D": "Class I, Division 2"
    },
    "correct": "C",
-   "explanation": "2026 added metal fibers and flyings to Class III.",
-   "nec_ref": "500.5",
+   "explanation": "Under 2026 NEC 500.5(C)(1)(b) and 500.6(B)(1), combustible metal fibers and flyings are classified as Class II, Division 1 (Group E), whereas Class III (500.5(D)) covers nonmetal combustible fibers and flyings.",
+   "nec_ref": "500.5(C)(1)(b)",
    "nec_editions": [
     "2026"
    ],
@@ -16255,9 +16240,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 wording of 500.5 Class III",
-   "review_check": "500.5",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -16317,9 +16302,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 subsection in 500.8",
-   "review_check": "500.8",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -16369,21 +16354,19 @@
     "D": "12 in. above the floor"
    },
    "correct": "C",
-   "explanation": "The area up to 18 in. above the floor is typically classified Class I, Division 2 unless ventilation is provided.",
-   "nec_ref": "511.3",
+   "explanation": "Under 2026 NEC 511.5 and Table 511.5(C)/(D), the area up to 18 in. above the floor is generally classified Class I, Division 2 unless ventilation is provided.",
+   "nec_ref": "511.5",
    "nec_editions": [
-    "2020",
-    "2023",
     "2026"
    ],
    "state_scope": "all",
-   "changed_in_2026": false,
+   "changed_in_2026": true,
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 section (511.3 vs 511.5 area classification)",
-   "review_check": "511.5",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -16600,9 +16583,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 section number for mobile home park load calc",
-   "review_check": "Art. 120 Part VIII",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -16943,9 +16926,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 status and lettering of 645.5",
-   "review_check": "645.5",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -17182,8 +17165,8 @@
     "D": "The type and location of each on-site emergency power source"
    },
    "correct": "D",
-   "explanation": "Emergency source signage at the service helps first responders (2026 700.7, formerly 700.7(A)/700.6 area).",
-   "nec_ref": "700.7",
+   "explanation": "Section 700.8(A) requires a sign at the service-entrance equipment indicating the type and location of each on-site emergency power source.",
+   "nec_ref": "700.8(A)",
    "nec_editions": [
     "2026"
    ],
@@ -17192,9 +17175,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 section (700.6 to 700.7 renumbering per secondary source)",
-   "review_check": "700.7",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -17436,9 +17419,9 @@
    "edition_independent": true,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "flag_check_edition",
-   "review_check": "600.6",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -17500,9 +17483,9 @@
    "edition_independent": true,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "flag_check_edition",
-   "review_check": "600.4",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -17680,21 +17663,19 @@
     "D": "40 A"
    },
    "correct": "B",
-   "explanation": "Neon-only sign circuits are limited to 30 A.",
-   "nec_ref": "Art. 600",
+   "explanation": "Under 2026 NEC 600.5(C)(1), branch circuits supplying only neon tubing installations are limited to 30 A.",
+   "nec_ref": "600.5(C)(1)",
    "nec_editions": [
-    "2020",
-    "2023",
     "2026"
    ],
    "state_scope": "all",
-   "changed_in_2026": false,
-   "edition_independent": true,
+   "changed_in_2026": true,
+   "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "flag_check_edition",
-   "review_check": "600.5(B)",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -21899,9 +21880,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Confirm 2026 table designation for volume allowances (secondary source says Table 314.16(B)(4))",
-   "review_check": "314.16(B)",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -22272,9 +22253,9 @@
    "edition_independent": false,
    "variant_of": null,
    "variant_method": null,
-   "confidence": "needs-review",
-   "review_reason": "Fan-ready box scope wording in 2026 needs confirmation",
-   "review_check": "314.27(B)",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
    "origin": "original"
   },
   {
@@ -26770,6 +26751,316 @@
    "changed_in_2026": false,
    "edition_independent": false,
    "variant_of": "K-SPC-060",
+   "variant_method": "authored",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "K-EQP-063-E23",
+   "type": "knowledge",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "subtopic": "Fixed Electric Space Heating",
+   "difficulty": "medium",
+   "stem": "A 240-V baseboard heater circuit carries 12 A of heating load. The minimum branch-circuit conductor ampacity is:",
+   "options": {
+    "A": "18 A",
+    "B": "12 A",
+    "C": "15 A",
+    "D": "20 A"
+   },
+   "correct": "C",
+   "explanation": "Under 2020/2023 NEC 424.4(B), fixed electric space heating is a continuous load: 12 A x 125% = 15 A.",
+   "nec_ref": "424.4(B)",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "edition_independent": false,
+   "variant_of": "K-EQP-063",
+   "variant_method": "authored",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "K-EQP-065-E23",
+   "type": "knowledge",
+   "topic_code": "EQP",
+   "topic": "Equipment for General Use",
+   "subtopic": "Fixed Electric Space Heating",
+   "difficulty": "hard",
+   "stem": "Baseboard heaters should generally NOT be installed:",
+   "options": {
+    "A": "Under windows",
+    "B": "In bedrooms",
+    "C": "On exterior walls",
+    "D": "Below receptacle outlets, unless the manufacturer's instructions allow"
+   },
+   "correct": "D",
+   "explanation": "Under 2020/2023 NEC 424.9, cords hanging into baseboard heaters create a fire risk, so heaters are not installed below receptacles unless instructions permit.",
+   "nec_ref": "424.9",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "edition_independent": false,
+   "variant_of": "K-EQP-065",
+   "variant_method": "authored",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "K-SPC-034-E23",
+   "type": "knowledge",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "subtopic": "Special Occupancies",
+   "difficulty": "medium",
+   "stem": "In a major repair garage where flammable fuels are transferred without adequate ventilation, the floor area up to what height is classified Class I, Division 2?",
+   "options": {
+    "A": "3 ft above the floor",
+    "B": "12 in. above the floor",
+    "C": "18 in. above the floor",
+    "D": "4 ft above the floor"
+   },
+   "correct": "C",
+   "explanation": "Under 2020/2023 NEC 511.3, the area up to 18 in. above the floor is generally classified Class I, Division 2 unless adequate ventilation is provided.",
+   "nec_ref": "511.3",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "edition_independent": false,
+   "variant_of": "K-SPC-034",
+   "variant_method": "authored",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "K-SPC-076-E23",
+   "type": "knowledge",
+   "topic_code": "SPC",
+   "topic": "Special Occupancies, Equipment and Conditions",
+   "subtopic": "signs",
+   "difficulty": "medium",
+   "stem": "Sign branch circuits that supply only neon tubing installations are limited to:",
+   "options": {
+    "A": "50 A",
+    "B": "30 A",
+    "C": "20 A",
+    "D": "40 A"
+   },
+   "correct": "B",
+   "explanation": "Under Article 600, branch circuits supplying only neon tubing installations are limited to 30 A.",
+   "nec_ref": "Art. 600",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "edition_independent": false,
+   "variant_of": "K-SPC-076",
+   "variant_method": "authored",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "K-CTL-021-E23",
+   "type": "knowledge",
+   "topic_code": "CTL",
+   "topic": "Control, Signaling and Fire Alarm Circuits",
+   "subtopic": "lowvoltage",
+   "difficulty": "medium",
+   "stem": "Class 2 circuit conductors installed in a raceway with Class 1 or power conductors is:",
+   "options": {
+    "A": "Required",
+    "B": "Permitted only in dwellings",
+    "C": "Always permitted",
+    "D": "Generally not permitted unless separated or specifically allowed"
+   },
+   "correct": "D",
+   "explanation": "Under 2020/2023 NEC 725.136 (Article 725), separation from power and Class 1 circuits is required unless specifically permitted.",
+   "nec_ref": "Art. 725",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "edition_independent": false,
+   "variant_of": "K-CTL-021",
+   "variant_method": "authored",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "K-COM-006-E23",
+   "type": "knowledge",
+   "topic_code": "COM",
+   "topic": "Communications Systems (Chapter 8)",
+   "subtopic": "grounding",
+   "difficulty": "medium",
+   "stem": "The outer conductive shield of a CATV coaxial cable entering a building must be:",
+   "options": {
+    "A": "Cut back and insulated",
+    "B": "Grounded (bonded) as close as practicable to the point of entrance",
+    "C": "Left floating",
+    "D": "Grounded at the far end only"
+   },
+   "correct": "B",
+   "explanation": "Under 2020/2023 NEC Article 820 (820.93 / 820.100), the coax shield is bonded near the point of entrance to limit voltage differences.",
+   "nec_ref": "Art. 820",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "edition_independent": false,
+   "variant_of": "K-COM-006",
+   "variant_method": "authored",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "K-COM-009-E23",
+   "type": "knowledge",
+   "topic_code": "COM",
+   "topic": "Communications Systems (Chapter 8)",
+   "subtopic": "installation",
+   "difficulty": "medium",
+   "stem": "Communications cables run in the same raceway as power conductors are generally:",
+   "options": {
+    "A": "Permitted if the cable is red",
+    "B": "Permitted if under 600 V",
+    "C": "Not permitted, unless separated by a permanent barrier or listed otherwise",
+    "D": "Always permitted"
+   },
+   "correct": "C",
+   "explanation": "Under 2020/2023 NEC Article 800 (800.133), separation from power conductors is required except as specifically permitted.",
+   "nec_ref": "Art. 800",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "edition_independent": false,
+   "variant_of": "K-COM-009",
+   "variant_method": "authored",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "K-COM-010-E23",
+   "type": "knowledge",
+   "topic_code": "COM",
+   "topic": "Communications Systems (Chapter 8)",
+   "subtopic": "installation",
+   "difficulty": "medium",
+   "stem": "Communications cables installed above a suspended ceiling must be supported by:",
+   "options": {
+    "A": "Water pipes",
+    "B": "The building structure, not the ceiling grid or ceiling support wires (unless permitted)",
+    "C": "Sprinkler piping",
+    "D": "The ceiling tiles"
+   },
+   "correct": "B",
+   "explanation": "Under 2020/2023 NEC Article 800 (800.24), cables must be supported by the building structure so the ceiling does not carry them.",
+   "nec_ref": "Art. 800",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "edition_independent": false,
+   "variant_of": "K-COM-010",
+   "variant_method": "authored",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "K-COM-011-E23",
+   "type": "knowledge",
+   "topic_code": "COM",
+   "topic": "Communications Systems (Chapter 8)",
+   "subtopic": "installation",
+   "difficulty": "medium",
+   "stem": "Accessible portions of abandoned communications cable must generally be:",
+   "options": {
+    "A": "Painted",
+    "B": "Cut flush with the wall",
+    "C": "Removed",
+    "D": "Left in place and labeled"
+   },
+   "correct": "C",
+   "explanation": "Under 2020/2023 NEC Article 800 (800.25), accessible abandoned cable must be removed unless tagged for future use.",
+   "nec_ref": "Art. 800",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "edition_independent": false,
+   "variant_of": "K-COM-011",
+   "variant_method": "authored",
+   "confidence": "high",
+   "review_reason": "",
+   "review_check": "",
+   "origin": "original"
+  },
+  {
+   "id": "K-COM-012-E23",
+   "type": "knowledge",
+   "topic_code": "COM",
+   "topic": "Communications Systems (Chapter 8)",
+   "subtopic": "installation",
+   "difficulty": "medium",
+   "stem": "Communications cable installed in a plenum space (other space used for environmental air) must be:",
+   "options": {
+    "A": "Type CMR in all cases",
+    "B": "Plenum-rated (Type CMP or as permitted)",
+    "C": "Type CMX",
+    "D": "Any outdoor-rated cable"
+   },
+   "correct": "B",
+   "explanation": "Under 2020/2023 NEC Article 800 (800.113 / 800.154), plenum spaces require plenum-rated cable or permitted substitutes.",
+   "nec_ref": "Art. 800",
+   "nec_editions": [
+    "2020",
+    "2023"
+   ],
+   "state_scope": "all",
+   "changed_in_2026": false,
+   "edition_independent": false,
+   "variant_of": "K-COM-012",
    "variant_method": "authored",
    "confidence": "high",
    "review_reason": "",
