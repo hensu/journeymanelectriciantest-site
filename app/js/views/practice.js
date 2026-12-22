@@ -208,7 +208,7 @@ export async function flashcards(ctx) {
         h("button", { class: "flash", type: "button", "aria-label": flipped ? "Card, answer shown" : "Card. Tap to show the answer", onclick: () => { if (!flipped) { flipped = true; show(); } } },
           h("span", { class: "front" }, c.front),
           flipped ? h("span", { class: "backtext" }, c.back) : h("span", { class: "muted small", style: "margin-top:14px" }, "Tap to show the answer"),
-          flipped && c.nec_ref ? h("span", { class: "cite small", style: "margin-top:10px" }, `See ${c.nec_ref}`) : null),
+          flipped && c.nec_ref ? h("span", { class: "cite small", style: "margin-top:10px;align-self:center" }, `See ${c.nec_ref}`) : null),
         flipped ? h("div", { class: "btns" }, h("button", { class: "btn", type: "button", onclick: () => grade(false) }, "Missed it"),
           h("button", { class: "btn primary", type: "button", onclick: () => grade(true) }, "Got it")) : null);
     };

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEC motor calculations: conductors, overloads and breaker size</title>
+<meta name="description" content="Motor calculations for the electrician exam in four steps: full-load current, conductor ampacity, overload size and breaker or fuse size, plus a motor feeder.">
+<link rel="canonical" href="https://journeymanelectriciantest.com/blog/nec-motor-calculations/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Journeyman Electrician Test">
+<meta property="og:title" content="NEC motor calculations: conductors, overloads and breaker size">
+<meta property="og:description" content="Motor calculations for the electrician exam in four steps: full-load current, conductor ampacity, overload size and breaker or fuse size, plus a motor feeder.">
+<meta property="og:url" content="https://journeymanelectriciantest.com/blog/nec-motor-calculations/">
+<meta name="theme-color" content="#14130F">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NEC motor calculations: conductors, overloads and breaker size", "description": "Motor calculations for the electrician exam in four steps: full-load current, conductor ampacity, overload size and breaker or fuse size, plus a motor feeder.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "en", "mainEntityOfPage": "https://journeymanelectriciantest.com/blog/nec-motor-calculations/", "author": {"@type": "Organization", "name": "Journeyman Electrician Test", "url": "https://journeymanelectriciantest.com/"}, "publisher": {"@type": "Organization", "name": "Journeyman Electrician Test", "url": "https://journeymanelectriciantest.com/", "logo": {"@type": "ImageObject", "url": "https://journeymanelectriciantest.com/icon.svg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you size motor conductors from the nameplate or the table?", "acceptedAnswer": {"@type": "Answer", "text": "From the table. Conductors and short-circuit protection use the full-load current in Tables 430.247 to 430.250. Only the overload protection uses the nameplate current. See 430.6(A)."}}, {"@type": "Question", "name": "What size breaker does a motor need?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the table full-load current by the percentage in the table in 430.52 for the type of device. For an inverse time breaker on a typical squirrel-cage motor that is 250%. If the result is not a standard rating, the next standard size up is allowed for a single motor branch circuit."}}, {"@type": "Question", "name": "Why can a motor breaker be larger than the wire ampacity?", "acceptedAnswer": {"@type": "Answer", "text": "Because the breaker only has to clear short circuits and ground faults, and it must let the motor start. Overload protection is provided separately by the overload device, sized from the nameplate current under 430.32."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PGM0D0LHZQ"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PGM0D0LHZQ');
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="/app/"]');if(!a)return;var p={place:a.closest('[data-cta]').dataset.cta,platform:'web'},l=a.closest('[data-plan]');if(l)p.plan=l.dataset.plan;gtag('event','cta_click',p);});
+</script>
+</head>
+<body data-cta="post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="/"><img src="/icon.svg" alt="" width="40" height="40">Journeyman Electrician Test</a>
+<nav class="site-nav" aria-label="Main" data-cta="header">
+<a href="/#states">States</a>
+<a href="/#price">Price</a>
+<a href="/blog/">Guides</a>
+<a class="nav-cta" href="/app/">Start free</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="hero ">
+<div class="wrap">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Guides</a></p>
+<h1>NEC motor calculations: conductors, overloads and breaker size</h1>
+<p class="lede">Published <time datetime="2026-12-22">December 22, 2026</time> by Journeyman Electrician Test</p>
+</div>
+</div>
+<div class="wrap content">
+<div class="split">
+<nav class="side-card toc" aria-labelledby="toc-h">
+<h2 id="toc-h">In this guide</h2>
+<ul><li><a href="#the-four-steps">The four steps</a></li><li><a href="#example-1-a-three-phase-motor">Example 1: a three-phase motor</a></li><li><a href="#example-2-a-single-phase-motor-with-no-service-factor-margin">Example 2: a single-phase motor with no service factor margin</a></li><li><a href="#example-3-a-feeder-for-three-motors">Example 3: a feeder for three motors</a></li><li><a href="#round-up-or-round-down">Round up or round down?</a></li><li><a href="#mistakes-that-cost-the-point">Mistakes that cost the point</a></li><li><a href="#how-many-motor-questions-to-expect">How many motor questions to expect</a></li><li><a href="#common-questions">Common questions</a></li><li><a href="#sources">Sources</a></li></ul>
+</nav>
+<article class="prose main">
+<p class="lede">Motor questions look hard because one motor needs four different numbers: a current, a conductor size, an overload size and a breaker or fuse size. Each comes from a different part of Article 430. Learn the order and every motor problem becomes the same problem.</p>
+
+<p>This guide gives the four steps, then works a three-phase motor, a single-phase motor and a feeder supplying three motors. The examples are ours. Section numbers follow the 2023 edition.</p>
+
+<h2 id="the-four-steps">The four steps</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Step</th><th scope="col">What you find</th><th scope="col">Current to use</th><th scope="col">Where to look</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Full-load current</td><td>Table value for the horsepower and voltage</td><td>Tables 430.247 to 430.250</td></tr>
+<tr><td>2</td><td>Branch-circuit conductors</td><td>Table current</td><td>430.22</td></tr>
+<tr><td>3</td><td>Overload protection</td><td>Nameplate current</td><td>430.32</td></tr>
+<tr><td>4</td><td>Short-circuit and ground-fault protection</td><td>Table current</td><td>430.52 and its table</td></tr>
+</tbody></table></div>
+
+<p>The most important line on this page is the third column. Conductors and the breaker or fuse are sized from the table current, not the nameplate. Overloads are sized from the nameplate. See 430.6(A). Exam writers give you both currents in the same question to see whether you know which goes where.</p>
+
+<h2 id="example-1-a-three-phase-motor">Example 1: a three-phase motor</h2>
+
+<p><strong>Problem.</strong> A 25-hp, 460-V, three-phase squirrel-cage motor has a nameplate current of 32 A and a service factor of 1.15. The full-load current from Table 430.250 is 34 A. Find (a) the minimum conductor ampacity, (b) the maximum overload setting, (c) the inverse time breaker size and (d) the dual-element time-delay fuse size.</p>
+
+<h3>Conductors</h3>
+
+<p>A single motor in continuous duty needs conductors with an ampacity of at least 125% of the table current. See 430.22.</p>
+
+<div class="calc">
+<p>34 A × 1.25 = 42.5 A</p>
+<p>Answer (a): 42.5 A minimum ampacity</p>
+</div>
+
+<p>You then choose the conductor from Table 310.16, in the column for the terminal temperature rating the question gives.</p>
+
+<h3>Overloads</h3>
+
+<p>A motor with a marked service factor of 1.15 or more may have overloads set at up to 125% of the nameplate current. See 430.32(A)(1).</p>
+
+<div class="calc">
+<p>32 A × 1.25 = 40 A</p>
+<p>Answer (b): 40 A maximum</p>
+</div>
+
+<h3>Breaker</h3>
+
+<p>For an inverse time breaker on this kind of motor, the table in 430.52 gives a maximum of 250% of the table current.</p>
+
+<div class="calc">
+<p>34 A × 2.5 = 85 A</p>
+<p>85 A is not a standard rating. Next standard size: 90 A</p>
+<p>Answer (c): 90 A</p>
+</div>
+
+<p>When the result is not a standard rating, 430.52(C)(1) allows the next higher standard size. Standard ratings are listed in 240.6(A).</p>
+
+<h3>Fuses</h3>
+
+<p>For dual-element time-delay fuses the same table gives 175%.</p>
+
+<div class="calc">
+<p>34 A × 1.75 = 59.5 A</p>
+<p>Next standard size: 60 A</p>
+<p>Answer (d): 60 A</p>
+</div>
+
+<p><strong>Watch for.</strong> Using the 32-A nameplate current for the conductors gives 40 A, and for the breaker gives 80 A. Both will be among the answer choices. Both are wrong.</p>
+
+<h2 id="example-2-a-single-phase-motor-with-no-service-factor-margin">Example 2: a single-phase motor with no service factor margin</h2>
+
+<p><strong>Problem.</strong> A 3-hp, 230-V, single-phase motor has a nameplate current of 16 A and a service factor of 1.0. No temperature rise is marked. The full-load current from Table 430.248 is 17 A. Find the minimum conductor ampacity, the maximum overload setting and the inverse time breaker size.</p>
+
+<div class="calc">
+<p>Conductors: 17 A × 1.25 = 21.25 A minimum ampacity</p>
+<p>Overloads: 16 A × 1.15 = 18.4 A maximum</p>
+<p>Breaker: 17 A × 2.5 = 42.5 A, next standard size 45 A</p>
+<p>Answers: 21.25 A, 18.4 A, 45 A</p>
+</div>
+
+<p><strong>Watch for.</strong> The overload percentage changed. Motors with a service factor of 1.15 or more, or a marked temperature rise of 40°C or less, get 125%. All other motors get 115%. See 430.32(A)(1). A service factor of 1.0 puts this motor in the 115% group.</p>
+
+<h2 id="example-3-a-feeder-for-three-motors">Example 3: a feeder for three motors</h2>
+
+<p><strong>Problem.</strong> One feeder supplies three 460-V, three-phase motors: the 25-hp motor from Example 1 (34 A, protected by a 90-A breaker), a 10-hp motor (14 A) and a 5-hp motor (7.6 A). Currents are from Table 430.250. Find (a) the minimum feeder conductor ampacity and (b) the maximum feeder breaker size.</p>
+
+<h3>Feeder conductors</h3>
+
+<p>Take 125% of the largest motor's current and add the full current of the rest. See 430.24.</p>
+
+<div class="calc">
+<p>34 A × 1.25 = 42.5 A</p>
+<p>42.5 + 14 + 7.6 = 64.1 A</p>
+<p>Answer (a): 64.1 A minimum ampacity</p>
+</div>
+
+<h3>Feeder breaker</h3>
+
+<p>Start with the largest branch-circuit protective device for any motor on the feeder, then add the full-load currents of the other motors. See 430.62(A).</p>
+
+<div class="calc">
+<p>90 A + 14 A + 7.6 A = 111.6 A</p>
+<p>Next standard size down: 110 A</p>
+<p>Answer (b): 110 A</p>
+</div>
+
+<p><strong>Watch for.</strong> This is the trap in feeder questions. For a single motor's branch circuit you may go up to the next standard size. For the feeder you may not exceed the calculated value, so you go down. 125 A is the wrong answer.</p>
+
+<h2 id="round-up-or-round-down">Round up or round down?</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Item</th><th scope="col">If the result is not a standard size</th></tr></thead>
+<tbody>
+<tr><td>Conductor ampacity</td><td>Pick a conductor with at least the calculated ampacity</td></tr>
+<tr><td>Overloads</td><td>The percentage is a maximum. Do not exceed it unless the question points you to 430.32(C)</td></tr>
+<tr><td>Branch-circuit breaker or fuse</td><td>Next standard size up is allowed</td></tr>
+<tr><td>Feeder breaker or fuse</td><td>Next standard size down</td></tr>
+</tbody></table></div>
+
+<h2 id="mistakes-that-cost-the-point">Mistakes that cost the point</h2>
+
+<ol>
+<li><strong>Nameplate current where the table current belongs,</strong> or the other way round.</li>
+<li><strong>Wrong table.</strong> Single-phase motors are in Table 430.248 and three-phase in Table 430.250. Read across to the right voltage column.</li>
+<li><strong>Wrong device row.</strong> The percentages differ for nontime-delay fuses, dual-element fuses, instantaneous trip breakers and inverse time breakers. Find the device named in the question.</li>
+<li><strong>Sizing the conductors to the breaker.</strong> A 90-A breaker on conductors sized for 42.5 A looks wrong if you learned that the breaker protects the wire. For motors the breaker handles short circuits and the overloads handle overload. That is why Article 430 allows it.</li>
+<li><strong>Using exceptions the question did not ask for.</strong> The Texas bulletin tells candidates not to apply code exceptions unless the question directs them to.</li>
+</ol>
+
+<h2 id="how-many-motor-questions-to-expect">How many motor questions to expect</h2>
+
+<p><a href="/texas/">Texas</a> lists motors and generators with 5 questions in the knowledge portion and 2 in the calculations portion. <a href="/colorado/">Colorado</a> has 6 of 90 on motors, <a href="/utah/">Utah</a> 6 of 100 on motors and controllers, and <a href="/virginia/">Virginia</a> 5 of 70 on motors and controls.</p>
+
+<p>That is enough questions to matter and few enough rules to master. The <a href="/app/">free practice test</a> has motor circuit problems that change the horsepower, voltage and device type each time, and it shows the four steps with the citation after every answer. To get faster at finding the tables, see <a href="/blog/nec-practice-test-code-lookup-strategy/">how to find code answers fast</a>. For related work, see <a href="/blog/transformer-calculations/">transformer calculations</a>.</p>
+
+<h2 id="common-questions">Common questions</h2>
+
+<h3>Do you size motor conductors from the nameplate or the table?</h3>
+<p>From the table. Conductors and short-circuit protection use the full-load current in Tables 430.247 to 430.250. Only the overload protection uses the nameplate current. See 430.6(A).</p>
+
+<h3>What size breaker does a motor need?</h3>
+<p>Multiply the table full-load current by the percentage in the table in 430.52 for the type of device. For an inverse time breaker on a typical squirrel-cage motor that is 250%. If the result is not a standard rating, the next standard size up is allowed for a single motor branch circuit.</p>
+
+<h3>Why can a motor breaker be larger than the wire ampacity?</h3>
+<p>Because the breaker only has to clear short circuits and ground faults, and it must let the motor start. Overload protection is provided separately by the overload device, sized from the nameplate current under 430.32.</p>
+
+<h2 id="sources">Sources</h2>
+<ul class="sources">
+<li>Question counts for Texas: <a href="https://test-takers.psiexams.com/api/content/bulletin/5879" rel="noopener">PSI Candidate Information Bulletin, TDLR electrician examinations</a></li>
+<li>Question counts for Colorado: <a href="https://test-takers.psiexams.com/api/content/bulletin/3400" rel="noopener">PSI Candidate Information Bulletin, Colorado State Electrical Board</a></li>
+<li>Question counts for Utah: <a href="https://provexam.com/CIBs/Utah/UtahElectrical" rel="noopener">Prov Candidate Information Bulletin, Utah electrical</a></li>
+<li>Question counts for Virginia: <a href="https://test-takers.psiexams.com/api/content/bulletin/488" rel="noopener">PSI Candidate Information Bulletin, Virginia Board for Contractors tradesman examinations</a></li>
+</ul>
+<p class="muted small">Worked examples are original. Every value needed is stated in the problem. Code references are by section and table number only, from the 2023 edition. Check them in the edition your state tests.</p>
+
+</article>
+<aside class="side">
+<div class="side-card dark">
+<h2>Ready to practice?</h2>
+<p>20 questions a day, free. No card.</p>
+<a class="btn primary small" href="/app/">Start free</a>
+</div>
+<div class="side-card">
+<h2 id="more">More guides</h2>
+<ul class="links"><li><a href="/blog/residential-load-calculation/">Residential load calculation: the standard method, worked step by step</a></li><li><a href="/blog/ohms-law-practice-problems/">Ohm&#x27;s law practice problems with answers: 12 exam-style questions</a></li><li><a href="/blog/transformer-calculations/">Transformer calculations: current, turns ratio, kVA size and protection</a></li><li><a href="/blog/electrical-formulas-journeyman-exam/">Electrical formulas for the journeyman electrician exam</a></li><li><a href="/blog/whats-on-the-journeyman-electrician-exam/">What&#x27;s on the journeyman electrician exam? 6 states compared</a></li><li><a href="/blog/how-to-get-a-journeyman-electrician-license/">How to get a journeyman electrician license, step by step</a></li></ul>
+</div>
+</aside>
+</div>
+
+</div>
+<section class="band" aria-labelledby="band-h">
+<div class="wrap">
+<div><h2 id="band-h">Try 20 questions right now. It's free.</h2><p>No card. Works on your phone and computer.</p></div>
+<a class="btn primary" href="/app/">Start free</a>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav aria-label="Footer">
+<div><h2>Practice</h2><ul><li><a href="/app/">Free practice test</a></li><li><a href="/">Home</a></li><li><a href="/#price">Price</a></li><li><a href="/blog/">Guides</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+<div><h2>State exams</h2><ul><li><a href="/texas/">Texas</a></li><li><a href="/california/">California</a></li><li><a href="/virginia/">Virginia</a></li><li><a href="/michigan/">Michigan</a></li><li><a href="/colorado/">Colorado</a></li><li><a href="/utah/">Utah</a></li></ul></div>
+<div><h2>Guides</h2><ul><li><a href="/blog/whats-on-the-journeyman-electrician-exam/">What&#x27;s on the journeyman electrician exam? 6 states compared</a></li><li><a href="/blog/how-to-get-a-journeyman-electrician-license/">How to get a journeyman electrician license, step by step</a></li><li><a href="/blog/how-to-study-for-the-journeyman-electrician-test/">How to study for the journeyman electrician test in 8 weeks</a></li><li><a href="/blog/nec-practice-test-code-lookup-strategy/">NEC practice test strategy: find code answers fast</a></li><li><a href="/blog/journeyman-electrician-exam-calculations/">Journeyman electrician exam calculations: 6 worked examples</a></li><li><a href="/blog/psi-electrician-exam-day/">PSI electrician exam day: what to bring and how to pace it</a></li><li><a href="/blog/">All guides</a></li></ul></div>
+</nav>
+<p>NEC® and National Electrical Code® are registered trademarks of the National Fire Protection Association, Inc. (NFPA®). This app is not affiliated with, endorsed by, or sponsored by NFPA.</p>
+<p>Journeyman Electrician Test is an independent study tool. It is not affiliated with, endorsed by, or sponsored by any state licensing board or exam vendor, including PSI, Pearson VUE, Prov and CPS HR Consulting. Practice questions are original and are not taken from any real exam.</p>
+<p>Exam details change. Confirm every requirement with your state board and the current candidate bulletin before you apply or schedule. Nothing on this site is legal or licensing advice.</p>
+</div>
+</footer>
+</body>
+</html>

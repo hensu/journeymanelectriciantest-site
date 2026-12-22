@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Residential load calculation: the standard method, worked step by step</title>
+<meta name="description" content="A residential load calculation worked line by line with the standard method: lighting, small-appliance and laundry circuits, appliances, dryer, range and heat.">
+<link rel="canonical" href="https://journeymanelectriciantest.com/blog/residential-load-calculation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Journeyman Electrician Test">
+<meta property="og:title" content="Residential load calculation: the standard method, worked step by step">
+<meta property="og:description" content="A residential load calculation worked line by line with the standard method: lighting, small-appliance and laundry circuits, appliances, dryer, range and heat.">
+<meta property="og:url" content="https://journeymanelectriciantest.com/blog/residential-load-calculation/">
+<meta name="theme-color" content="#14130F">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Residential load calculation: the standard method, worked step by step", "description": "A residential load calculation worked line by line with the standard method: lighting, small-appliance and laundry circuits, appliances, dryer, range and heat.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "en", "mainEntityOfPage": "https://journeymanelectriciantest.com/blog/residential-load-calculation/", "author": {"@type": "Organization", "name": "Journeyman Electrician Test", "url": "https://journeymanelectriciantest.com/"}, "publisher": {"@type": "Organization", "name": "Journeyman Electrician Test", "url": "https://journeymanelectriciantest.com/", "logo": {"@type": "ImageObject", "url": "https://journeymanelectriciantest.com/icon.svg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate the electrical load for a house?", "acceptedAnswer": {"@type": "Answer", "text": "With the standard method: 3 VA per square foot for lighting, 1,500 VA for each small-appliance and laundry circuit, a demand factor on that subtotal, then appliances, dryer, range, the larger of heating or air conditioning, and 25% of the largest motor. Add them and divide by 240 V. The rules are in Article 220 in the 2023 edition."}}, {"@type": "Question", "name": "What is the difference between the standard and optional method?", "acceptedAnswer": {"@type": "Answer", "text": "The standard method applies a separate demand factor to each kind of load. The optional method in 220.82 applies one set of percentages to most of the load and is shorter. On an exam, use the standard method unless the question tells you to use the optional one."}}, {"@type": "Question", "name": "Do you add both heating and air conditioning?", "acceptedAnswer": {"@type": "Answer", "text": "No. They are not used at the same time, so only the larger of the two is included. See 220.60."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PGM0D0LHZQ"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PGM0D0LHZQ');
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="/app/"]');if(!a)return;var p={place:a.closest('[data-cta]').dataset.cta,platform:'web'},l=a.closest('[data-plan]');if(l)p.plan=l.dataset.plan;gtag('event','cta_click',p);});
+</script>
+</head>
+<body data-cta="post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="/"><img src="/icon.svg" alt="" width="40" height="40">Journeyman Electrician Test</a>
+<nav class="site-nav" aria-label="Main" data-cta="header">
+<a href="/#states">States</a>
+<a href="/#price">Price</a>
+<a href="/blog/">Guides</a>
+<a class="nav-cta" href="/app/">Start free</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="hero ">
+<div class="wrap">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Guides</a></p>
+<h1>Residential load calculation: the standard method, worked step by step</h1>
+<p class="lede">Published <time datetime="2026-12-22">December 22, 2026</time> by Journeyman Electrician Test</p>
+</div>
+</div>
+<div class="wrap content">
+<div class="split">
+<nav class="side-card toc" aria-labelledby="toc-h">
+<h2 id="toc-h">In this guide</h2>
+<ul><li><a href="#standard-method-or-optional-method">Standard method or optional method?</a></li><li><a href="#the-order-of-work">The order of work</a></li><li><a href="#the-house">The house</a></li><li><a href="#steps-1-to-3-lighting-and-appliance-circuits">Steps 1 to 3: lighting and appliance circuits</a></li><li><a href="#step-4-fastened-in-place-appliances">Step 4: fastened-in-place appliances</a></li><li><a href="#step-5-dryer">Step 5: dryer</a></li><li><a href="#step-6-range">Step 6: range</a></li><li><a href="#step-7-heat-or-air-conditioning">Step 7: heat or air conditioning</a></li><li><a href="#step-8-largest-motor">Step 8: largest motor</a></li><li><a href="#step-9-total-and-service-size">Step 9: total and service size</a></li><li><a href="#a-related-question-how-many-lighting-circuits">A related question: how many lighting circuits?</a></li><li><a href="#mistakes-that-cost-the-point">Mistakes that cost the point</a></li><li><a href="#where-this-shows-up-on-the-exam">Where this shows up on the exam</a></li><li><a href="#common-questions">Common questions</a></li><li><a href="#sources">Sources</a></li></ul>
+</nav>
+<article class="prose main">
+<p class="lede">A residential load calculation is a list. You add up the loads in a fixed order, apply a demand factor at each stage, and divide by the voltage to get the service size. Miss a line or apply a factor in the wrong place and the answer is off.</p>
+
+<p>This guide works one house from start to finish with the standard method. The house is made up. Section numbers follow the 2023 edition. Earlier editions number some of these sections differently, and the 2026 edition moved load calculations from Article 220 to Article 120, so use the contents page of the book your state tests.</p>
+
+<h2 id="standard-method-or-optional-method">Standard method or optional method?</h2>
+
+<p>There are two ways to calculate a dwelling service. The standard method is in Parts II and III of Article 220. The optional method is in 220.82 and is shorter. Use the standard method unless the question says otherwise. The Texas bulletin, for one, tells candidates not to use optional calculation methods unless the question directs them to.</p>
+
+<h2 id="the-order-of-work">The order of work</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Step</th><th scope="col">Load</th><th scope="col">Where to look</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>General lighting, by floor area</td><td>220.41</td></tr>
+<tr><td>2</td><td>Small-appliance and laundry circuits</td><td>220.52</td></tr>
+<tr><td>3</td><td>Demand factor on steps 1 and 2</td><td>Table 220.45</td></tr>
+<tr><td>4</td><td>Fastened-in-place appliances</td><td>220.53</td></tr>
+<tr><td>5</td><td>Clothes dryer</td><td>220.54</td></tr>
+<tr><td>6</td><td>Range and cooking equipment</td><td>Table 220.55 and its notes</td></tr>
+<tr><td>7</td><td>Heating or air conditioning, the larger one</td><td>220.51 and 220.60</td></tr>
+<tr><td>8</td><td>Largest motor, 25%</td><td>220.50</td></tr>
+<tr><td>9</td><td>Total, then divide by the voltage</td><td>240.6(A) for the standard size</td></tr>
+</tbody></table></div>
+
+<h2 id="the-house">The house</h2>
+
+<p>A single-family house with a 120/240-V single-phase service has:</p>
+
+<ul>
+<li>2,000 sq ft of floor area, measured as the code requires</li>
+<li>Two small-appliance circuits and one laundry circuit</li>
+<li>Water heater, 4,500 VA</li>
+<li>Dishwasher, 1,200 VA</li>
+<li>Disposal, 900 VA</li>
+<li>Built-in microwave, 1,500 VA</li>
+<li>Clothes dryer, 5 kW</li>
+<li>Range, 12 kW</li>
+<li>Electric heat, 10 kW</li>
+<li>Air conditioning, 5,400 VA</li>
+</ul>
+
+<p>Find the minimum service size.</p>
+
+<h2 id="steps-1-to-3-lighting-and-appliance-circuits">Steps 1 to 3: lighting and appliance circuits</h2>
+
+<p>General lighting for a dwelling is 3 VA for each square foot. See 220.41. Each small-appliance circuit and the laundry circuit is counted at 1,500 VA. See 220.52.</p>
+
+<div class="calc">
+<p>Lighting: 2,000 sq ft × 3 VA = 6,000 VA</p>
+<p>Small-appliance: 2 × 1,500 VA = 3,000 VA</p>
+<p>Laundry: 1 × 1,500 VA = 1,500 VA</p>
+<p>Subtotal: 10,500 VA</p>
+</div>
+
+<p>Now apply the demand factor from Table 220.45. For a load of this size, the first 3,000 VA is taken at 100% and the rest at 35%.</p>
+
+<div class="calc">
+<p>First 3,000 VA at 100% = 3,000 VA</p>
+<p>Remaining 7,500 VA at 35% = 2,625 VA</p>
+<p>Net: 5,625 VA</p>
+</div>
+
+<p><strong>Watch for.</strong> The 35% applies only to the part above 3,000 VA. Taking 35% of the whole 10,500 VA gives 3,675 VA, which is a common wrong answer.</p>
+
+<h2 id="step-4-fastened-in-place-appliances">Step 4: fastened-in-place appliances</h2>
+
+<p>When a dwelling has four or more appliances fastened in place, their total may be taken at 75%. Ranges, dryers, space heating and air conditioning are not part of this group. See 220.53.</p>
+
+<div class="calc">
+<p>4,500 + 1,200 + 900 + 1,500 = 8,100 VA</p>
+<p>8,100 × 0.75 = 6,075 VA</p>
+</div>
+
+<p><strong>Watch for.</strong> Count the appliances first. With three, there is no reduction and the load stays at 100%.</p>
+
+<h2 id="step-5-dryer">Step 5: dryer</h2>
+
+<p>A household dryer is counted at 5,000 VA or its nameplate rating, whichever is larger. See 220.54.</p>
+
+<div class="calc">
+<p>Dryer: 5,000 VA</p>
+</div>
+
+<h2 id="step-6-range">Step 6: range</h2>
+
+<p>For one household range rated 12 kW or less, Table 220.55 gives a demand load of 8 kW.</p>
+
+<div class="calc">
+<p>Range: 8,000 VA</p>
+</div>
+
+<p><strong>Watch for.</strong> The table has several columns and a set of notes. A range rated over 12 kW, or several smaller cooking units, sends you to the notes. Most missed range questions are missed in the notes, so read them before exam day.</p>
+
+<h2 id="step-7-heat-or-air-conditioning">Step 7: heat or air conditioning</h2>
+
+<p>Heating and cooling do not run at the same time, so you use the larger of the two and leave out the other. See 220.60. Fixed electric space heating is taken at 100%. See 220.51.</p>
+
+<div class="calc">
+<p>Heat 10,000 VA is larger than air conditioning 5,400 VA</p>
+<p>Use: 10,000 VA</p>
+</div>
+
+<h2 id="step-8-largest-motor">Step 8: largest motor</h2>
+
+<p>Add 25% of the largest motor load. See 220.50. With the air conditioning left out, the largest motor in this house is the disposal.</p>
+
+<div class="calc">
+<p>900 VA × 0.25 = 225 VA</p>
+</div>
+
+<p>This step is easy to skip. It is small, but it can move the total across the line between two answer choices.</p>
+
+<h2 id="step-9-total-and-service-size">Step 9: total and service size</h2>
+
+<div class="calc">
+<p>Lighting and appliance circuits: 5,625 VA</p>
+<p>Fastened-in-place appliances: 6,075 VA</p>
+<p>Dryer: 5,000 VA</p>
+<p>Range: 8,000 VA</p>
+<p>Heat: 10,000 VA</p>
+<p>Largest motor: 225 VA</p>
+<p>Total: 34,925 VA</p>
+<p>34,925 VA / 240 V = 145.5 A</p>
+<p>Answer: 145.5 A calculated. Next standard size: 150 A</p>
+</div>
+
+<p>Divide by 240 V, not 120 V. The service is 120/240-V single-phase and the load is carried across the two ungrounded conductors.</p>
+
+<h2 id="a-related-question-how-many-lighting-circuits">A related question: how many lighting circuits?</h2>
+
+<p><strong>Problem.</strong> How many 15-A, 120-V circuits does the general lighting load of this house need?</p>
+
+<div class="calc">
+<p>6,000 VA / 120 V = 50 A</p>
+<p>50 A / 15 A per circuit = 3.33</p>
+<p>Answer: 4 circuits</p>
+</div>
+
+<p>Round up. Three circuits cannot carry 50 A. See 210.11(A). Note that this uses the full 6,000 VA, before any demand factor.</p>
+
+<h2 id="mistakes-that-cost-the-point">Mistakes that cost the point</h2>
+
+<ol>
+<li><strong>Applying the lighting demand factor to everything.</strong> It covers general lighting, small-appliance and laundry loads only.</li>
+<li><strong>Adding both heat and air conditioning.</strong> Use the larger.</li>
+<li><strong>Taking 75% on fewer than four appliances.</strong></li>
+<li><strong>Putting the range or dryer in the 75% group.</strong> They have their own rules.</li>
+<li><strong>Counting garage or open porch area.</strong> Floor area has a definition. See 220.5(C).</li>
+<li><strong>Mixing methods.</strong> Do not borrow a percentage from the optional method in the middle of a standard calculation.</li>
+</ol>
+
+<h2 id="where-this-shows-up-on-the-exam">Where this shows up on the exam</h2>
+
+<p><a href="/texas/">Texas</a> has a 26-question calculations portion, and its outline puts 4 of those on services, 3 on feeders and 4 on branch circuits. <a href="/california/">California</a> puts 22% of its exam under determining electrical system requirements, which is where load work belongs. <a href="/michigan/">Michigan</a> names load calculations as a topic without publishing a count.</p>
+
+<p>The <a href="/app/">free practice test</a> generates dwelling load problems with a different house each time and shows each line of the calculation after you answer. A full calculation takes several minutes even when you know it, so practice it against the clock. For the shorter calculation types, see <a href="/blog/journeyman-electrician-exam-calculations/">six worked exam calculations</a>, and fit it all into the <a href="/blog/how-to-study-for-the-journeyman-electrician-test/">8-week study plan</a>.</p>
+
+<h2 id="common-questions">Common questions</h2>
+
+<h3>How do you calculate the electrical load for a house?</h3>
+<p>With the standard method: 3 VA per square foot for lighting, 1,500 VA for each small-appliance and laundry circuit, a demand factor on that subtotal, then appliances, dryer, range, the larger of heating or air conditioning, and 25% of the largest motor. Add them and divide by 240 V. The rules are in Article 220 in the 2023 edition.</p>
+
+<h3>What is the difference between the standard and optional method?</h3>
+<p>The standard method applies a separate demand factor to each kind of load. The optional method in 220.82 applies one set of percentages to most of the load and is shorter. On an exam, use the standard method unless the question tells you to use the optional one.</p>
+
+<h3>Do you add both heating and air conditioning?</h3>
+<p>No. They are not used at the same time, so only the larger of the two is included. See 220.60.</p>
+
+<h2 id="sources">Sources</h2>
+<ul class="sources">
+<li>Question counts for Texas: <a href="https://test-takers.psiexams.com/api/content/bulletin/5879" rel="noopener">PSI Candidate Information Bulletin, TDLR electrician examinations</a></li>
+<li>Content areas for California: <a href="https://dir.ca.gov/dlse/ECU/DIR-ECU_Candidate-Information-Bulletin.pdf" rel="noopener">California DIR Electrician Certification Unit Candidate Information Bulletin</a></li>
+<li>Michigan exam topics: <a href="https://test-takers.psiexams.com/api/content/bulletin/4375" rel="noopener">PSI Candidate Information Bulletin, Michigan electrical examinations</a></li>
+</ul>
+<p class="muted small">The worked example is original and the house is made up. Code references are by section and table number only, from the 2023 edition. Check them in the edition your state tests.</p>
+
+</article>
+<aside class="side">
+<div class="side-card dark">
+<h2>Ready to practice?</h2>
+<p>20 questions a day, free. No card.</p>
+<a class="btn primary small" href="/app/">Start free</a>
+</div>
+<div class="side-card">
+<h2 id="more">More guides</h2>
+<ul class="links"><li><a href="/blog/ohms-law-practice-problems/">Ohm&#x27;s law practice problems with answers: 12 exam-style questions</a></li><li><a href="/blog/transformer-calculations/">Transformer calculations: current, turns ratio, kVA size and protection</a></li><li><a href="/blog/electrical-formulas-journeyman-exam/">Electrical formulas for the journeyman electrician exam</a></li><li><a href="/blog/whats-on-the-journeyman-electrician-exam/">What&#x27;s on the journeyman electrician exam? 6 states compared</a></li><li><a href="/blog/how-to-get-a-journeyman-electrician-license/">How to get a journeyman electrician license, step by step</a></li><li><a href="/blog/how-to-study-for-the-journeyman-electrician-test/">How to study for the journeyman electrician test in 8 weeks</a></li></ul>
+</div>
+</aside>
+</div>
+
+</div>
+<section class="band" aria-labelledby="band-h">
+<div class="wrap">
+<div><h2 id="band-h">Try 20 questions right now. It's free.</h2><p>No card. Works on your phone and computer.</p></div>
+<a class="btn primary" href="/app/">Start free</a>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav aria-label="Footer">
+<div><h2>Practice</h2><ul><li><a href="/app/">Free practice test</a></li><li><a href="/">Home</a></li><li><a href="/#price">Price</a></li><li><a href="/blog/">Guides</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+<div><h2>State exams</h2><ul><li><a href="/texas/">Texas</a></li><li><a href="/california/">California</a></li><li><a href="/virginia/">Virginia</a></li><li><a href="/michigan/">Michigan</a></li><li><a href="/colorado/">Colorado</a></li><li><a href="/utah/">Utah</a></li></ul></div>
+<div><h2>Guides</h2><ul><li><a href="/blog/whats-on-the-journeyman-electrician-exam/">What&#x27;s on the journeyman electrician exam? 6 states compared</a></li><li><a href="/blog/how-to-get-a-journeyman-electrician-license/">How to get a journeyman electrician license, step by step</a></li><li><a href="/blog/how-to-study-for-the-journeyman-electrician-test/">How to study for the journeyman electrician test in 8 weeks</a></li><li><a href="/blog/nec-practice-test-code-lookup-strategy/">NEC practice test strategy: find code answers fast</a></li><li><a href="/blog/journeyman-electrician-exam-calculations/">Journeyman electrician exam calculations: 6 worked examples</a></li><li><a href="/blog/psi-electrician-exam-day/">PSI electrician exam day: what to bring and how to pace it</a></li><li><a href="/blog/">All guides</a></li></ul></div>
+</nav>
+<p>NEC® and National Electrical Code® are registered trademarks of the National Fire Protection Association, Inc. (NFPA®). This app is not affiliated with, endorsed by, or sponsored by NFPA.</p>
+<p>Journeyman Electrician Test is an independent study tool. It is not affiliated with, endorsed by, or sponsored by any state licensing board or exam vendor, including PSI, Pearson VUE, Prov and CPS HR Consulting. Practice questions are original and are not taken from any real exam.</p>
+<p>Exam details change. Confirm every requirement with your state board and the current candidate bulletin before you apply or schedule. Nothing on this site is legal or licensing advice.</p>
+</div>
+</footer>
+</body>
+</html>

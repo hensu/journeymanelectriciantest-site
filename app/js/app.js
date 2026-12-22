@@ -17,7 +17,7 @@ const tabs = document.getElementById("tabs");
 const ROUTES = [
   [/^\/signin$/, signin, null, "signin"],
   [/^\/reset$/, reset, null, "reset"],
-  [/^\/upgrade(?:\/(\w+))?$/, upgrade, null, "upgrade"],
+  [/^\/upgrade(?:\/(\w+))?$/, upgrade, "settings", "upgrade"],
   [/^\/$/, home, "home", "study"],
   [/^\/onboarding(?:\/([A-Z]{2}))?$/, onboarding, null, "onboarding"],
   [/^\/practice$/, practiceHub, "home", "practice"],
@@ -48,17 +48,21 @@ const TABS = [["home", "#/", "Study"], ["mock", "#/mock", "Mock exams"], ["progr
 
 // One nav element: a bottom tab bar on phones (the last tab is Account); on wide screens a top bar with the
 // logo and tabs on the left and the state pill and account menu on the right.
-function accountMenu() {
+function accountMenu(active) {
   const email = (ctx.auth.user && ctx.auth.user.email) || "";
-  const info = ctx.access.info;
+  const initial = (email[0] || "?").toUpperCase();
+  const paid = ctx.access.paid; const sells = ctx.access.enforced;
   return h("details", { class: "acct" },
-    h("summary", { "aria-label": `Account${email ? `, signed in as ${email}` : ""}` },
-      h("span", { class: "avatar", "aria-hidden": "true" }, (email[0] || "?").toUpperCase()), h("span", { class: "who" }, email || "Account")),
+    h("summary", { class: active === "settings" ? "on" : null, "aria-label": `Account${email ? `, signed in as ${email}` : ""}` },
+      h("span", { class: "avatar", "aria-hidden": "true" }, initial), h("span", { class: "who" }, email || "Account")),
     h("div", { class: "acct-menu" },
-      h("p", { class: "small muted" }, "Signed in as"), h("p", { class: "strong who" }, email || "your account"),
-      ctx.access.enforced ? h("p", { class: "small" }, planLabel(info), " · ", h("a", { class: "strong", href: "#/upgrade/settings" }, ctx.access.paid ? "Plans" : "Upgrade")) : null,
-      h("a", { class: "row link", href: "#/settings" }, "Account and settings"),
-      h("button", { class: "btn", type: "button", onclick: async () => { await ctx.auth.signOut(); ctx.go("#/signin"); } }, "Sign out")));
+      h("div", { class: "acct-head" }, h("span", { class: "avatar", "aria-hidden": "true" }, initial),
+        h("div", { class: "grow" }, h("b", { class: "who" }, email || "Signed in"), sells ? h("span", { class: "small muted" }, planLabel(ctx.access.info)) : null)),
+      sells && !paid ? h("a", { class: "btn primary block", href: "#/upgrade/settings" }, "Upgrade") : null,
+      h("div", { class: "acct-links" },
+        h("a", { href: "#/settings" }, "Account and settings"),
+        sells && paid ? h("a", { href: "#/upgrade/settings" }, "Plans") : null,
+        h("button", { type: "button", onclick: async () => { await ctx.auth.signOut(); ctx.go("#/signin"); } }, "Sign out"))));
 }
 function renderTabs(active) {
   document.body.classList.toggle("no-tabs", !active);
@@ -69,7 +73,7 @@ function renderTabs(active) {
     h("ul", null, TABS.map(([id, href, label]) =>
       h("li", { class: id === "settings" ? "tab-account" : null }, h("a", { href, "aria-current": id === active ? "page" : null }, icon(ICONS[id], ""), label)))),
     cfg ? h("a", { class: "statepill", href: "#/onboarding", "aria-label": `${cfg.state_name}, ${cfg.nec_edition} code. Change state` }, `${cfg.state_name} · ${cfg.nec_edition} code`) : null,
-    ctx.auth.signedIn ? accountMenu() : null));
+    ctx.auth.signedIn ? accountMenu(active) : null));
 }
 document.addEventListener("click", (e) => { const d = document.querySelector(".acct[open]"); if (d && !d.contains(e.target)) d.open = false; });
 

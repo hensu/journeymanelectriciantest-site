@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box fill calculation: how to count it, with 3 worked examples</title>
+<meta name="description" content="How to do a box fill calculation by hand: what counts, what does not, and three worked examples with mixed wire sizes, devices, clamps and grounds. See 314.16.">
+<link rel="canonical" href="https://journeymanelectriciantest.com/blog/box-fill-calculation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Journeyman Electrician Test">
+<meta property="og:title" content="Box fill calculation: how to count it, with 3 worked examples">
+<meta property="og:description" content="How to do a box fill calculation by hand: what counts, what does not, and three worked examples with mixed wire sizes, devices, clamps and grounds. See 314.16.">
+<meta property="og:url" content="https://journeymanelectriciantest.com/blog/box-fill-calculation/">
+<meta name="theme-color" content="#14130F">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Box fill calculation: how to count it, with 3 worked examples", "description": "How to do a box fill calculation by hand: what counts, what does not, and three worked examples with mixed wire sizes, devices, clamps and grounds. See 314.16.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "en", "mainEntityOfPage": "https://journeymanelectriciantest.com/blog/box-fill-calculation/", "author": {"@type": "Organization", "name": "Journeyman Electrician Test", "url": "https://journeymanelectriciantest.com/"}, "publisher": {"@type": "Organization", "name": "Journeyman Electrician Test", "url": "https://journeymanelectriciantest.com/", "logo": {"@type": "ImageObject", "url": "https://journeymanelectriciantest.com/icon.svg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate box fill?", "acceptedAnswer": {"@type": "Answer", "text": "Count one volume allowance for each conductor, one for all internal clamps, two for each device yoke and one for up to four equipment grounding conductors. Multiply each count by the cubic inch allowance for the wire size and add them up. The total must not exceed the box volume. See 314.16(B)."}}, {"@type": "Question", "name": "Do ground wires count in box fill?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but not one each. Up to four equipment grounding conductors count as a single allowance, based on the largest grounding conductor in the box. The 2020 and later editions add a quarter allowance for each one over four."}}, {"@type": "Question", "name": "Do wire nuts and pigtails count in box fill?", "acceptedAnswer": {"@type": "Answer", "text": "No. Wire connectors are not counted, and a conductor that starts and ends inside the box, such as a pigtail, is not counted either."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PGM0D0LHZQ"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PGM0D0LHZQ');
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="/app/"]');if(!a)return;var p={place:a.closest('[data-cta]').dataset.cta,platform:'web'},l=a.closest('[data-plan]');if(l)p.plan=l.dataset.plan;gtag('event','cta_click',p);});
+</script>
+</head>
+<body data-cta="post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="/"><img src="/icon.svg" alt="" width="40" height="40">Journeyman Electrician Test</a>
+<nav class="site-nav" aria-label="Main" data-cta="header">
+<a href="/#states">States</a>
+<a href="/#price">Price</a>
+<a href="/blog/">Guides</a>
+<a class="nav-cta" href="/app/">Start free</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="hero ">
+<div class="wrap">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Guides</a></p>
+<h1>Box fill calculation: how to count it, with 3 worked examples</h1>
+<p class="lede">Published <time datetime="2026-12-22">December 22, 2026</time> by Journeyman Electrician Test</p>
+</div>
+</div>
+<div class="wrap content">
+<div class="split">
+<nav class="side-card toc" aria-labelledby="toc-h">
+<h2 id="toc-h">In this guide</h2>
+<ul><li><a href="#the-method-in-four-steps">The method in four steps</a></li><li><a href="#what-counts-and-what-does-not">What counts and what does not</a></li><li><a href="#example-1-a-receptacle-in-a-device-box">Example 1: a receptacle in a device box</a></li><li><a href="#example-2-two-wire-sizes-in-a-junction-box">Example 2: two wire sizes in a junction box</a></li><li><a href="#example-3-how-many-conductors-fit">Example 3: how many conductors fit</a></li><li><a href="#mistakes-that-cost-the-point">Mistakes that cost the point</a></li><li><a href="#where-it-lives-in-the-book">Where it lives in the book</a></li><li><a href="#box-fill-on-the-exam">Box fill on the exam</a></li><li><a href="#common-questions">Common questions</a></li><li><a href="#sources">Sources</a></li></ul>
+</nav>
+<article class="prose main">
+<p class="lede">A box fill calculation is counting. You count what is in the box, convert the count to cubic inches, and compare it with the volume of the box. The arithmetic is easy. The points are lost on what to count and what to leave out.</p>
+
+<p>This guide covers the counting rules, then works three problems. The rules are in 314.16, and we cite them by number. The examples are ours.</p>
+
+<h2 id="the-method-in-four-steps">The method in four steps</h2>
+
+<ol>
+<li><strong>Count the volume allowances.</strong> Each item in the box is worth a set number of allowances. See 314.16(B).</li>
+<li><strong>Find the cubic inches per allowance</strong> for each wire size in Table 314.16(B)(1).</li>
+<li><strong>Multiply and add</strong> to get the volume required.</li>
+<li><strong>Compare with the box volume.</strong> For standard metal boxes it comes from Table 314.16(A). Other boxes are marked with their volume.</li>
+</ol>
+
+<h2 id="what-counts-and-what-does-not">What counts and what does not</h2>
+
+<div class="table-wrap"><table>
+<caption>Our summary of how exam problems apply 314.16(B). Read the section itself in your edition.</caption>
+<thead><tr><th scope="col">Item in the box</th><th scope="col">Allowances</th><th scope="col">Based on</th></tr></thead>
+<tbody>
+<tr><td>Conductor that starts outside the box and ends or is spliced inside</td><td>1 each</td><td>Its own size</td></tr>
+<tr><td>Conductor that passes straight through without a splice</td><td>1 each</td><td>Its own size</td></tr>
+<tr><td>Internal cable clamps, one or more</td><td>1 in total</td><td>Largest conductor in the box</td></tr>
+<tr><td>Fixture stud or hickey</td><td>1 for each type</td><td>Largest conductor in the box</td></tr>
+<tr><td>Switch or receptacle, per yoke</td><td>2 each</td><td>Largest conductor connected to that device</td></tr>
+<tr><td>Equipment grounding conductors, up to four</td><td>1 in total</td><td>Largest grounding conductor in the box</td></tr>
+<tr><td>Pigtails and jumpers that never leave the box</td><td>0</td><td></td></tr>
+<tr><td>Wire connectors and locknuts</td><td>0</td><td></td></tr>
+</tbody></table></div>
+
+<p>Two details catch people. A long unbroken loop of conductor left in the box can count twice. And in the 2020 and later editions, a box with more than four equipment grounding conductors needs an extra quarter allowance for each one over four. Both are in 314.16(B), so read it once in the edition your state tests.</p>
+
+<h2 id="example-1-a-receptacle-in-a-device-box">Example 1: a receptacle in a device box</h2>
+
+<p><strong>Problem.</strong> A metal device box has a volume of 18.0 cu in. Two cables enter it, each with two insulated 12 AWG conductors and one equipment grounding conductor. The box has internal cable clamps and holds one duplex receptacle. The allowance for a 12 AWG conductor is 2.25 cu in. Is the box large enough?</p>
+
+<div class="calc">
+<p>Insulated conductors: 4</p>
+<p>Equipment grounding conductors (2, counted once): 1</p>
+<p>Internal clamps: 1</p>
+<p>Receptacle, one yoke: 2</p>
+<p>Total: 8 allowances</p>
+<p>8 × 2.25 = 18.0 cu in required</p>
+<p>Answer: yes. 18.0 cu in required, 18.0 cu in available</p>
+</div>
+
+<p><strong>Watch for.</strong> The receptacle is worth two allowances, not one. Leave that out and you get 15.75 cu in, which will be among the answer choices. The box is allowed to be exactly full.</p>
+
+<h2 id="example-2-two-wire-sizes-in-a-junction-box">Example 2: two wire sizes in a junction box</h2>
+
+<p><strong>Problem.</strong> A square metal box is fed by conduit, so there are no cable clamps. Inside, three 10 AWG conductors enter and are spliced to three 10 AWG conductors that leave. Four 12 AWG conductors also enter and are spliced in pairs. There are four equipment grounding conductors, and the largest is 10 AWG. The allowances are 2.5 cu in for 10 AWG and 2.25 cu in for 12 AWG. What is the minimum box volume?</p>
+
+<p><strong>Method.</strong> With more than one wire size, count each size on its own line. The grounding conductors take one allowance at the size of the largest one.</p>
+
+<div class="calc">
+<p>10 AWG conductors: 6 × 2.5 = 15.0 cu in</p>
+<p>12 AWG conductors: 4 × 2.25 = 9.0 cu in</p>
+<p>Grounding conductors: 1 × 2.5 = 2.5 cu in</p>
+<p>Total: 15.0 + 9.0 + 2.5 = 26.5 cu in</p>
+<p>Answer: 26.5 cu in minimum</p>
+</div>
+
+<p>Now go to Table 314.16(A) and take the first box with at least 26.5 cu in. A square box listed at 21.0 cu in is too small. One listed at 30.3 cu in works.</p>
+
+<p><strong>Watch for.</strong> A spliced conductor counts on both sides of the splice. Three conductors in and three out is six, not three. The wire connectors themselves count as nothing.</p>
+
+<h2 id="example-3-how-many-conductors-fit">Example 3: how many conductors fit</h2>
+
+<p><strong>Problem.</strong> A box has a volume of 29.5 cu in. It holds one switch wired with 12 AWG and three 12 AWG equipment grounding conductors. It has no internal clamps. How many 12 AWG insulated conductors can be installed? The allowance for 12 AWG is 2.25 cu in.</p>
+
+<p><strong>Method.</strong> Take out the volume used by everything that is not a conductor, then divide what is left by the allowance for one conductor.</p>
+
+<div class="calc">
+<p>Switch: 2 × 2.25 = 4.5 cu in</p>
+<p>Grounding conductors: 1 × 2.25 = 2.25 cu in</p>
+<p>Left for conductors: 29.5 − 4.5 − 2.25 = 22.75 cu in</p>
+<p>22.75 / 2.25 = 10.1</p>
+<p>Answer: 10 conductors</p>
+</div>
+
+<p><strong>Watch for.</strong> Always round down in box fill. This is different from conduit fill, where a special rule lets a result ending in 0.8 or more round up. There is no such rule for boxes.</p>
+
+<h2 id="mistakes-that-cost-the-point">Mistakes that cost the point</h2>
+
+<ol>
+<li><strong>Counting every grounding conductor.</strong> Up to four count as one allowance in total.</li>
+<li><strong>Counting pigtails.</strong> A conductor that starts and ends inside the box is not counted.</li>
+<li><strong>One allowance for a device.</strong> Each yoke is two.</li>
+<li><strong>Counting clamps per clamp.</strong> One allowance covers all the internal clamps. A box fed by conduit or with external connectors has none.</li>
+<li><strong>Using one allowance size for everything.</strong> Clamps and fittings use the largest conductor in the box. A device uses the largest conductor connected to it.</li>
+<li><strong>Forgetting added volume.</strong> A plaster ring, extension ring or domed cover that is marked with its volume adds to the box volume. See 314.16(A).</li>
+</ol>
+
+<h2 id="where-it-lives-in-the-book">Where it lives in the book</h2>
+
+<ul>
+<li>Box volumes for standard metal boxes: Table 314.16(A)</li>
+<li>Counting rules: 314.16(B)(1) to (B)(5)</li>
+<li>Cubic inches per conductor: Table 314.16(B)(1)</li>
+<li>Larger conductors, 4 AWG and up, use a different method: 314.28</li>
+</ul>
+
+<p>Do not confuse 314.16 with 314.28. If the question has 4 AWG or larger conductors in a pull or junction box, it is asking about box dimensions in inches, not cubic inches.</p>
+
+<h2 id="box-fill-on-the-exam">Box fill on the exam</h2>
+
+<p><a href="/michigan/">Michigan</a> names box and raceway fill as an exam topic, without publishing how many questions. <a href="/virginia/">Virginia</a> has 7 of 70 questions on raceways and boxes, <a href="/colorado/">Colorado</a> 5 of 90 and <a href="/utah/">Utah</a> 7 of 100 on raceways and enclosures. Box fill is one of the things those questions can ask.</p>
+
+<p>Because the method never changes, this is a type you can make automatic. The <a href="/app/">free practice test</a> generates box fill problems with new counts each time and shows the count line by line after you answer. See also <a href="/blog/journeyman-electrician-exam-calculations/">six worked exam calculations</a>, which covers conduit fill and its rounding rule, and <a href="/blog/nec-practice-test-code-lookup-strategy/">how to find the tables fast</a>.</p>
+
+<h2 id="common-questions">Common questions</h2>
+
+<h3>How do you calculate box fill?</h3>
+<p>Count one volume allowance for each conductor, one for all internal clamps, two for each device yoke and one for up to four equipment grounding conductors. Multiply each count by the cubic inch allowance for the wire size and add them up. The total must not exceed the box volume. See 314.16(B).</p>
+
+<h3>Do ground wires count in box fill?</h3>
+<p>Yes, but not one each. Up to four equipment grounding conductors count as a single allowance, based on the largest grounding conductor in the box. The 2020 and later editions add a quarter allowance for each one over four.</p>
+
+<h3>Do wire nuts and pigtails count in box fill?</h3>
+<p>No. Wire connectors are not counted, and a conductor that starts and ends inside the box, such as a pigtail, is not counted either.</p>
+
+<h2 id="sources">Sources</h2>
+<ul class="sources">
+<li>Michigan exam topics: <a href="https://test-takers.psiexams.com/api/content/bulletin/4375" rel="noopener">PSI Candidate Information Bulletin, Michigan electrical examinations</a></li>
+<li>Question counts for Virginia: <a href="https://test-takers.psiexams.com/api/content/bulletin/488" rel="noopener">PSI Candidate Information Bulletin, Virginia Board for Contractors tradesman examinations</a></li>
+<li>Question counts for Colorado: <a href="https://test-takers.psiexams.com/api/content/bulletin/3400" rel="noopener">PSI Candidate Information Bulletin, Colorado State Electrical Board</a></li>
+<li>Question counts for Utah: <a href="https://provexam.com/CIBs/Utah/UtahElectrical" rel="noopener">Prov Candidate Information Bulletin, Utah electrical</a></li>
+</ul>
+<p class="muted small">Worked examples are original. Every value needed is stated in the problem. Code references are by section and table number only, from the 2023 edition. Check them in the edition your state tests.</p>
+
+</article>
+<aside class="side">
+<div class="side-card dark">
+<h2>Ready to practice?</h2>
+<p>20 questions a day, free. No card.</p>
+<a class="btn primary small" href="/app/">Start free</a>
+</div>
+<div class="side-card">
+<h2 id="more">More guides</h2>
+<ul class="links"><li><a href="/blog/nec-motor-calculations/">NEC motor calculations: conductors, overloads and breaker size</a></li><li><a href="/blog/residential-load-calculation/">Residential load calculation: the standard method, worked step by step</a></li><li><a href="/blog/ohms-law-practice-problems/">Ohm&#x27;s law practice problems with answers: 12 exam-style questions</a></li><li><a href="/blog/transformer-calculations/">Transformer calculations: current, turns ratio, kVA size and protection</a></li><li><a href="/blog/electrical-formulas-journeyman-exam/">Electrical formulas for the journeyman electrician exam</a></li><li><a href="/blog/whats-on-the-journeyman-electrician-exam/">What&#x27;s on the journeyman electrician exam? 6 states compared</a></li></ul>
+</div>
+</aside>
+</div>
+
+</div>
+<section class="band" aria-labelledby="band-h">
+<div class="wrap">
+<div><h2 id="band-h">Try 20 questions right now. It's free.</h2><p>No card. Works on your phone and computer.</p></div>
+<a class="btn primary" href="/app/">Start free</a>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav aria-label="Footer">
+<div><h2>Practice</h2><ul><li><a href="/app/">Free practice test</a></li><li><a href="/">Home</a></li><li><a href="/#price">Price</a></li><li><a href="/blog/">Guides</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+<div><h2>State exams</h2><ul><li><a href="/texas/">Texas</a></li><li><a href="/california/">California</a></li><li><a href="/virginia/">Virginia</a></li><li><a href="/michigan/">Michigan</a></li><li><a href="/colorado/">Colorado</a></li><li><a href="/utah/">Utah</a></li></ul></div>
+<div><h2>Guides</h2><ul><li><a href="/blog/whats-on-the-journeyman-electrician-exam/">What&#x27;s on the journeyman electrician exam? 6 states compared</a></li><li><a href="/blog/how-to-get-a-journeyman-electrician-license/">How to get a journeyman electrician license, step by step</a></li><li><a href="/blog/how-to-study-for-the-journeyman-electrician-test/">How to study for the journeyman electrician test in 8 weeks</a></li><li><a href="/blog/nec-practice-test-code-lookup-strategy/">NEC practice test strategy: find code answers fast</a></li><li><a href="/blog/journeyman-electrician-exam-calculations/">Journeyman electrician exam calculations: 6 worked examples</a></li><li><a href="/blog/psi-electrician-exam-day/">PSI electrician exam day: what to bring and how to pace it</a></li><li><a href="/blog/">All guides</a></li></ul></div>
+</nav>
+<p>NEC® and National Electrical Code® are registered trademarks of the National Fire Protection Association, Inc. (NFPA®). This app is not affiliated with, endorsed by, or sponsored by NFPA.</p>
+<p>Journeyman Electrician Test is an independent study tool. It is not affiliated with, endorsed by, or sponsored by any state licensing board or exam vendor, including PSI, Pearson VUE, Prov and CPS HR Consulting. Practice questions are original and are not taken from any real exam.</p>
+<p>Exam details change. Confirm every requirement with your state board and the current candidate bulletin before you apply or schedule. Nothing on this site is legal or licensing advice.</p>
+</div>
+</footer>
+</body>
+</html>

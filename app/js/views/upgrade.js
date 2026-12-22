@@ -34,7 +34,7 @@ export async function upgrade(ctx, source) {
   }
   const info = ac.info;
   if (!info.active && !returning) track("paywall_shown", { source: source || "direct" });
-  return h("div", { class: "narrow" }, back("#/", "Home"), h("h1", null, info.active ? "You have full access" : "Unlock full access"),
+  return h("div", { class: "narrow" }, back("#/", "Study"), h("h1", null, info.active ? "You have full access" : "Unlock full access"),
     status,
     info.active ? h("div", { class: "card" }, h("p", null, planLabel(info)), h("p", { class: "small muted" }, "Sign in with the same account on the iPhone app to use it there too."))
       : h("p", { class: "muted" }, `Free includes ${FREE_DAILY} practice questions a day and practice exam ${FREE_MOCKS} for your state. A plan removes the daily limit and opens every practice exam.`),

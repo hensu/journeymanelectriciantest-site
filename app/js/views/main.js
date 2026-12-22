@@ -204,10 +204,12 @@ export async function settings(ctx) {
       h("label", { class: "field" }, h("input", { type: "checkbox", checked: true, onchange: () => { st.setDev(false); ctx.rerender(); } }), "Show needs-review items"),
       h("p", { class: "small muted" }, "Items flagged for expert review are included everywhere, in practice and in practice exams. Turn off for normal use."))] : null,
     h("h2", null, "Account"),
-    h("div", { class: "card" }, h("p", { class: "small" }, ctx.auth.user && ctx.auth.user.email ? `Signed in as ${ctx.auth.user.email}` : "Signed in"),
-      ctx.access.enforced ? h("p", { class: "small" }, planLabel(ctx.access.info), " · ", h("a", { class: "strong", href: "#/upgrade/settings" }, ctx.access.paid ? "Plans" : "Upgrade"),
-        ctx.access.info.plan === "monthly" && ctx.access.cfg.portalUrl ? [" · ", h("a", { class: "strong", href: ctx.access.cfg.portalUrl }, "Manage or cancel")] : null) : null,
-      h("div", { class: "btns" },
+    h("div", { class: "card" },
+      h("dl", { class: "facts stack" },
+        h("div", null, h("dt", null, "Signed in as"), h("dd", null, h("b", null, (ctx.auth.user && ctx.auth.user.email) || "Your account"))),
+        ctx.access.enforced ? h("div", null, h("dt", null, "Plan"), h("dd", null, planLabel(ctx.access.info), " · ", h("a", { class: "lnk", href: "#/upgrade/settings" }, ctx.access.paid ? "See plans" : "Upgrade"),
+          ctx.access.info.plan === "monthly" && ctx.access.cfg.portalUrl ? [" · ", h("a", { class: "lnk", href: ctx.access.cfg.portalUrl }, "Manage or cancel")] : null)) : null),
+      h("div", { class: "btns fit" },
         h("button", { class: "btn", type: "button", onclick: async () => { await ctx.auth.signOut(); ctx.go("#/signin"); } }, "Sign out"),
         h("button", { class: "btn danger", type: "button", onclick: async (e) => {
           if (!confirm("Delete your account? This removes your account and email from our records and cannot be undone.")) return;
