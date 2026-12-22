@@ -111,6 +111,11 @@ export class Auth {
     await this.call("/auth/v1/recover" + redirectQuery(redirectTo), { email });
   }
 
+  // Sends the "confirm your email" link again for an account that has not been confirmed yet.
+  async resendConfirmation(email, redirectTo) {
+    await this.call("/auth/v1/resend" + redirectQuery(redirectTo), { type: "signup", email });
+  }
+
   // Sets a new password for the account the access token belongs to. Returns the user.
   async updatePassword(newPassword, accessToken) {
     return this.call("/auth/v1/user", { password: newPassword }, accessToken, "PUT");

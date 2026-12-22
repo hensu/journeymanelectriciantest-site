@@ -101,6 +101,15 @@ function emailForm(ctx, status) {
     if (!keepStatus) status.textContent = "";
   }
 
+  // "Send it again" for the confirm-your-email link.
+  const resendBtn = (address) => h("button", { class: "si-link", type: "button", onclick: async () => {
+    if (busy) return;
+    busy = true; say("Sending…");
+    try { await ctx.auth.resendConfirmation(address, appUrl()); say("Sent. Check your inbox and your spam folder."); }
+    catch (err) { say(authError(err).text); }
+    finally { busy = false; }
+  } }, "Send it again");
+
   const onsubmit = async (e) => {
     e.preventDefault();
     if (busy) return;
@@ -116,11 +125,12 @@ function emailForm(ctx, status) {
         return;
       }
       const res = mode === "create" ? await ctx.auth.signUp(address, password, appUrl()) : await ctx.auth.signInWithPassword(address, password);
-      if (res && res.needsConfirm) { pass.value = ""; setMode("signin", true); say("Check your email. Tap the link we sent to finish, then you're in."); return; }
+      if (res && res.needsConfirm) { pass.value = ""; setMode("signin", true); say("Check your email. Tap the link we sent to finish, then you're in.", resendBtn(address)); return; }
       ctx.auth.welcome(); await ctx.access.refresh(); ctx.go("#/");
     } catch (err) {
       const { kind, text } = authError(err);
-      say(text, kind === "exists" ? h("button", { class: "si-link", type: "button", onclick: () => { setMode("signin"); pass.focus(); } }, "Sign in instead") : null);
+      say(text, kind === "exists" ? h("button", { class: "si-link", type: "button", onclick: () => { setMode("signin"); pass.focus(); } }, "Sign in instead")
+        : kind === "confirm" ? resendBtn(address) : null);
     } finally { busy = false; submit.disabled = false; }
   };
 
