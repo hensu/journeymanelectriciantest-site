@@ -1,6 +1,6 @@
 // Sign-in screen. Loads Google's and Apple's own sign-in scripts only here.
 import { h, icon, ICON } from "../dom.js";
-import { AUTH, randomNonce, sha256Hex } from "../lib/auth.js";
+import { AUTH, randomNonce, sha256Hex, authError } from "../lib/auth.js";
 import { DISCLAIMER } from "../data.js";
 
 const APPLE = "M16.7 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.8-3.5.8s-1.800-.8-3-.8c-1.500 0-3 .9-3.800 2.300-1.600 2.800-.4 6.900 1.200 9.200.8 1.100 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7 2-1.100 2.800-2.200c.9-1.300 1.200-2.500 1.200-2.600-.1 0-2.400-.9-2.400-3.700zM14.400 5.900c.6-.8 1.100-1.900.9-2.900-.9 0-2.100.6-2.700 1.400-.6.7-1.100 1.800-1 2.800 1.100.1 2.100-.5 2.800-1.300z";
@@ -45,6 +45,19 @@ export async function signin(ctx) {
     } }, icon(APPLE, "ic fill"), "Continue with Apple");
   }
 
+  return shell(
+    h("h2", null, "Sign in to start"),
+    h("p", { class: "si-lead muted" }, "One tap with Google or Apple, or use your email."),
+    h("div", { class: "si-btns" }, googleBox, appleBtn),
+    h("p", { class: "si-or" }, h("span", null, "or use email")),
+    emailForm(ctx, status),
+    h("p", { class: "small muted" }, "We use your account only to sign you in and to email you about your exam prep. ",
+      h("a", { href: "/privacy/" }, "Privacy"), " · ", h("a", { href: "/terms/" }, "Terms")),
+    h("p", { class: "si-legal muted" }, DISCLAIMER));
+}
+
+// The two-panel page: dark pitch on the left, the given content in the light box on the right.
+function shell(...box) {
   const point = (text) => h("li", null, icon(ICON.check), h("span", null, text));
   return h("div", { class: "signin" },
     h("div", { class: "si-dark" },
@@ -54,12 +67,107 @@ export async function signin(ctx) {
         h("ul", { class: "si-points" }, point("20 practice questions every day, free"), point("1 full practice exam for your state, free"),
           point("Every answer tells you why"), point("No ads. No card."))),
       h("p", { class: "si-states" }, "Texas · California · Virginia · Michigan · Colorado · Utah")),
-    h("div", { class: "si-light" }, h("div", { class: "si-box" },
-      h("h2", null, "Sign in to start"),
-      h("p", { class: "si-lead muted" }, "It takes one tap. No password to make up."),
-      h("div", { class: "si-btns" }, googleBox, appleBtn),
-      status,
-      h("p", { class: "small muted" }, "We use your account only to sign you in and to email you about your exam prep. ",
-        h("a", { href: "/privacy/" }, "Privacy"), " · ", h("a", { href: "/terms/" }, "Terms")),
-      h("p", { class: "si-legal muted" }, DISCLAIMER))));
+    h("div", { class: "si-light" }, h("div", { class: "si-box" }, box)));
+}
+
+const field = (id, label, input, hint) => h("div", { class: "si-field" }, h("label", { for: id }, label), input, hint || null);
+const MIN_PASSWORD = 8;
+const TOO_SHORT = `Password is too short. Use at least ${MIN_PASSWORD} characters.`;
+const appUrl = () => location.origin + location.pathname;
+
+// Email and password: sign in, create an account, or ask for a reset link. One form, three modes.
+function emailForm(ctx, status) {
+  let mode = "signin"; let busy = false;
+  const say = (text, action) => status.replaceChildren(text, action ? " " : "", action || "");
+  const email = h("input", { id: "si-email", name: "email", type: "email", autocomplete: "email", inputmode: "email", autocapitalize: "none", spellcheck: "false", required: true });
+  const pass = h("input", { id: "si-pass", name: "password", type: "password", autocomplete: "current-password", required: true });
+  const hint = h("p", { class: "si-hint muted", id: "si-pass-hint", hidden: true }, `At least ${MIN_PASSWORD} characters.`);
+  const passField = field("si-pass", "Password", pass, hint);
+  const submit = h("button", { class: "btn primary block", type: "submit" }, "Sign in");
+  const LABEL = { signin: "Sign in", create: "Create account", forgot: "Send reset link" };
+  const WAIT = { signin: "Signing you in…", create: "Creating your account…", forgot: "Sending…" };
+  const TOGGLE = { signin: "New here? Create an account", create: "Have an account? Sign in", forgot: "Back to sign in" };
+  const toggle = h("button", { class: "si-link", type: "button", onclick: () => setMode(mode === "signin" ? "create" : "signin") }, TOGGLE.signin);
+  const forgot = h("button", { class: "si-link", type: "button", onclick: () => setMode("forgot") }, "Forgot password?");
+
+  function setMode(m, keepStatus) {
+    mode = m;
+    submit.textContent = LABEL[m]; toggle.textContent = TOGGLE[m];
+    passField.hidden = m === "forgot"; pass.disabled = m === "forgot"; forgot.hidden = m !== "signin";
+    hint.hidden = m !== "create";
+    pass.setAttribute("autocomplete", m === "create" ? "new-password" : "current-password");
+    if (m === "create") { pass.setAttribute("minlength", String(MIN_PASSWORD)); pass.setAttribute("aria-describedby", "si-pass-hint"); }
+    else { pass.removeAttribute("minlength"); pass.removeAttribute("aria-describedby"); }
+    if (!keepStatus) status.textContent = "";
+  }
+
+  const onsubmit = async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    const address = email.value.trim(); const password = pass.value;
+    if (!/^\S+@\S+\.\S+$/.test(address)) { say("Enter your email address."); email.focus(); return; }
+    if (mode !== "forgot" && !password) { say("Enter your password."); pass.focus(); return; }
+    if (mode === "create" && password.length < MIN_PASSWORD) { say(TOO_SHORT); pass.focus(); return; }
+    busy = true; submit.disabled = true; say(WAIT[mode]);
+    try {
+      if (mode === "forgot") {
+        await ctx.auth.requestPasswordReset(address, appUrl());
+        say("If that email has an account, a reset link is on its way.");
+        return;
+      }
+      const res = mode === "create" ? await ctx.auth.signUp(address, password, appUrl()) : await ctx.auth.signInWithPassword(address, password);
+      if (res && res.needsConfirm) { pass.value = ""; setMode("signin", true); say("Check your email. Tap the link we sent to finish, then you're in."); return; }
+      ctx.auth.welcome(); await ctx.access.refresh(); ctx.go("#/");
+    } catch (err) {
+      const { kind, text } = authError(err);
+      say(text, kind === "exists" ? h("button", { class: "si-link", type: "button", onclick: () => { setMode("signin"); pass.focus(); } }, "Sign in instead") : null);
+    } finally { busy = false; submit.disabled = false; }
+  };
+
+  return h("form", { class: "si-form", novalidate: true, onsubmit },
+    field("si-email", "Email", email), passField,
+    status, submit,
+    h("div", { class: "si-links" }, toggle, forgot));
+}
+
+// Where a password reset link lands. ctx.recovery holds what the link carried (set in app.js).
+export async function reset(ctx) {
+  const rec = ctx.recovery;
+  if (!rec) { ctx.go(ctx.auth.signedIn ? "#/" : "#/signin"); return h("div"); }
+  if (rec.error) {
+    return shell(
+      h("h2", null, "That link has expired"),
+      h("p", { class: "si-lead muted" }, "Ask for a new one."),
+      h("a", { class: "btn primary block", href: "#/signin", onclick: () => { ctx.recovery = null; } }, "Back to sign in"));
+  }
+
+  let busy = false;
+  const status = h("p", { class: "small muted", role: "status", "aria-live": "polite" });
+  const pass = h("input", { id: "si-new", name: "new-password", type: "password", autocomplete: "new-password", minlength: String(MIN_PASSWORD), required: true, "aria-describedby": "si-new-hint" });
+  const again = h("input", { id: "si-again", name: "confirm-password", type: "password", autocomplete: "new-password", minlength: String(MIN_PASSWORD), required: true });
+  const submit = h("button", { class: "btn primary block", type: "submit" }, "Save password");
+  const onsubmit = async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    if (pass.value.length < MIN_PASSWORD) { status.textContent = TOO_SHORT; pass.focus(); return; }
+    if (pass.value !== again.value) { status.textContent = "The two passwords do not match."; again.focus(); return; }
+    busy = true; submit.disabled = true; status.textContent = "Saving…";
+    try {
+      await ctx.auth.updatePassword(pass.value, rec.access_token);
+      ctx.recovery = null;
+      try { await ctx.auth.signInWithLink(rec); }
+      catch { status.replaceChildren("Password saved. ", h("a", { href: "#/signin" }, "Sign in with your new password")); submit.hidden = true; return; }
+      await ctx.access.refresh(); ctx.go("#/");
+    } catch (err) {
+      if (err && (err.status === 401 || err.status === 403)) { ctx.recovery = { error: "expired" }; ctx.rerender(); return; }
+      status.textContent = authError(err).text;
+    } finally { busy = false; submit.disabled = false; }
+  };
+  return shell(
+    h("h2", null, "Choose a new password"),
+    h("p", { class: "si-lead muted" }, "Then you are signed in."),
+    h("form", { class: "si-form", novalidate: true, onsubmit },
+      field("si-new", "New password", pass, h("p", { class: "si-hint muted", id: "si-new-hint" }, `At least ${MIN_PASSWORD} characters.`)),
+      field("si-again", "Type it again", again),
+      status, submit));
 }

@@ -336,6 +336,20 @@ body.full #view { max-width: none; padding: 0; }
 .si-lead { margin: 0 0 22px; font-size: 1.04rem; }
 .si-btns { display: grid; gap: 14px; margin-bottom: 18px; }
 .si-btns .btn { min-height: 52px; }
+.si-or { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; color: var(--muted); font-size: 0.9rem; }
+.si-or::before, .si-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.si-form { display: grid; gap: 14px; margin-bottom: 18px; }
+.si-form > [role="status"] { margin: 0; color: var(--ink); }
+.si-form > [role="status"]:empty { display: none; }
+.si-field { display: grid; gap: 6px; }
+.si-field[hidden] { display: none; }
+.si-field label { font-size: 0.94rem; font-weight: 650; }
+.si-field input { width: 100%; min-height: 50px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid color-mix(in srgb, var(--muted) 70%, var(--bg)); background: var(--surface); color: var(--ink); font: inherit; font-size: max(1rem, 16px); }
+.si-field input:focus-visible { border-color: var(--ink); }
+.si-hint { margin: 0; font-size: 0.86rem; }
+.si-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
+.si-link { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent-text); font: inherit; font-size: 0.94rem; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.si-link[hidden] { display: none; }
 .si-legal { margin: 24px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 0.78rem; line-height: 1.55; }
 @media (min-width: 880px) {
   .signin { display: flex; min-height: 100vh; min-height: 100dvh; }

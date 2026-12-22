@@ -1,6 +1,6 @@
 import { Store } from "./lib/store.js";
-import { Auth } from "./lib/auth.js";
-import { signin } from "./views/signin.js";
+import { Auth, parseAuthHash } from "./lib/auth.js";
+import { signin, reset } from "./views/signin.js";
 import { Access } from "./lib/access.js";
 import { upgrade } from "./views/upgrade.js";
 import { loadStates } from "./data.js";
@@ -15,6 +15,7 @@ const tabs = document.getElementById("tabs");
 // [pattern, view, active tab (null hides the tab bar)]
 const ROUTES = [
   [/^\/signin$/, signin, null],
+  [/^\/reset$/, reset, null],
   [/^\/upgrade$/, upgrade, null],
   [/^\/$/, home, "home"],
   [/^\/onboarding(?:\/([A-Z]{2}))?$/, onboarding, null],
@@ -61,6 +62,7 @@ const ctx = {
   auth: new Auth(window.localStorage, window.fetch.bind(window)),
   states: {},
   access: null,
+  recovery: null,  // a password reset link the app was opened with, or { error } for a dead email link
   get cfg() { return this.states[this.store.state] || null; },
   keys: null,      // keyboard handler of the current view
   cleanup: null,   // called when the current view is left
@@ -72,11 +74,26 @@ ctx.access = new Access(window.localStorage, ctx.auth, window.fetch.bind(window)
 const syncAccess = () => { const was = ctx.access.paid; ctx.access.refresh().then(() => { if (ctx.access.paid !== was) route(); }); };
 document.addEventListener("visibilitychange", () => { if (!document.hidden && ctx.auth.signedIn) syncAccess(); });
 
+// Email links (confirm, reset) come back with tokens in the fragment. Take them out of the address bar at once.
+// A confirm link signs the user in here; a reset link goes to the new-password screen with the tokens kept in memory.
+async function emailLink() {
+  const link = parseAuthHash(location.hash);
+  if (!link) return;
+  const show = (hash) => history.replaceState(null, "", location.pathname + location.search + hash);
+  if (link.error || link.type === "recovery") { ctx.recovery = link; show("#/reset"); return; }
+  show("#/");
+  if (link.type !== "signup" && link.type !== "magiclink") return;
+  try { await ctx.auth.signInWithLink(link); ctx.auth.welcome(); await ctx.access.refresh(); }
+  catch { if (!ctx.auth.signedIn) { ctx.recovery = { error: "expired" }; show("#/reset"); } }
+}
+
 let token = 0;
 async function route() {
+  await emailLink();
   const path = (location.hash || "#/").slice(1) || "/";
-  if (!ctx.auth.signedIn && path !== "/signin") { location.replace("#/signin"); return; }
-  if (ctx.auth.signedIn && !ctx.cfg && !path.startsWith("/onboarding") && path !== "/signin") { location.replace("#/onboarding"); return; }
+  const resetting = path === "/reset" && !!ctx.recovery;
+  if (!ctx.auth.signedIn && path !== "/signin" && !resetting) { location.replace("#/signin"); return; }
+  if (ctx.auth.signedIn && !ctx.cfg && !path.startsWith("/onboarding") && path !== "/signin" && !resetting) { location.replace("#/onboarding"); return; }
   const match = ROUTES.map(([re, fn, tab]) => [re.exec(path), fn, tab]).find(([m]) => m);
   if (!match) { location.replace("#/"); return; }
   const [m, fn, tab] = match;
@@ -92,7 +109,7 @@ async function route() {
   }
   if (mine !== token) return; // a newer navigation won
   view.replaceChildren(node);
-  document.body.classList.toggle("full", fn === signin);
+  document.body.classList.toggle("full", fn === signin || fn === reset);
   renderTabs(tab);
   window.scrollTo(0, 0);
 }

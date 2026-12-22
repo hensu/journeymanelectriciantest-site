@@ -1,5 +1,5 @@
-// Accounts. Sign-in is by Google or Apple ID token, exchanged with the auth backend (Supabase Auth)
-// over plain fetch. No SDK and no secrets: every value in this file is a public client identifier.
+// Accounts. Sign-in is by Google or Apple ID token, or by email and password, exchanged with the auth
+// backend (Supabase Auth) over plain fetch. No SDK and no secrets: every value in this file is a public client identifier.
 // The core is pure logic over a Storage-like object and a fetch function, so it runs under Node.
 
 export const AUTH = {
@@ -22,6 +22,35 @@ export async function sha256Hex(text) {
   return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+// Reads the fragment the auth backend adds when it sends someone back to the app (email confirm and
+// password reset links). Returns { type, access_token, refresh_token, expires_in }, or { error }, or null for the app's own routes.
+export function parseAuthHash(hash) {
+  const raw = String(hash || "").replace(/^#/, "");
+  if (!raw || raw.startsWith("/")) return null;
+  const q = new URLSearchParams(raw);
+  if (q.has("error") || q.has("error_description") || q.has("error_code")) return { error: q.get("error_description") || q.get("error") || q.get("error_code") };
+  if (!q.get("access_token")) return null;
+  return { type: q.get("type") || null, access_token: q.get("access_token"), refresh_token: q.get("refresh_token") || null, expires_in: Number(q.get("expires_in")) || 3600 };
+}
+
+// Turns a failed email sign-in, sign-up or reset into plain words. kind lets the page offer a next step.
+export function authError(e) {
+  const code = (e && e.code) || ""; const msg = (e && e.message) || ""; const status = e && e.status;
+  const is = (codes, re) => codes.includes(code) || (!!re && re.test(msg));
+  if (is(["invalid_credentials"], /invalid login credentials/i)) return { kind: "wrong", text: "Wrong email or password." };
+  if (is(["user_already_exists", "email_exists"], /already (been )?registered/i)) return { kind: "exists", text: "That email already has an account." };
+  if (is(["same_password"], /different from the old password/i)) return { kind: "same", text: "That is your old password. Pick a new one." };
+  if (is(["weak_password"], /password should be at least/i)) return { kind: "short", text: "Password is too short. Use at least 8 characters." };
+  if (is(["email_not_confirmed"], /email not confirmed/i)) return { kind: "confirm", text: "Confirm your email first. Check your inbox for our link." };
+  if (is(["email_provider_disabled"], /logins are disabled/i)) return { kind: "off", text: "Email sign-in is not on yet. Use Google or Apple." };
+  if (is(["email_address_invalid"], /email address.*invalid|unable to validate email/i)) return { kind: "email", text: "That email does not look right." };
+  if (status === 429 || /rate_limit/.test(code)) return { kind: "rate", text: "Too many tries. Wait a minute and try again." };
+  if (e instanceof TypeError) return { kind: "network", text: "No connection. Check your signal and try again." };
+  return { kind: "other", text: msg || "Something went wrong. Please try again." };
+}
+
+const redirectQuery = (to) => (to ? `?redirect_to=${encodeURIComponent(to)}` : "");
+
 export class Auth {
   constructor(storage, fetchFn, cfg = AUTH, now = () => Date.now()) {
     this.storage = storage; this.fetch = fetchFn; this.cfg = cfg; this.now = now;
@@ -43,14 +72,15 @@ export class Auth {
   }
   clear() { this.session = null; try { this.storage.removeItem(SESSION_KEY); } catch { /* ignore */ } }
 
-  async call(path, body, token) {
-    const r = await this.fetch(this.cfg.url + path, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", apikey: this.cfg.key, Authorization: `Bearer ${token || this.cfg.key}` },
-      body: JSON.stringify(body || {}),
-    });
+  async call(path, body, token, method = "POST") {
+    const init = { method, headers: { "Content-Type": "application/json", apikey: this.cfg.key, Authorization: `Bearer ${token || this.cfg.key}` } };
+    if (method !== "GET") init.body = JSON.stringify(body || {});
+    const r = await this.fetch(this.cfg.url + path, init);
     let data = null; try { data = await r.json(); } catch { data = null; }
-    if (!r.ok) { const e = new Error((data && (data.msg || data.error_description || data.message)) || `Request failed (${r.status})`); e.status = r.status; throw e; }
+    if (!r.ok) {
+      const e = new Error((data && (data.msg || data.error_description || data.message)) || `Request failed (${r.status})`);
+      e.status = r.status; e.code = (data && data.error_code) || null; throw e;
+    }
     return data;
   }
 
@@ -58,6 +88,40 @@ export class Auth {
   async signInWithIdToken(provider, idToken, nonce) {
     const body = await this.call("/auth/v1/token?grant_type=id_token", { provider, id_token: idToken, nonce });
     this.save(body);
+    return this.session;
+  }
+
+  async signInWithPassword(email, password) {
+    const body = await this.call("/auth/v1/token?grant_type=password", { email, password });
+    this.save(body);
+    return this.session;
+  }
+
+  // Creates the account. The backend normally emails a confirm link that comes back to redirectTo (the app's
+  // own address): that returns { needsConfirm: true }. If it hands back a session instead, the user is signed in.
+  async signUp(email, password, redirectTo) {
+    const body = await this.call("/auth/v1/signup" + redirectQuery(redirectTo), { email, password });
+    if (!body || !body.access_token || !body.user) return { needsConfirm: true };
+    this.save(body);
+    return this.session;
+  }
+
+  // Emails a reset link that comes back to redirectTo. The email address travels in the body only.
+  async requestPasswordReset(email, redirectTo) {
+    await this.call("/auth/v1/recover" + redirectQuery(redirectTo), { email });
+  }
+
+  // Sets a new password for the account the access token belongs to. Returns the user.
+  async updatePassword(newPassword, accessToken) {
+    return this.call("/auth/v1/user", { password: newPassword }, accessToken, "PUT");
+  }
+
+  // Signs in with the tokens an email link came back with (what parseAuthHash returned). Looks up the user first,
+  // which also proves the token is good.
+  async signInWithLink(link) {
+    if (!link || !link.access_token || !link.refresh_token) throw new Error("Link is missing its tokens");
+    const user = await this.call("/auth/v1/user", null, link.access_token, "GET");
+    this.save({ access_token: link.access_token, refresh_token: link.refresh_token, expires_in: link.expires_in, user });
     return this.session;
   }
 
