@@ -4,6 +4,7 @@ import { dueIds } from "../lib/leitner.js";
 import { WEAK_MIN_ATTEMPTS, WEAK_BELOW } from "../lib/store.js";
 import { planLabel } from "./upgrade.js";
 import { FREE_DAILY } from "../lib/access.js";
+import { track } from "../lib/analytics.js";
 
 const NOT_PUBLISHED = "Not published";
 const sum = (a) => a.reduce((s, x) => s + x, 0);
@@ -65,7 +66,7 @@ export async function onboarding(ctx, code) {
   const first = !ctx.cfg;
   if (code && ctx.states[code]) {
     const cfg = ctx.states[code];
-    const use = () => { ctx.store.setState(code); ctx.go("#/"); };
+    const use = () => { ctx.store.setState(code); track("state_selected", { state: code }); ctx.go("#/"); };
     ctx.keys = (e) => { if (e.key === "Enter") { e.preventDefault(); use(); } };
     return h("div", { class: "narrow" }, back("#/onboarding", "All states"), h("p", { class: "eyebrow" }, cfg.license), h("h1", null, cfg.state_name),
       h("p", { class: "muted" }, examShape(cfg)),
@@ -73,6 +74,7 @@ export async function onboarding(ctx, code) {
       examFacts(cfg),
       h("div", { class: "btns" }, h("button", { class: "btn primary block", type: "button", onclick: use }, `Study for ${cfg.state_name}`)));
   }
+  if (first) track("onboarding_shown");
   return h("div", { class: "narrow" },
     first ? h("div", { class: "brand" }, h("img", { src: "icon.svg", alt: "" }), h("div", null, h("b", null, "Journeyman Electrician Test"), h("span", null, "Exam prep and practice tests")))
       : back("#/settings", "Settings"),
@@ -137,7 +139,7 @@ export async function home(ctx) {
     left == null ? null : h("div", { class: "freebar" },
       h("div", { class: "grow" }, h("p", null, `Free plan: ${left} of ${FREE_DAILY} questions left today`),
         h("div", { class: "meter ink" }, h("i", { style: `width:${pct(FREE_DAILY - left, FREE_DAILY)}%` }))),
-      h("a", { class: "strong", href: "#/upgrade" }, "Get unlimited practice")),
+      h("a", { class: "strong", href: "#/upgrade/home" }, "Get unlimited practice")),
     h("h2", { class: "sec" }, "Practice"),
     h("div", { class: "tiles" },
       tile("#/practice", ICON.list, "Practice by topic", `${plural(knowledge.length, "question")} with the reason for each answer`),
@@ -203,7 +205,7 @@ export async function settings(ctx) {
       h("p", { class: "small muted" }, "Items flagged for expert review are included everywhere, in practice and in practice exams. Turn off for normal use."))] : null,
     h("h2", null, "Account"),
     h("div", { class: "card" }, h("p", { class: "small" }, ctx.auth.user && ctx.auth.user.email ? `Signed in as ${ctx.auth.user.email}` : "Signed in"),
-      ctx.access.enforced ? h("p", { class: "small" }, planLabel(ctx.access.info), " · ", h("a", { class: "strong", href: "#/upgrade" }, ctx.access.paid ? "Plans" : "Upgrade"),
+      ctx.access.enforced ? h("p", { class: "small" }, planLabel(ctx.access.info), " · ", h("a", { class: "strong", href: "#/upgrade/settings" }, ctx.access.paid ? "Plans" : "Upgrade"),
         ctx.access.info.plan === "monthly" && ctx.access.cfg.portalUrl ? [" · ", h("a", { class: "strong", href: ctx.access.cfg.portalUrl }, "Manage or cancel")] : null) : null,
       h("div", { class: "btns" },
         h("button", { class: "btn", type: "button", onclick: async () => { await ctx.auth.signOut(); ctx.go("#/signin"); } }, "Sign out"),

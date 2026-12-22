@@ -2,6 +2,7 @@
 import { h, icon, ICON } from "../dom.js";
 import { AUTH, randomNonce, sha256Hex, authError } from "../lib/auth.js";
 import { DISCLAIMER } from "../data.js";
+import { track } from "../lib/analytics.js";
 
 const APPLE = "M16.7 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.8-3.5.8s-1.800-.8-3-.8c-1.500 0-3 .9-3.800 2.300-1.600 2.800-.4 6.900 1.200 9.200.8 1.100 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7 2-1.100 2.800-2.200c.9-1.300 1.200-2.500 1.200-2.600-.1 0-2.400-.9-2.400-3.700zM14.400 5.900c.6-.8 1.100-1.900.9-2.900-.9 0-2.100.6-2.700 1.400-.6.7-1.100 1.800-1 2.800 1.100.1 2.100-.5 2.800-1.300z";
 
@@ -18,11 +19,16 @@ function loadScript(src) {
 export async function signin(ctx) {
   if (ctx.auth.signedIn) { ctx.go("#/"); return h("div"); }
   const status = h("p", { class: "small muted", role: "status", "aria-live": "polite" });
-  const fail = (e) => { status.textContent = `Sign-in did not finish. ${e && e.message ? e.message : "Please try again."}`; };
+  track("signin_shown");
+  const fail = (e, method) => { track("signin_error", { method, kind: authError(e).kind }); status.textContent = `Sign-in did not finish. ${e && e.message ? e.message : "Please try again."}`; };
   const done = async (provider, idToken, nonce) => {
     status.textContent = "Signing you in…";
-    try { await ctx.auth.signInWithIdToken(provider, idToken, nonce); ctx.auth.welcome(); await ctx.access.refresh(); ctx.go("#/"); }
-    catch (e) { fail(e); }
+    try {
+      const s = await ctx.auth.signInWithIdToken(provider, idToken, nonce);
+      // A brand new account was created within the last minute.
+      track(Date.now() - Date.parse(s.user.created_at) < 60000 ? "sign_up" : "login", { method: provider });
+      ctx.auth.welcome(); await ctx.access.refresh(); ctx.go("#/");
+    } catch (e) { fail(e, provider); }
   };
 
   const googleBox = h("div", { class: "signin-btn" });
@@ -30,7 +36,7 @@ export async function signin(ctx) {
   loadScript("https://accounts.google.com/gsi/client").then(() => {
     google.accounts.id.initialize({ client_id: AUTH.googleClientId, nonce: hashed, callback: (r) => done("google", r.credential, nonce) });
     google.accounts.id.renderButton(googleBox, { type: "standard", theme: "outline", size: "large", text: "continue_with", shape: "pill", logo_alignment: "left", width: Math.min(360, Math.max(240, googleBox.clientWidth || 320)) });
-  }).catch(fail);
+  }).catch((e) => fail(e, "google"));
 
   let appleBtn = null;
   if (AUTH.appleOnWeb) {
@@ -41,7 +47,7 @@ export async function signin(ctx) {
         AppleID.auth.init({ clientId: AUTH.appleServicesId, scope: "name email", redirectURI: location.origin + location.pathname, usePopup: true, nonce: await sha256Hex(n) });
         const res = await AppleID.auth.signIn();
         await done("apple", res.authorization.id_token, n);
-      } catch (e) { if (!e || e.error !== "popup_closed_by_user") fail(e && e.error ? new Error(e.error) : e); }
+      } catch (e) { if (!e || e.error !== "popup_closed_by_user") fail(e && e.error ? new Error(e.error) : e, "apple"); }
     } }, icon(APPLE, "ic fill"), "Continue with Apple");
   }
 
@@ -125,10 +131,12 @@ function emailForm(ctx, status) {
         return;
       }
       const res = mode === "create" ? await ctx.auth.signUp(address, password, appUrl()) : await ctx.auth.signInWithPassword(address, password);
+      track(mode === "create" ? "sign_up" : "login", { method: "email" });
       if (res && res.needsConfirm) { pass.value = ""; setMode("signin", true); say("Check your email. Tap the link we sent to finish, then you're in.", resendBtn(address)); return; }
       ctx.auth.welcome(); await ctx.access.refresh(); ctx.go("#/");
     } catch (err) {
       const { kind, text } = authError(err);
+      if (mode !== "forgot") track("signin_error", { method: "email", kind });
       say(text, kind === "exists" ? h("button", { class: "si-link", type: "button", onclick: () => { setMode("signin"); pass.focus(); } }, "Sign in instead")
         : kind === "confirm" ? resendBtn(address) : null);
     } finally { busy = false; submit.disabled = false; }

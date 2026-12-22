@@ -3,6 +3,7 @@ import { loadKnowledgeRaw, loadLaw, topicLabel } from "../data.js";
 import { MockBuilder, score, rowBreakdown } from "../lib/mock.js";
 import { toQ, optionList, explain, letterOf, itemTools } from "./quiz.js";
 import { passText, fmtMins, totalMins } from "./main.js";
+import { track, onLeave } from "../lib/analytics.js";
 
 async function builderFor(ctx, state, dev) {
   const [knowledge, law] = await Promise.all([loadKnowledgeRaw(), loadLaw(state)]);
@@ -20,9 +21,10 @@ export async function mockHome(ctx) {
   const cap = (await builderFor(ctx, cfg.state, st.dev)).capacity().mocks;
   const active = st.activeMock;
   const start = (index) => {
-    if (!ctx.access.canMock(index)) { ctx.go("#/upgrade"); return; }
+    if (!ctx.access.canMock(index)) { ctx.go("#/upgrade/mock"); return; }
     if (st.activeMock && !confirm("You have a practice exam in progress. Starting a new one discards it.")) return;
     st.setActiveMock({ state: cfg.state, index, dev: st.dev, sec: 0, pos: 0, phase: "intro", remainingMs: limitMs(cfg.sections[0]), answers: {}, flags: {}, startedAt: Date.now() });
+    track("mock_started", { state: cfg.state, exam: index + 1 });
     ctx.go("#/mock/run");
   };
   const done = st.mocks.filter((m) => m.state === cfg.state);
@@ -65,7 +67,7 @@ export async function mockHome(ctx) {
     locked.length ? [h("h2", { class: "sec" }, `${locked.length} more with full access`), h("div", { class: "rowtiles" }, locked.map(small)),
       h("section", { class: "band" }, h("div", { class: "grow" }, h("h2", null, "Unlock every practice exam"),
         h("p", null, `A plan opens all ${cap} ${cfg.state_name} exams and takes away the daily question limit.`)),
-        h("a", { class: "btn primary", href: "#/upgrade" }, "See plans"))] : null,
+        h("a", { class: "btn primary", href: "#/upgrade/mock" }, "See plans"))] : null,
     h("p", { class: "small muted" }, `${cap} practice exams for ${cfg.state_name} share no knowledge${cfg.state_law?.in_exam ? " or law" : ""} question. Calculation questions are generated for each practice exam.`),
     done.length ? [h("h2", { class: "sec" }, "Past results"), h("ul", { class: "list" }, done.slice(0, 8).map((m) => linkRow(`#/mock/result/${m.id}`, `Practice exam ${m.index + 1}`,
       `${new Date(m.date).toLocaleDateString()} · ${m.sections.map((s) => `${s.correct}/${s.scored}`).join(" + ")}`, m.passed ? "Pass" : "Fail")))] : null);
@@ -81,10 +83,15 @@ export async function mockRun(ctx) {
   const stopTimer = () => { if (timer) { clearInterval(timer); timer = null; } };
   const sec = () => exam.sections[a.sec];
   ctx.cleanup = () => { stopTimer(); if (st.activeMock === a) save(); };
+  let open = true; // not submitted yet
+  const which = { state: a.state, exam: a.index + 1 };
+  onLeave(ctx, () => { if (open) { open = false; track("mock_abandoned", { ...which, answered: Object.keys(a.answers).length, count: exam.sections.reduce((n, s) => n + s.items.length, 0) }); } });
 
   function finish() {
     stopTimer();
     const result = score(exam, a.answers);
+    open = false;
+    track("mock_completed", { ...which, score_pct: pct(result.sections.reduce((n, s) => n + s.correct, 0), result.sections.reduce((n, s) => n + s.scored, 0)), passed: result.passed ? 1 : 0 });
     for (const s of exam.sections) for (const q of s.items) if (a.answers[q.id]) st.recordAnswer(q.source === "state_law" ? "LAW" : q.topic_code, a.answers[q.id] === q.correct, q.source === "generators" ? null : q.id);
     const id = `m${Date.now().toString(36)}`;
     st.addMockResult({ id, state: a.state, index: a.index, dev: !!a.dev, date: Date.now(), durationMs: Date.now() - a.startedAt, passed: result.passed,

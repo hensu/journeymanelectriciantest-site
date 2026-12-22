@@ -5,6 +5,7 @@ import { FREE_DAILY, dayKey } from "../lib/access.js";
 import { limitCard } from "./upgrade.js";
 import { reportHref } from "../lib/report.js";
 import { VERSION } from "../data.js";
+import { track, onLeave } from "../lib/analytics.js";
 
 const LETTERS = ["A", "B", "C", "D"];
 
@@ -74,12 +75,16 @@ export function letterOf(e) {
   return null;
 }
 
-// Runs a practice session. source: { next() -> item or null, total (optional) }.
-export function quizView(ctx, { title, eyebrow = null, backHref, source, emptyText = "No questions are available here for your state." }) {
+// Runs a practice session. source: { next() -> item or null, total (optional) }. mode and topic are short ids for analytics.
+export function quizView(ctx, { title, mode = "practice", topic = "all", eyebrow = null, backHref, source, emptyText = "No questions are available here for your state." }) {
   const root = h("div", { class: "narrow" });
   let n = 0, right = 0, q = null, picked = null;
+  let open = false; // a session that has started and not finished yet
+  const count = source.total || 0;
+  const leave = () => { if (open) { open = false; track("quiz_abandoned", { mode, answered: n + (picked !== null ? 1 : 0), count }); } };
 
   function summary() {
+    if (open) { open = false; track("quiz_completed", { mode, score_pct: pct(right, n), count: n }); }
     ctx.keys = (e) => { if (e.key === "Enter") ctx.rerender(); };
     mount(root, back(backHref, "Back"), h("h1", null, n ? "Session complete" : title),
       n ? h("div", { class: "card result" }, h("p", { class: "big num" }, `${right} / ${n}`), h("p", { class: "muted" }, `${pct(right, n)}% correct`))
@@ -116,6 +121,7 @@ export function quizView(ctx, { title, eyebrow = null, backHref, source, emptyTe
     if (picked !== null) return;
     picked = letter;
     const ok = letter === q.correct; if (ok) right++;
+    track("question_answered", { mode, correct: ok ? 1 : 0, n: n + 1 });
     ctx.store.recordAnswer(q.topicKey, ok, q.id, dayKey(Date.now()));
     show();
   }
@@ -134,13 +140,15 @@ export function quizView(ctx, { title, eyebrow = null, backHref, source, emptyTe
     else if (e.key === "Enter" && picked !== null) { e.preventDefault(); advance(); }
   };
   function limit() {
-    q = null; ctx.keys = null;
+    q = null; ctx.keys = null; open = false;
+    track("daily_limit_hit");
     mount(root, back(backHref, "Back"), n ? h("p", { class: "muted" }, `${right} of ${n} correct this session.`) : null,
       limitCard(`The free plan includes ${FREE_DAILY} practice questions a day. Come back tomorrow, or unlock unlimited practice and every practice exam.`));
   }
   if (!ctx.access.canAnswer(ctx.store)) { limit(); return root; }
   const first = source.next();
-  if (!first) summary(); else { q = toQ(first); show(); }
+  if (!first) summary();
+  else { q = toQ(first); open = true; track("quiz_started", { mode, topic, count }); onLeave(ctx, leave); show(); }
   return root;
 }
 

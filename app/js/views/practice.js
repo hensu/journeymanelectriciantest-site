@@ -4,6 +4,7 @@ import { quizView, pickSession, listSource } from "./quiz.js";
 import { generate, TYPES, TYPE_LABELS, DIFFICULTIES } from "../lib/generators.js";
 import { review, dueIds, boxCounts } from "../lib/leitner.js";
 import { RNG } from "../lib/rng.js";
+import { track, onLeave } from "../lib/analytics.js";
 
 const SESSION = 10;
 
@@ -46,7 +47,7 @@ export async function practiceHub(ctx) {
 
 export async function mistakesQuiz(ctx) {
   const items = pickIds(await savedPool(ctx), ctx.store.mistakeIds());
-  return quizView(ctx, { title: "Review my mistakes", eyebrow: "Review my mistakes", backHref: "#/practice", source: listSource(new RNG().shuffle(items)),
+  return quizView(ctx, { topic: "mistakes", title: "Review my mistakes", eyebrow: "Review my mistakes", backHref: "#/practice", source: listSource(new RNG().shuffle(items)),
     emptyText: "Nothing to review right now. A question you get wrong in topic practice, drills or state law lands here, and leaves once you answer it correctly." });
 }
 
@@ -71,18 +72,18 @@ const clip = (s, n = 110) => (s.length > n ? s.slice(0, n - 2) + "…" : s);
 
 export async function bookmarksQuiz(ctx) {
   const items = pickIds(await savedPool(ctx), ctx.store.bookmarkIds());
-  return quizView(ctx, { title: "Bookmarked", eyebrow: "Bookmarked", backHref: "#/bookmarks", source: listSource(new RNG().shuffle(items)),
+  return quizView(ctx, { topic: "bookmarks", title: "Bookmarked", eyebrow: "Bookmarked", backHref: "#/bookmarks", source: listSource(new RNG().shuffle(items)),
     emptyText: "No bookmarks yet. Use the Bookmark button under any practice question to save it here." });
 }
 
 export async function topicQuiz(ctx, code) {
   const items = (await loadKnowledge(ctx)).filter((q) => q.topic_code === code);
-  return quizView(ctx, { title: topicLabel(ctx, code), backHref: "#/practice", source: listSource(pickSession(items, ctx.store, SESSION)) });
+  return quizView(ctx, { topic: code, title: topicLabel(ctx, code), backHref: "#/practice", source: listSource(pickSession(items, ctx.store, SESSION)) });
 }
 
 export async function drillQuiz(ctx) {
   const items = await loadDrills(ctx);
-  return quizView(ctx, { title: "Code-lookup drills", eyebrow: "Code-lookup drill", backHref: "#/practice", source: listSource(pickSession(items, ctx.store, SESSION)) });
+  return quizView(ctx, { mode: "drill", title: "Code-lookup drills", eyebrow: "Code-lookup drill", backHref: "#/practice", source: listSource(pickSession(items, ctx.store, SESSION)) });
 }
 
 // ---------- state law ----------
@@ -105,7 +106,7 @@ export async function lawHome(ctx) {
 export async function lawQuiz(ctx, category) {
   const { pack, items } = await loadLawVisible(ctx);
   const pool = category ? items.filter((q) => q.category === category) : items;
-  return quizView(ctx, { title: "State law", eyebrow: pack.optional_study ? OPTIONAL_LABEL : null, backHref: "#/law", source: listSource(pickSession(pool, ctx.store, SESSION)) });
+  return quizView(ctx, { mode: "law", topic: category || "all", title: "State law", eyebrow: pack.optional_study ? OPTIONAL_LABEL : null, backHref: "#/law", source: listSource(pickSession(pool, ctx.store, SESSION)) });
 }
 
 // ---------- calculations ----------
@@ -149,7 +150,7 @@ export async function calcQuiz(ctx, type, difficulty) {
     }
     seenStems.add(q.stem); return q;
   } };
-  return quizView(ctx, { title: type === "mixed" ? "Mixed calculations" : TYPE_LABELS[type] ?? "Calculations", backHref: "#/calc", source,
+  return quizView(ctx, { mode: "calc", topic: types.length ? type : "none", title: type === "mixed" ? "Mixed calculations" : TYPE_LABELS[type] ?? "Calculations", backHref: "#/calc", source,
     emptyText: "This calculation type is not available at this difficulty for your state." });
 }
 
@@ -160,8 +161,11 @@ export async function flashcards(ctx) {
   const ids = new RNG().shuffle(cards.map((c) => c.id));
   const root = h("div", { class: "narrow" });
   const LIMIT = 20;
+  let open = null; // the running session, as { answered, total }
+  const leave = () => { if (open) { track("quiz_abandoned", { mode: "flashcards", answered: open.answered, count: open.total }); open = null; } };
 
   function homeScreen() {
+    leave();
     const due = dueIds(ids, ctx.store.data.cards);
     const c = boxCounts(ids, ctx.store.data.cards);
     ctx.keys = (e) => { if (e.key === "Enter" && due.length) session(due.slice(0, LIMIT)); };
@@ -177,7 +181,10 @@ export async function flashcards(ctx) {
 
   function session(queue) {
     queue = [...queue]; const total = queue.length; let done = 0, flipped = false, missed = new Set();
+    open = { answered: 0, total };
+    track("quiz_started", { mode: "flashcards", topic: "all", count: total });
     const grade = (knew) => {
+      track("question_answered", { mode: "flashcards", correct: knew ? 1 : 0, n: ++open.answered });
       const id = queue.shift();
       ctx.store.setCard(id, review(ctx.store.card(id), knew));
       if (knew) done++; else { missed.add(id); queue.push(id); }
@@ -185,6 +192,7 @@ export async function flashcards(ctx) {
       if (queue.length) show(); else finish();
     };
     const finish = () => {
+      open = null; track("quiz_completed", { mode: "flashcards", score_pct: pct(total - missed.size, total), count: total });
       ctx.keys = (e) => { if (e.key === "Enter") homeScreen(); };
       mount(root, h("h1", null, "Session complete"),
         h("div", { class: "card result" }, h("p", { class: "big num" }, `${total - missed.size} / ${total}`), h("p", { class: "muted" }, "known on the first try")),
@@ -213,6 +221,6 @@ export async function flashcards(ctx) {
   }
 
   if (!cards.length) root.append(back("#/practice", "Practice"), h("h1", null, "Flashcards"), h("p", { class: "muted" }, "No flashcards are available for your state."));
-  else homeScreen();
+  else { onLeave(ctx, leave); homeScreen(); }
   return root;
 }

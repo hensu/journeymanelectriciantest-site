@@ -15,13 +15,18 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/site.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PGM0D0LHZQ"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PGM0D0LHZQ');
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="/app/"]');if(!a)return;var p={place:a.closest('[data-cta]').dataset.cta,platform:'web'},l=a.closest('[data-plan]');if(l)p.plan=l.dataset.plan;gtag('event','cta_click',p);});
+</script>
 </head>
-<body>
+<body data-cta="page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap">
 <a class="brand" href="/"><img src="/icon.svg" alt="" width="40" height="40">Journeyman Electrician Test</a>
-<nav class="site-nav" aria-label="Main">
+<nav class="site-nav" aria-label="Main" data-cta="header">
 <a href="/#states">States</a>
 <a href="/#price">Price</a>
 <a href="/blog/">Guides</a>
@@ -55,6 +60,7 @@
 <li><strong>Study progress.</strong> Your answers, flashcard boxes, mock exam history and chosen state are saved on your own device (in your browser's storage on the web, in the app's storage on iPhone). They are not sent to our servers.</li>
 <li><strong>Purchases.</strong> If you buy full access, we keep which plan you bought and when it ends, linked to your account, so it works on the web and in the app. Stripe or Apple handles the payment. We never see or store your card number.</li>
 <li><strong>Email you send us.</strong> If you write to coach@journeymanelectriciantest.com, we keep the message so we can reply.</li>
+<li><strong>Usage statistics.</strong> We use Google Analytics to count visits and see which features are used. It sets cookies. We do not send your name, your email or the text of any question or answer to it.</li>
 <li><strong>Server logs.</strong> Our hosting and sign-in providers record standard technical data such as IP address, browser type and time of request, to run and protect the service.</li>
 </ul>
 
@@ -64,7 +70,7 @@
 <li>To send you a welcome email and occasional email about your exam prep or about the service. Every such email can be stopped by replying and asking us to stop.</li>
 <li>To answer support requests and to prevent abuse.</li>
 </ul>
-<p>We do not sell your personal information. We do not show ads. We do not use advertising or analytics trackers on this site or in the app.</p>
+<p>We do not sell your personal information. We do not show ads. We do not use advertising trackers on this site or in the app.</p>
 
 <h2>Google user data</h2>
 <p>From Google we request only the basic sign-in scopes (your email address and basic profile). We use that data only to create and identify your account and to email you as described above. We do not share it with anyone except the service providers listed below, and we do not use it for advertising.</p>
@@ -74,11 +80,12 @@
 <li><strong>Supabase</strong> stores account records and handles sign-in sessions.</li>
 <li><strong>Amazon Web Services</strong> sends and receives our email.</li>
 <li><strong>GitHub Pages</strong> hosts this website.</li>
+<li><strong>Google Analytics</strong> counts visits and feature use, as described above.</li>
 <li><strong>Google</strong> and <strong>Apple</strong> provide the sign-in buttons. Their sign-in code loads on the sign-in screen and is covered by their own privacy policies.</li>
 </ul>
 
 <h2>Cookies and local storage</h2>
-<p>We do not set advertising or tracking cookies. The practice app uses your browser's local storage to keep you signed in and to save your progress. Google and Apple may set their own cookies when you use their sign-in.</p>
+<p>We do not set advertising cookies. Google Analytics sets cookies to tell one visit from another. The practice app uses your browser's local storage to keep you signed in and to save your progress. Google and Apple may set their own cookies when you use their sign-in.</p>
 
 <h2>Keeping and deleting your data</h2>
 <p>We keep your account details until you delete your account. You can delete it at any time in the app under Settings, Account, Delete account. That removes your account record and email address from our systems. You can also email <a href="mailto:coach@journeymanelectriciantest.com">coach@journeymanelectriciantest.com</a> and we will delete it for you. Progress stored on your device is removed with Settings, Reset progress, or by clearing the site's data in your browser or deleting the app.</p>

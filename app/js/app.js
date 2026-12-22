@@ -5,6 +5,7 @@ import { Access } from "./lib/access.js";
 import { upgrade } from "./views/upgrade.js";
 import { loadStates } from "./data.js";
 import { h, icon } from "./dom.js";
+import { track, screen, setUser } from "./lib/analytics.js";
 import { home, onboarding, settings, progress } from "./views/main.js";
 import { practiceHub, topicQuiz, drillQuiz, lawHome, lawQuiz, calcHome, calcQuiz, flashcards, mistakesQuiz, bookmarksHome, bookmarksQuiz } from "./views/practice.js";
 import { mockHome, mockRun, mockResult } from "./views/mock.js";
@@ -12,29 +13,29 @@ import { mockHome, mockRun, mockResult } from "./views/mock.js";
 const view = document.getElementById("view");
 const tabs = document.getElementById("tabs");
 
-// [pattern, view, active tab (null hides the tab bar)]
+// [pattern, view, active tab (null hides the tab bar), name sent to analytics]
 const ROUTES = [
-  [/^\/signin$/, signin, null],
-  [/^\/reset$/, reset, null],
-  [/^\/upgrade$/, upgrade, null],
-  [/^\/$/, home, "home"],
-  [/^\/onboarding(?:\/([A-Z]{2}))?$/, onboarding, null],
-  [/^\/practice$/, practiceHub, "home"],
-  [/^\/practice\/topic\/(\w+)$/, topicQuiz, "home"],
-  [/^\/drills$/, drillQuiz, "home"],
-  [/^\/flashcards$/, flashcards, "home"],
-  [/^\/calc$/, calcHome, "home"],
-  [/^\/calc\/(\w+)\/(\w+)$/, calcQuiz, "home"],
-  [/^\/law$/, lawHome, "home"],
-  [/^\/law\/quiz(?:\/([\w-]+))?$/, lawQuiz, "home"],
-  [/^\/mistakes$/, mistakesQuiz, "home"],
-  [/^\/bookmarks$/, bookmarksHome, "home"],
-  [/^\/bookmarks\/quiz$/, bookmarksQuiz, "home"],
-  [/^\/mock$/, mockHome, "mock"],
-  [/^\/mock\/run$/, mockRun, null],
-  [/^\/mock\/result\/([\w-]+)$/, mockResult, "mock"],
-  [/^\/progress$/, progress, "progress"],
-  [/^\/settings$/, settings, "settings"],
+  [/^\/signin$/, signin, null, "signin"],
+  [/^\/reset$/, reset, null, "reset"],
+  [/^\/upgrade(?:\/(\w+))?$/, upgrade, null, "upgrade"],
+  [/^\/$/, home, "home", "study"],
+  [/^\/onboarding(?:\/([A-Z]{2}))?$/, onboarding, null, "onboarding"],
+  [/^\/practice$/, practiceHub, "home", "practice"],
+  [/^\/practice\/topic\/(\w+)$/, topicQuiz, "home", "practice_quiz"],
+  [/^\/drills$/, drillQuiz, "home", "drill"],
+  [/^\/flashcards$/, flashcards, "home", "flashcards"],
+  [/^\/calc$/, calcHome, "home", "calc"],
+  [/^\/calc\/(\w+)\/(\w+)$/, calcQuiz, "home", "calc_quiz"],
+  [/^\/law$/, lawHome, "home", "law"],
+  [/^\/law\/quiz(?:\/([\w-]+))?$/, lawQuiz, "home", "law_quiz"],
+  [/^\/mistakes$/, mistakesQuiz, "home", "mistakes"],
+  [/^\/bookmarks$/, bookmarksHome, "home", "bookmarks"],
+  [/^\/bookmarks\/quiz$/, bookmarksQuiz, "home", "bookmarks_quiz"],
+  [/^\/mock$/, mockHome, "mock", "mock_list"],
+  [/^\/mock\/run$/, mockRun, null, "mock_exam"],
+  [/^\/mock\/result\/([\w-]+)$/, mockResult, "mock", "mock_result"],
+  [/^\/progress$/, progress, "progress", "progress"],
+  [/^\/settings$/, settings, "settings", "settings"],
 ];
 
 const ICONS = {
@@ -83,7 +84,7 @@ async function emailLink() {
   if (link.error || link.type === "recovery") { ctx.recovery = link; show("#/reset"); return; }
   show("#/");
   if (link.type !== "signup" && link.type !== "magiclink") return;
-  try { await ctx.auth.signInWithLink(link); ctx.auth.welcome(); await ctx.access.refresh(); }
+  try { await ctx.auth.signInWithLink(link); track("login", { method: "email" }); ctx.auth.welcome(); await ctx.access.refresh(); }
   catch { if (!ctx.auth.signedIn) { ctx.recovery = { error: "expired" }; show("#/reset"); } }
 }
 
@@ -94,9 +95,9 @@ async function route() {
   const resetting = path === "/reset" && !!ctx.recovery;
   if (!ctx.auth.signedIn && path !== "/signin" && !resetting) { location.replace("#/signin"); return; }
   if (ctx.auth.signedIn && !ctx.cfg && !path.startsWith("/onboarding") && path !== "/signin" && !resetting) { location.replace("#/onboarding"); return; }
-  const match = ROUTES.map(([re, fn, tab]) => [re.exec(path), fn, tab]).find(([m]) => m);
+  const match = ROUTES.map(([re, fn, tab, name]) => [re.exec(path), fn, tab, name]).find(([m]) => m);
   if (!match) { location.replace("#/"); return; }
-  const [m, fn, tab] = match;
+  const [m, fn, tab, name] = match;
   const mine = ++token;
   if (ctx.cleanup) { try { ctx.cleanup(); } catch { /* ignore */ } }
   ctx.cleanup = null; ctx.keys = null;
@@ -112,6 +113,8 @@ async function route() {
   document.body.classList.toggle("full", fn === signin || fn === reset);
   renderTabs(tab);
   window.scrollTo(0, 0);
+  if (ctx.auth.signedIn) setUser({ state: ctx.store.state || "none", plan: ctx.access.info.plan || "free" });
+  screen(name);
 }
 
 document.addEventListener("keydown", (e) => {
