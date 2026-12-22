@@ -63,7 +63,7 @@ export function itemTools(ctx, id, { report = true, state = ctx.store.state } = 
   const text = (on) => (on ? "★ Bookmarked" : "☆ Bookmark");
   const on = ctx.store.isBookmarked(id);
   const b = h("button", { class: "btn", type: "button", "aria-pressed": String(on), onclick: () => {
-    const now = ctx.store.toggleBookmark(id); b.setAttribute("aria-pressed", String(now)); b.textContent = text(now);
+    const now = ctx.store.toggleBookmark(id); if (now) track("question_saved"); b.setAttribute("aria-pressed", String(now)); b.textContent = text(now);
   } }, text(on));
   return h("div", { class: "qtools" }, b, report ? h("a", { class: "btn", href: reportHref(id, state, VERSION) }, "Report a problem") : null);
 }
