@@ -275,3 +275,17 @@ h3.step > span:last-child { padding-top: 8px; }
 @media print {
   .site-header nav, .band, .side-card.dark, .site-footer nav { display: none; }
 }
+
+/* Bar chart in a guide: label, bar, value. The values are text, so it reads without the bars. */
+.bars { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 16px 18px; margin: 16px 0 24px; }
+.bars p { margin: 0; }
+.bars .bars-title { margin-bottom: 10px; }
+.bars .bars-note { margin-top: 10px; color: var(--muted); font-size: .85rem; line-height: 1.45; }
+.bar-row { display: grid; grid-template-columns: minmax(0, 15em) minmax(60px, 1fr) 5.5em; gap: 10px; align-items: center; padding: 5px 0; font-size: .9rem; line-height: 1.3; }
+.bar-track { display: block; }
+.bar { display: block; height: 14px; border-radius: 4px; background: var(--accent); }
+.bar-value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+@media (max-width: 560px) {
+  .bar-row { grid-template-columns: minmax(0, 1fr) 5.5em; }
+  .bar-label { grid-column: 1 / -1; }
+}
