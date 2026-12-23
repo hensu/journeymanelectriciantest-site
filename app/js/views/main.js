@@ -3,7 +3,10 @@ import { STATE_CODES, DISCLAIMER, APP_NAME, VERSION, topicLabel, OPTIONAL_LABEL,
 import { dueIds } from "../lib/leitner.js";
 import { WEAK_MIN_ATTEMPTS, WEAK_BELOW } from "../lib/store.js";
 import { planLabel } from "./upgrade.js";
-import { FREE_DAILY } from "../lib/access.js";
+import { FREE_DAILY, dayKey } from "../lib/access.js";
+import { EXAM_WHEN, CALC_FEEL, FOCUS_MIXED, PLAN_URGENCY, labelOf } from "../lib/plan.js";
+import { TYPE_LABELS, DIFFICULTIES } from "../lib/generators.js";
+import { calcAvailable } from "./practice.js";
 import { track } from "../lib/analytics.js";
 
 const NOT_PUBLISHED = "Not published";
@@ -92,6 +95,18 @@ const tile = (href, d, title, sub) => h("a", { class: "tile", href }, h("span", 
 const rowTile = (href, ic, title, sub) => h("a", { class: "rowtile", href }, ic,
   h("span", { class: "grow" }, h("b", null, title), h("span", { class: "sub" }, sub)), icon(ICON.arrow, "ic go"));
 
+
+// What the plan's focus is called and where its practice starts: one calculation type, all calculations, or mixed practice.
+// A type this state cannot show at any difficulty falls back to all calculations.
+export function planFocus(ctx, plan) {
+  if (plan.focus === FOCUS_MIXED) return { label: "Mixed practice", href: "#/practice/topic/mixed" };
+  const level = plan.calcFeel === "none" ? "easy" : "medium";
+  const d = TYPE_LABELS[plan.focus] ? [level, ...DIFFICULTIES].find((x) => calcAvailable(ctx, plan.focus, x)) : null;
+  return d ? { label: TYPE_LABELS[plan.focus], href: `#/calc/${plan.focus}/${d}`, type: true } : { label: "Calculations", href: `#/calc/mixed/${level}` };
+}
+// [value, label] pairs as a row of small tiles.
+export const planTiles = (...tiles) => h("div", { class: "plantiles" }, tiles.map(([value, label]) => h("div", null, h("b", null, value), h("span", null, label))));
+
 export async function home(ctx) {
   const cfg = ctx.cfg; const st = ctx.store;
   const [knowledge, drills, cards, law] = await Promise.all([loadKnowledge(ctx), loadDrills(ctx), loadFlashcards(ctx), loadLawVisible(ctx)]);
@@ -124,8 +139,13 @@ export async function home(ctx) {
 
   const mins = totalMins(cfg); const pass = passPct(cfg);
   const left = ctx.access.unlimited ? null : ctx.access.questionsLeft(st);
+  const plan = st.plan; const focus = plan ? planFocus(ctx, plan) : null;
   return h("div", { class: "home" },
     h("a", { class: "statepill phone", href: "#/onboarding", "aria-label": `${cfg.state_name}, ${cfg.nec_edition} code. Change state` }, `${cfg.state_name} · ${cfg.nec_edition} code`),
+    plan ? h("section", { class: "card pad plan" }, h("h2", { class: "kicker" }, "Your plan"),
+      PLAN_URGENCY[plan.examWhen] ? h("p", { class: "note" }, PLAN_URGENCY[plan.examWhen]) : null,
+      planTiles([`${Math.min(st.answeredOn(dayKey(Date.now())), plan.dailyTarget)} of ${plan.dailyTarget}`, "questions today"], [labelOf(EXAM_WHEN, plan.examWhen), "exam window"], [focus.label, "focus"]),
+      h("p", { class: "cta" }, h("a", { class: "btn primary", href: focus.href }, "Start today's practice", icon(ICON.arrow)))) : null,
     h("div", { class: "herorow" },
       h("section", { class: "card pad hero" }, hero),
       h("section", { class: "card pad exam" }, h("p", { class: "kicker" }, "Your exam"), h("h2", null, cfg.exam_name),
@@ -196,10 +216,22 @@ let versionTaps = 0;
 export async function settings(ctx) {
   const cfg = ctx.cfg; const st = ctx.store;
   const tap = () => { if (++versionTaps >= 7) { versionTaps = 0; st.setDev(!st.dev); ctx.rerender(); } };
+  // Exam date and calculation feel. The focus and the daily target follow from them.
+  const plan = st.plan;
+  const savePlan = () => { if (when.value && feel.value) { st.setPlan({ ...(plan || {}), examWhen: when.value, calcFeel: feel.value }); ctx.rerender(); } };
+  const select = (id, list, value) => h("select", { id, onchange: savePlan }, value ? null : h("option", { value: "" }, "Choose one"),
+    list.map(([v, label]) => h("option", { value: v, selected: v === value }, label)));
+  const when = select("plan-when", EXAM_WHEN, plan?.examWhen), feel = select("plan-feel", CALC_FEEL, plan?.calcFeel);
   return h("div", { class: "narrow" }, h("h1", null, "Account and settings"),
     h("h2", null, "State"),
     h("ul", { class: "list" }, linkRow("#/onboarding", cfg.state_name, examShape(cfg), "Change")),
     h("details", { class: "card" }, h("summary", { style: "cursor:pointer;font-weight:600;min-height:28px" }, `${cfg.state_name} exam details`), examFacts(cfg)),
+    h("h2", null, "Study plan"),
+    h("div", { class: "card" },
+      h("div", { class: "si-form" },
+        h("div", { class: "si-field" }, h("label", { for: "plan-when" }, "When is your exam?"), when),
+        h("div", { class: "si-field" }, h("label", { for: "plan-feel" }, "How do the calculations feel?"), feel)),
+      h("p", { class: "small muted" }, plan ? `Focus: ${planFocus(ctx, plan).label} · ${plan.dailyTarget} questions a day` : "Answer both to get a plan on your Study screen.")),
     st.dev ? [h("h2", null, "Developer"), h("div", { class: "card" },
       h("label", { class: "field" }, h("input", { type: "checkbox", checked: true, onchange: () => { st.setDev(false); ctx.rerender(); } }), "Show needs-review items"),
       h("p", { class: "small muted" }, "Items flagged for expert review are included everywhere, in practice and in practice exams. Turn off for normal use."))] : null,

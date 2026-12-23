@@ -56,6 +56,13 @@ export function explain(q) {
   ];
 }
 
+// Right or wrong, then the reason. Shown once a question is answered.
+export function feedbackCard(q, picked) {
+  return h("div", { class: "feedback card", role: "status" },
+    h("p", { class: `verdict ${picked === q.correct ? "good" : "bad"}` }, picked === q.correct ? "Correct" : `Not quite. The answer is ${q.correct}.`),
+    explain(q));
+}
+
 // Bookmark toggle and (optionally) the report link for a question with a stable id.
 // Generated calculation questions have no id and get neither.
 export function itemTools(ctx, id, { report = true, state = ctx.store.state } = {}) {
@@ -96,9 +103,7 @@ export function quizView(ctx, { title, mode = "practice", topic = "all", eyebrow
   function show() {
     const total = source.total;
     const answered = picked !== null;
-    const fb = answered ? h("div", { class: "feedback card", role: "status" },
-      h("p", { class: `verdict ${picked === q.correct ? "good" : "bad"}` }, picked === q.correct ? "Correct" : `Not quite. The answer is ${q.correct}.`),
-      explain(q)) : null;
+    const fb = answered ? feedbackCard(q, picked) : null;
     let hintBox = null;
     if (q.hint && !answered) {
       hintBox = h("p", null, h("button", { class: "btn", type: "button", onclick: (e) => e.currentTarget.replaceWith(h("span", { class: "note", style: "display:block" }, q.hint)) }, "Show hint"));

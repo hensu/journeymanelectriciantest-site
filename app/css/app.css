@@ -346,7 +346,7 @@ body.full #view { max-width: none; padding: 0; }
 .si-brand { display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--ink); text-decoration: none; font-size: 1.06rem; }
 .si-brand img { width: 40px; height: 40px; }
 .si-dark h1 { margin: 0 0 16px; font-size: 1.8rem; line-height: 1.1; }
-.si-dark h1 span { color: #14130F; background: #F5A300; padding: 0 0.16em; border-radius: 0.14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.si-dark h1 span, .ob-hero span { color: #14130F; background: #F5A300; padding: 0 0.16em; border-radius: 0.14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .si-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .si-points li { display: flex; gap: 10px; align-items: flex-start; }
 .si-points .ic { color: var(--accent-text); stroke-width: 3; width: 20px; height: 20px; margin-top: 3px; }
@@ -365,7 +365,7 @@ body.full #view { max-width: none; padding: 0; }
 .si-field { display: grid; gap: 6px; }
 .si-field[hidden] { display: none; }
 .si-field label { font-size: 0.94rem; font-weight: 650; }
-.si-field input { width: 100%; min-height: 50px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid color-mix(in srgb, var(--muted) 70%, var(--bg)); background: var(--surface); color: var(--ink); font: inherit; font-size: max(1rem, 16px); }
+.si-field input, .si-field select { width: 100%; min-height: 50px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid color-mix(in srgb, var(--muted) 70%, var(--bg)); background: var(--surface); color: var(--ink); font: inherit; font-size: max(1rem, 16px); }
 .si-field input:focus-visible { border-color: var(--ink); }
 .si-hint { margin: 0; font-size: 0.86rem; }
 .si-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
@@ -382,6 +382,32 @@ body.full #view { max-width: none; padding: 0; }
   .si-light { align-items: center; padding: 48px 24px; }
   .si-box h2 { font-size: 2rem; }
 }
+
+/* before sign-up: one centered column on the paper background */
+.ob { max-width: 480px; margin: 0 auto; }
+.ob-hero { font-size: 2rem; line-height: 1.1; margin: 20px 0 12px; }
+.ob .si-points { margin: 20px 0; }
+.ob-btns { display: grid; gap: 12px; margin: 28px 0 0; }
+.ob-skip { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: flex-end; font-weight: 600; text-decoration: none; }
+button.back { padding: 0; border: 0; background: none; color: var(--accent-text); font: inherit; font-weight: 600; cursor: pointer; }
+.opt .grow { flex: 1; min-width: 0; }
+.opt .sub { display: block; margin-top: 2px; font-size: 0.87rem; color: var(--muted); }
+.plantiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 16px 0; }
+.plantiles > div { min-width: 0; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.plantiles b { display: block; font-size: 1.12rem; line-height: 1.25; overflow-wrap: anywhere; }
+.plantiles span { display: block; margin-top: 2px; line-height: 1.3; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+.ob .plantiles { grid-template-columns: 1fr 1fr; }
+.home .plan { margin: 0 0 16px; }
+.plan .plantiles { margin: 12px 0 0; } .plan .plantiles > div { background: var(--bg); }
+.plan .cta { margin: 16px 0 0; }
+@media (max-width: 599px) { .plan .cta .btn { width: 100%; } }
+.ob-note { min-height: 1.5em; margin: 16px 0 0; font-weight: 600; }
+.ob-build .meter { margin: 20px 0 4px; }
+.ob-build .si-points li { color: var(--muted); } .ob-build .si-points .ic { opacity: 0.25; }
+.ob-build .si-points li.done { color: var(--ink); } .ob-build .si-points li.done .ic { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) { .ob-build .meter > i { transition: width 2.5s linear; } }
+.ob .note, .plan .note { margin: 12px 0 0; font-weight: 600; }
+@media (min-width: 900px) { .ob { padding-top: 5vh; } .ob-hero { font-size: 2.5rem; } }
 .signin-btn { min-height: 44px; display: flex; justify-content: center; color-scheme: light; }
 .btn.apple { background: #000; border-color: #000; color: #fff; }
 @media (prefers-color-scheme: dark) { .btn.apple { background: #fff; border-color: #fff; color: #000; } }

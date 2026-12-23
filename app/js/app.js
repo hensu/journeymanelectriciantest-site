@@ -1,6 +1,8 @@
 import { Store } from "./lib/store.js";
 import { Auth, parseAuthHash } from "./lib/auth.js";
 import { signin, reset } from "./views/signin.js";
+import { start } from "./views/start.js";
+import { softPaywallDue } from "./lib/plan.js";
 import { Access } from "./lib/access.js";
 import { upgrade, planLabel } from "./views/upgrade.js";
 import { loadStates } from "./data.js";
@@ -15,7 +17,8 @@ const tabs = document.getElementById("tabs");
 
 // [pattern, view, active tab (null hides the tab bar), name sent to analytics]
 const ROUTES = [
-  [/^\/signin$/, signin, null, "signin"],
+  [/^\/start$/, start, null, "start"],
+  [/^\/signin(?:\/(create))?$/, signin, null, "signin"],
   [/^\/reset$/, reset, null, "reset"],
   [/^\/upgrade(?:\/(\w+))?$/, upgrade, "settings", "upgrade"],
   [/^\/$/, home, "home", "study"],
@@ -112,8 +115,16 @@ async function route() {
   await emailLink();
   const path = (location.hash || "#/").slice(1) || "/";
   const resetting = path === "/reset" && !!ctx.recovery;
-  if (!ctx.auth.signedIn && path !== "/signin" && !resetting) { location.replace("#/signin"); return; }
-  if (ctx.auth.signedIn && !ctx.cfg && !path.startsWith("/onboarding") && path !== "/signin" && !resetting) { location.replace("#/onboarding"); return; }
+  const signingIn = path === "/signin" || path === "/signin/create";
+  // Signing in finishes the pre-sign-up flow. Until then a signed-out visitor starts there, not on the sign-in page.
+  if (ctx.auth.signedIn && !ctx.store.onboarded) ctx.store.setOnboarded();
+  const fresh = !ctx.auth.signedIn && !ctx.store.onboarded;
+  if (!ctx.auth.signedIn && !signingIn && !resetting && !(fresh && path === "/start")) { location.replace(fresh ? "#/start" : "#/signin"); return; }
+  if (ctx.auth.signedIn && !ctx.cfg && !path.startsWith("/onboarding") && !signingIn && !resetting) { location.replace("#/onboarding"); return; }
+  // Once, on the first signed-in landing on Study: the plans screen, with a way to carry on free.
+  if (path === "/" && ctx.cfg && softPaywallDue({ signedIn: ctx.auth.signedIn, enforced: ctx.access.enforced, paid: ctx.access.paid, seen: ctx.store.paywallSeen })) {
+    ctx.store.setPaywallSeen(); location.replace("#/upgrade/post_signup"); return;
+  }
   const match = ROUTES.map(([re, fn, tab, name]) => [re.exec(path), fn, tab, name]).find(([m]) => m);
   if (!match) { location.replace("#/"); return; }
   const [m, fn, tab, name] = match;

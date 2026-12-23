@@ -77,8 +77,9 @@ export async function bookmarksQuiz(ctx) {
 }
 
 export async function topicQuiz(ctx, code) {
-  const items = (await loadKnowledge(ctx)).filter((q) => q.topic_code === code);
-  return quizView(ctx, { topic: code, title: topicLabel(ctx, code), backHref: "#/practice", source: listSource(pickSession(items, ctx.store, SESSION)) });
+  const mixed = code === "mixed"; // every topic together
+  const items = (await loadKnowledge(ctx)).filter((q) => mixed || q.topic_code === code);
+  return quizView(ctx, { topic: code, title: mixed ? "Mixed practice" : topicLabel(ctx, code), backHref: "#/practice", source: listSource(pickSession(items, ctx.store, SESSION)) });
 }
 
 export async function drillQuiz(ctx) {

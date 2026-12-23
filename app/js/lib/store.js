@@ -1,6 +1,8 @@
 // Progress store. Pure logic over a Storage-like object ({ getItem, setItem }), so it runs
 // under Node with a fake and in the browser with localStorage. Everything is one JSON blob.
 
+import { studyPlan } from "./plan.js";
+
 export const STORE_KEY = "kilohm.v1";
 export const WEAK_MIN_ATTEMPTS = 5;
 export const WEAK_BELOW = 0.7;
@@ -17,6 +19,9 @@ const blank = () => ({
   daily: { day: null, n: 0 }, // practice questions answered today (for the free plan's limit)
   bookmarks: {},          // item id -> 1. Not progress: reset() keeps them
   last: null,             // topic key of the last practice answer (not mocks), for "pick up where you left off"
+  onboarded: false,       // the pre-sign-up flow is finished (set at the first sign-in). Not progress: reset() keeps it
+  paywallSeen: false,     // the plans screen offered after sign-up has been shown once. reset() keeps it
+  plan: null,             // study plan: { examWhen, calcFeel, check, missedTypes, focus, dailyTarget }. reset() keeps it
 });
 
 export class Store {
@@ -28,12 +33,24 @@ export class Store {
     if (!this.data.bookmarks || typeof this.data.bookmarks !== "object") this.data.bookmarks = {};
   }
   save() { try { this.storage.setItem(STORE_KEY, JSON.stringify(this.data)); } catch { /* storage full or blocked */ } }
-  reset() { const { state, dev, daily, bookmarks } = this.data; this.data = { ...blank(), state, dev, daily, bookmarks }; this.save(); }
+  reset() { const { state, dev, daily, bookmarks, onboarded, paywallSeen, plan } = this.data; this.data = { ...blank(), state, dev, daily, bookmarks, onboarded, paywallSeen, plan }; this.save(); }
 
   get state() { return this.data.state; }
   setState(code) { this.data.state = code; this.save(); }
   get dev() { return !!this.data.dev; }
   setDev(on) { this.data.dev = !!on; this.save(); }
+
+  get onboarded() { return !!this.data.onboarded; }
+  setOnboarded() { this.data.onboarded = true; this.save(); }
+  get paywallSeen() { return !!this.data.paywallSeen; }
+  setPaywallSeen() { this.data.paywallSeen = true; this.save(); }
+  get plan() { return this.data.plan; }
+  // Saves the answers and re-derives focus and dailyTarget from them, so the two can never drift apart.
+  setPlan(answers) {
+    const { examWhen, calcFeel, check = null, missedTypes = [] } = answers;
+    this.data.plan = { examWhen, calcFeel, check, missedTypes, ...studyPlan({ examWhen, calcFeel, missedTypes }) };
+    this.save(); return this.data.plan;
+  }
 
   // One answered question. topicKey is a topic code ("BRN") or "LAW".
   recordAnswer(topicKey, correct, itemId = null, day = null) {

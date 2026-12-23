@@ -16,7 +16,8 @@ function loadScript(src) {
   });
 }
 
-export async function signin(ctx) {
+// mode "create" (from the pre-sign-up flow) opens the email form ready to create an account.
+export async function signin(ctx, mode) {
   if (ctx.auth.signedIn) { ctx.go("#/"); return h("div"); }
   const status = h("p", { class: "small muted", role: "status", "aria-live": "polite" });
   track("signin_shown");
@@ -51,12 +52,14 @@ export async function signin(ctx) {
     } }, icon(APPLE, "ic fill"), "Continue with Apple");
   }
 
+  const create = mode === "create";
+  const title = h("h2", null, create ? "Create your free account" : "Sign in to start");
   return shell(
-    h("h2", null, "Sign in to start"),
+    title,
     h("p", { class: "si-lead muted" }, "One tap with Google or Apple, or use your email."),
     h("div", { class: "si-btns" }, googleBox, appleBtn),
     h("p", { class: "si-or" }, h("span", null, "or use email")),
-    emailForm(ctx, status),
+    emailForm(ctx, status, create ? (m) => { title.textContent = m === "create" ? "Create your free account" : "Sign in to start"; } : null),
     h("p", { class: "small muted" }, "We use your account only to sign you in and to email you about your exam prep. ",
       h("a", { href: "/privacy/" }, "Privacy"), " · ", h("a", { href: "/terms/" }, "Terms")),
     h("p", { class: "si-legal muted" }, DISCLAIMER));
@@ -82,7 +85,7 @@ const TOO_SHORT = `Password is too short. Use at least ${MIN_PASSWORD} character
 const appUrl = () => location.origin + location.pathname;
 
 // Email and password: sign in, create an account, or ask for a reset link. One form, three modes.
-function emailForm(ctx, status) {
+function emailForm(ctx, status, onMode) {
   let mode = "signin"; let busy = false;
   const say = (text, action) => status.replaceChildren(text, action ? " " : "", action || "");
   const email = h("input", { id: "si-email", name: "email", type: "email", autocomplete: "email", inputmode: "email", autocapitalize: "none", spellcheck: "false", required: true });
@@ -105,7 +108,9 @@ function emailForm(ctx, status) {
     if (m === "create") { pass.setAttribute("minlength", String(MIN_PASSWORD)); pass.setAttribute("aria-describedby", "si-pass-hint"); }
     else { pass.removeAttribute("minlength"); pass.removeAttribute("aria-describedby"); }
     if (!keepStatus) status.textContent = "";
+    if (onMode) onMode(m);
   }
+  if (onMode) setMode("create");
 
   // "Send it again" for the confirm-your-email link.
   const resendBtn = (address) => h("button", { class: "si-link", type: "button", onclick: async () => {

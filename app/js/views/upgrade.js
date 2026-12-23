@@ -12,7 +12,8 @@ export function limitCard(text) {
     h("div", { class: "btns" }, h("a", { class: "btn primary", href: "#/upgrade/limit" }, "See plans"), h("a", { class: "btn", href: "#/" }, "Home")));
 }
 
-// source says where the person came from (limit, home, mock, settings); it is only used for analytics.
+// source says where the person came from (limit, home, mock, settings, post_signup). It goes to analytics, and
+// post_signup (offered once after sign-up, see app.js) adds a "Continue with free" button.
 export async function upgrade(ctx, source) {
   const ac = ctx.access;
   const returning = new URLSearchParams(location.search).has("paid");
@@ -34,7 +35,10 @@ export async function upgrade(ctx, source) {
   }
   const info = ac.info;
   if (!info.active && !returning) track("paywall_shown", { source: source || "direct" });
-  return h("div", { class: "narrow" }, back("#/", "Study"), h("h1", null, info.active ? "You have full access" : "Unlock full access"),
+  const soft = source === "post_signup" && !info.active;
+  const free = () => track("soft_paywall_dismissed");
+  const home = back("#/", "Study"); if (soft) home.addEventListener("click", free);
+  return h("div", { class: "narrow" }, home, h("h1", null, info.active ? "You have full access" : "Unlock full access"),
     status,
     info.active ? h("div", { class: "card" }, h("p", null, planLabel(info)), h("p", { class: "small muted" }, "Sign in with the same account on the iPhone app to use it there too."))
       : h("p", { class: "muted" }, `Free includes ${FREE_DAILY} practice questions a day and practice exam ${FREE_MOCKS} for your state. A plan removes the daily limit and opens every practice exam.`),
@@ -45,6 +49,7 @@ export async function upgrade(ctx, source) {
           h("span", { class: "sub" }, p.note)),
         h("span", { class: "side num" }, url ? p.price : "Soon")));
     })),
+    soft ? h("div", { class: "btns" }, h("a", { class: "btn block", href: "#/", onclick: free }, "Continue with free")) : null,
     h("p", { class: "small muted" }, "Payment is handled by Stripe. One account works on the website and the iPhone app. ",
       h("a", { href: "/terms/" }, "Terms"), " · ", h("a", { href: "/privacy/" }, "Privacy")));
 }
