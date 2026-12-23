@@ -312,10 +312,10 @@ details.card[open] > summary::before { content: "–"; }
 .parts { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
 .part { flex: 1 1 180px; min-width: 0; background: var(--bg); border-radius: 12px; padding: 14px 16px; }
 .part b { display: block; margin-top: 4px; }
-.band { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; margin: 20px 0; padding: 22px 24px; border-radius: var(--radius); border: 1px solid #33312D; background: #14130F; color: #FAF8F3; }
+.band { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; margin: 20px 0; padding: 22px 24px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--accent-soft); color: var(--ink); }
 .band .grow { flex: 1 1 320px; min-width: 0; }
 .band h2 { margin: 0 0 6px; font-size: 1.2rem; }
-.band p { margin: 0; color: #C9C4B8; }
+.band p { margin: 0; color: var(--muted); }
 
 /* progress */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
@@ -340,18 +340,18 @@ details.card[open] > summary::before { content: "–"; }
 .next a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 10px 16px; border-radius: 12px; background: var(--surface); color: var(--ink); font-weight: 700; text-decoration: none; }
 .next a span:last-child { white-space: nowrap; }
 
-/* sign-in: dark pitch panel on top (phones) or on the left (wide), sign-in buttons on the light side */
+/* sign-in: pitch panel (same paper as the site) on top (phones) or on the left (wide), sign-in buttons on the light side */
 body.full #view { max-width: none; padding: 0; }
-.si-dark { background: #14130F; color: #FAF8F3; display: flex; flex-direction: column; gap: 20px; padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 24px max(20px, env(safe-area-inset-left)); }
-.si-brand { display: flex; align-items: center; gap: 12px; min-height: 44px; color: #FAF8F3; text-decoration: none; font-size: 1.06rem; }
+.si-dark { background: var(--bg); color: var(--ink); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 20px; padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 24px max(20px, env(safe-area-inset-left)); }
+.si-brand { display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--ink); text-decoration: none; font-size: 1.06rem; }
 .si-brand img { width: 40px; height: 40px; }
 .si-dark h1 { margin: 0 0 16px; font-size: 1.8rem; line-height: 1.1; }
-.si-dark h1 span { color: #F5A300; }
+.si-dark h1 span { color: #14130F; background: #F5A300; padding: 0 0.16em; border-radius: 0.14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .si-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .si-points li { display: flex; gap: 10px; align-items: flex-start; }
-.si-points .ic { color: #F5A300; stroke-width: 3; width: 20px; height: 20px; margin-top: 3px; }
-.si-states { margin: 0; font-size: 0.86rem; color: #C9C4B8; }
-.si-light { display: flex; justify-content: center; padding: 28px max(20px, env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+.si-points .ic { color: var(--accent-text); stroke-width: 3; width: 20px; height: 20px; margin-top: 3px; }
+.si-states { margin: 0; font-size: 0.86rem; color: var(--muted); }
+.si-light { background: var(--surface); display: flex; justify-content: center; padding: 28px max(20px, env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
 .si-box { width: 100%; max-width: 360px; }
 .si-box h2 { margin: 0 0 6px; font-size: 1.7rem; line-height: 1.15; letter-spacing: -0.015em; }
 .si-lead { margin: 0 0 22px; font-size: 1.04rem; }
@@ -375,7 +375,7 @@ body.full #view { max-width: none; padding: 0; }
 @media (min-width: 880px) {
   .signin { display: flex; min-height: 100vh; min-height: 100dvh; }
   .si-dark, .si-light { flex: 1 1 0; min-width: 0; }
-  .si-dark { padding: 48px; gap: 40px; justify-content: space-between; }
+  .si-dark { padding: 48px; gap: 40px; justify-content: space-between; border-bottom: 0; border-right: 1px solid var(--line); }
   .si-dark h1 { font-size: 2.75rem; margin-bottom: 28px; }
   .si-points { gap: 16px; } .si-points li { font-size: 1.12rem; gap: 12px; } .si-points .ic { width: 22px; height: 22px; }
   .si-states { font-size: 0.9rem; }

@@ -1,15 +1,16 @@
-/* Marketing site. Every page: black band (nav + page intro), then warm paper with white cards. */
+/* Marketing site. Every page is warm paper with white cards; the nav and page intro sit on the same paper. */
 :root {
   --bg: #FAF8F3; --surface: #FFFFFF; --ink: #14130F; --muted: #5F5B52; --line: #E2DED3;
   --accent: #F5A300; --accent-text: #8A5600; --accent-soft: #FFF3D6;
-  --band: #14130F; --band-ink: #FAF8F3; --band-muted: #C9C4B8; --band-line: #14130F;
+  --band: #FAF8F3; --band-ink: #14130F; --band-muted: #5F5B52; --band-line: #E2DED3;
   --radius: 14px; --radius-lg: 16px; --wrap: 1120px; --prose: 720px;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #121110; --surface: #1C1B19; --ink: #F2EFE8; --muted: #A8A397; --line: #33312D;
-    --accent-text: #F5A300; --accent-soft: #2E2408; --band-line: #33312D;
+    --accent-text: #F5A300; --accent-soft: #2E2408;
+    --band: #121110; --band-ink: #F2EFE8; --band-muted: #A8A397; --band-line: #33312D;
   }
 }
 
@@ -33,15 +34,16 @@ a:hover { color: var(--muted); }
 .prose { max-width: var(--prose); }
 .content { padding-bottom: 64px; }
 
-/* Black band: nav + page intro */
+/* Top band: nav + page intro, on the page's own paper */
 .site-header, .hero { background: var(--band); color: var(--band-ink); }
+.site-header { border-bottom: 1px solid var(--band-line); }
 .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 16px; padding-bottom: 16px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--band-ink); font-weight: 700; font-size: 1.15rem; text-decoration: none; letter-spacing: -0.02em; }
 .brand:hover { color: var(--band-ink); }
 .brand img { width: 40px; height: 40px; border-radius: 9px; flex: none; }
 .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; }
 .site-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--band-ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
-.site-nav a:hover { color: var(--accent); }
+.site-nav a:hover { color: var(--accent-text); }
 .site-nav .nav-cta { background: var(--accent); color: #14130F; padding: 0 20px; border-radius: 10px; font-weight: 700; }
 .site-nav .nav-cta:hover { background: #FFB624; color: #14130F; }
 
@@ -50,11 +52,11 @@ a:hover { color: var(--muted); }
 .hero h1 { max-width: 820px; margin: 0; }
 .hero .lede { max-width: 680px; margin: 18px 0 0; font-size: 1.15rem; line-height: 1.5; color: var(--band-muted); }
 .hero .actions { margin: 28px 0 0; }
-.hero .crumbs, .hero .eyebrow { margin: 0 0 6px; font-size: 0.95rem; font-weight: 600; color: var(--accent); }
-.hero .crumbs a { display: inline-block; padding: 10px 0; color: var(--accent); text-decoration: none; }
+.hero .crumbs, .hero .eyebrow { margin: 0 0 6px; font-size: 0.95rem; font-weight: 600; color: var(--accent-text); }
+.hero .crumbs a { display: inline-block; padding: 10px 0; color: var(--accent-text); text-decoration: none; }
 .hero .crumbs a:hover { text-decoration: underline; }
 .hero.state .wrap { padding-bottom: 76px; }
-.amber { color: var(--accent); }
+.amber { color: #14130F; background: var(--accent); padding: 0 0.16em; border-radius: 0.14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 /* Home hero */
 .hero.home .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 48px; padding-top: 40px; padding-bottom: 72px; }
@@ -95,8 +97,8 @@ li { margin-bottom: 6px; }
 .btn:hover { border-color: var(--accent); color: var(--ink); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #14130F; }
 .btn.primary:hover { background: #FFB624; border-color: #FFB624; color: #14130F; }
-.btn.ghost { background: transparent; border-color: #FAF8F3; color: #FAF8F3; }
-.btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn.ghost { background: transparent; border-color: var(--band-ink); color: var(--band-ink); }
+.btn.ghost:hover { border-color: var(--accent); color: var(--band-ink); }
 .btn.small { min-height: 46px; padding: 10px 20px; border-radius: 10px; font-size: 0.95rem; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin: 24px 0 8px; }
 
@@ -126,9 +128,8 @@ li { margin-bottom: 6px; }
 .plans.three .price { margin: 8px 0 6px; }
 .plan .terms { margin: 0; color: var(--muted); line-height: 1.45; }
 .plan .checks { margin: 0; font-size: 1.05rem; }
-.plan.dark { background: #14130F; border-color: var(--band-line); color: #FAF8F3; }
-.plan.dark h3 { color: var(--accent); }
-.plan.dark .checks li::before { border-color: var(--accent); }
+.plan.dark { background: var(--accent-soft); border-color: var(--line); color: var(--ink); }
+.plan.dark h3 { color: var(--accent-text); }
 .plan.pick { border: 3px solid var(--accent); padding: 26px; }
 .badge { display: inline-block; margin: 0 0 10px; background: var(--accent); color: #14130F; font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
 
@@ -166,7 +167,7 @@ li { margin-bottom: 6px; }
 .side-card { padding: 22px; }
 .side-card h2 { margin: 0 0 10px; font-size: 1.05rem; letter-spacing: -0.01em; }
 .side-card p { font-size: 0.95rem; line-height: 1.5; }
-.side-card.dark { background: #14130F; border-color: var(--band-line); color: #FAF8F3; }
+.side-card.dark { background: var(--accent-soft); border-color: var(--line); color: var(--ink); }
 .side-card.dark h2 { font-size: 1.15rem; }
 .side-card.dark p { color: var(--band-muted); }
 .toc ul { list-style: none; padding: 0; margin: 0; }
