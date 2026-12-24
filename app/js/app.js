@@ -5,7 +5,8 @@ import { start } from "./views/start.js";
 import { softPaywallDue } from "./lib/plan.js";
 import { Access } from "./lib/access.js";
 import { upgrade, planLabel } from "./views/upgrade.js";
-import { loadStates } from "./data.js";
+import { loadStates, loadLabels } from "./data.js";
+import { t, setLang, saveLang, preferredLang, currentLang } from "./lib/i18n.js";
 import { h, icon } from "./dom.js";
 import { track, screen, setUser } from "./lib/analytics.js";
 import { home, onboarding, settings, progress } from "./views/main.js";
@@ -47,7 +48,8 @@ const ICONS = {
   progress: "M5 20V11M12 20V4.5M19 20v-6",
   settings: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0",
 };
-const TABS = [["home", "#/", "Study"], ["mock", "#/mock", "Mock exams"], ["progress", "#/progress", "Progress"], ["settings", "#/settings", "Account"]];
+const TABS = [["home", "#/"], ["mock", "#/mock"], ["progress", "#/progress"], ["settings", "#/settings"]];
+const tabLabel = (id) => ({ home: t("Study"), mock: t("Mock exams"), progress: t("Progress"), settings: t("Account") })[id];
 
 // One nav element: a bottom tab bar on phones (the last tab is Account); on wide screens a top bar with the
 // logo and tabs on the left and the state pill and account menu on the right.
@@ -56,26 +58,28 @@ function accountMenu(active) {
   const initial = (email[0] || "?").toUpperCase();
   const paid = ctx.access.paid; const sells = ctx.access.enforced;
   return h("details", { class: "acct" },
-    h("summary", { class: active === "settings" ? "on" : null, "aria-label": `Account${email ? `, signed in as ${email}` : ""}` },
-      h("span", { class: "avatar", "aria-hidden": "true" }, initial), h("span", { class: "who" }, email || "Account")),
+    h("summary", { class: active === "settings" ? "on" : null, "aria-label": email ? t("Account, signed in as {email}", { email }) : t("Account") },
+      h("span", { class: "avatar", "aria-hidden": "true" }, initial), h("span", { class: "who" }, email || t("Account"))),
     h("div", { class: "acct-menu" },
       h("div", { class: "acct-head" }, h("span", { class: "avatar", "aria-hidden": "true" }, initial),
-        h("div", { class: "grow" }, h("b", { class: "who" }, email || "Signed in"), sells ? h("span", { class: "small muted" }, planLabel(ctx.access.info)) : null)),
-      sells && !paid ? h("a", { class: "btn primary block", href: "#/upgrade/settings" }, "Upgrade") : null,
+        h("div", { class: "grow" }, h("b", { class: "who" }, email || t("Signed in")), sells ? h("span", { class: "small muted" }, planLabel(ctx.access.info)) : null)),
+      sells && !paid ? h("a", { class: "btn primary block", href: "#/upgrade/settings" }, t("Upgrade")) : null,
       h("div", { class: "acct-links" },
-        h("a", { href: "#/settings" }, "Account and settings"),
-        sells && paid ? h("a", { href: "#/upgrade/settings" }, "Plans") : null,
-        h("button", { type: "button", onclick: async () => { await ctx.auth.signOut(); ctx.go("#/signin"); } }, "Sign out"))));
+        h("a", { href: "#/settings" }, t("Account and settings")),
+        sells && paid ? h("a", { href: "#/upgrade/settings" }, t("Plans")) : null,
+        h("button", { type: "button", onclick: async () => { await ctx.auth.signOut(); ctx.go("#/signin"); } }, t("Sign out")))));
 }
 function renderTabs(active) {
   document.body.classList.toggle("no-tabs", !active);
   tabs.hidden = !active;
+  tabs.setAttribute("aria-label", t("Main"));
   const cfg = ctx.cfg;
   tabs.replaceChildren(h("div", { class: "tabs-in" },
     h("a", { class: "navbrand", href: "#/" }, h("img", { src: "icon.svg", alt: "" }), h("b", null, "Journeyman")),
-    h("ul", null, TABS.map(([id, href, label]) =>
-      h("li", { class: id === "settings" ? "tab-account" : null }, h("a", { href, "aria-current": id === active ? "page" : null }, icon(ICONS[id], ""), label)))),
-    cfg ? h("a", { class: "statepill", href: "#/onboarding", "aria-label": `${cfg.state_name}, ${cfg.nec_edition} code. Change state` }, `${cfg.state_name} · ${cfg.nec_edition} code`) : null,
+    h("ul", null, TABS.map(([id, href]) =>
+      h("li", { class: id === "settings" ? "tab-account" : null }, h("a", { href, "aria-current": id === active ? "page" : null }, icon(ICONS[id], ""), tabLabel(id))))),
+    cfg ? h("a", { class: "statepill", href: "#/onboarding", "aria-label": t("{state}, {edition} code. Change state", { state: cfg.state_name, edition: cfg.nec_edition }) },
+      t("{state} · {edition} code", { state: cfg.state_name, edition: cfg.nec_edition })) : null,
     ctx.auth.signedIn ? accountMenu(active) : null));
 }
 document.addEventListener("click", (e) => { const d = document.querySelector(".acct[open]"); if (d && !d.contains(e.target)) d.open = false; });
@@ -91,7 +95,24 @@ const ctx = {
   cleanup: null,   // called when the current view is left
   go(hash) { if (location.hash === hash) route(); else location.hash = hash; },
   rerender() { route(); },
+  // Saves the choice as the default, switches every string and the question bank to it, and redraws the screen.
+  // Progress, bookmarks and a practice exam in progress are kept: they hold ids, never text.
+  async setLanguage(code, place) {
+    const changed = code !== currentLang();
+    saveLang(window.localStorage, code);
+    if (changed) await setLang(code);
+    track("language_selected", { language: currentLang(), place });
+    if (!changed) return;
+    try { await loadData(); } catch (e) { console.error(e); }
+    route();
+  },
 };
+// The state configs and the category names of the current language.
+async function loadData() {
+  const [states] = await Promise.all([loadStates(), loadLabels()]);
+  ctx.states = states;
+  const skip = document.querySelector("a.skip"); if (skip) skip.textContent = t("Skip to content");
+}
 
 ctx.access = new Access(window.localStorage, ctx.auth, window.fetch.bind(window));
 const syncAccess = () => { const was = ctx.access.paid; ctx.access.refresh().then(() => { if (ctx.access.paid !== was) route(); }); };
@@ -135,25 +156,35 @@ async function route() {
   try { node = await fn(ctx, ...m.slice(1)); }
   catch (e) {
     console.error(e);
-    node = h("div", null, h("h1", null, "Something went wrong"), h("p", { class: "muted" }, String(e.message || e)),
-      h("p", null, h("a", { class: "btn", href: "#/" }, "Back to Home")));
+    node = h("div", null, h("h1", null, t("Something went wrong")), h("p", { class: "muted" }, String(e.message || e)),
+      h("p", null, h("a", { class: "btn", href: "#/" }, t("Back to Home"))));
   }
   if (mine !== token) return; // a newer navigation won
   view.replaceChildren(node);
   document.body.classList.toggle("full", fn === signin || fn === reset);
   renderTabs(tab);
   window.scrollTo(0, 0);
-  if (ctx.auth.signedIn) setUser({ state: ctx.store.state || "none", plan: ctx.access.info.plan || "free" });
+  if (ctx.auth.signedIn) setUser({ state: ctx.store.state || "none", plan: ctx.access.info.plan || "free", language: currentLang() });
   screen(name);
 }
 
 document.addEventListener("keydown", (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  const t = e.target;
-  if (t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement) return;
+  const el = e.target;
+  if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) return;
   if (ctx.keys) ctx.keys(e);
 });
-window.addEventListener("hashchange", route);
+let ready = false; // the language and the state files are loaded
+window.addEventListener("hashchange", () => { if (ready) route(); });
 
-loadStates().then((states) => { ctx.states = states; if (!states[ctx.store.state]) ctx.store.data.state = null; route(); if (ctx.auth.signedIn) syncAccess(); })
-  .catch((e) => { view.replaceChildren(h("p", { class: "loading" }, `Could not load the app data. ${e.message}`)); });
+// Language first (the saved choice, else the browser's), then the data in that language, then the first screen.
+(async () => {
+  await setLang(preferredLang(window.localStorage, navigator.languages || [navigator.language])).catch(() => setLang("en"));
+  const loading = view.querySelector(".loading"); if (loading) loading.textContent = t("Loading…");
+  try {
+    await loadData();
+    if (!ctx.states[ctx.store.state]) ctx.store.data.state = null;
+    ready = true;
+    route(); if (ctx.auth.signedIn) syncAccess();
+  } catch (e) { view.replaceChildren(h("p", { class: "loading" }, t("Could not load the app data. {error}", { error: e.message }))); }
+})();

@@ -6,6 +6,9 @@
 <title>Texas Journeyman Electrician Exam: Format and Practice Test</title>
 <meta name="description" content="Texas journeyman electrician exam facts: two portions, 59 knowledge and 26 calculation questions, 70% to pass each, 2026 NEC, PSI. Free practice test.">
 <link rel="canonical" href="https://journeymanelectriciantest.com/texas/">
+<link rel="alternate" hreflang="en" href="https://journeymanelectriciantest.com/texas/">
+<link rel="alternate" hreflang="es" href="https://journeymanelectriciantest.com/es/texas/">
+<link rel="alternate" hreflang="x-default" href="https://journeymanelectriciantest.com/texas/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Journeyman Electrician Test">
 <meta property="og:title" content="Texas Journeyman Electrician Exam: Format and Practice Test">
@@ -18,7 +21,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PGM0D0LHZQ"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PGM0D0LHZQ');
-document.addEventListener('click',function(e){var a=e.target.closest('a[href^="/app/"]');if(!a)return;var p={place:a.closest('[data-cta]').dataset.cta,platform:'web'},l=a.closest('[data-plan]');if(l)p.plan=l.dataset.plan;gtag('event','cta_click',p);});
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="/app/"]');if(!a)return;var p={place:a.closest('[data-cta]').dataset.cta,platform:'web',language:document.documentElement.lang},l=a.closest('[data-plan]');if(l)p.plan=l.dataset.plan;gtag('event','cta_click',p);});
 </script>
 </head>
 <body data-cta="state">
@@ -30,6 +33,8 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href^="/
 <a href="/#states">States</a>
 <a href="/#price">Price</a>
 <a href="/blog/">Guides</a>
+<details class="lang"><summary><span class="vh">Language: </span><span class="lang-long">English</span><span class="lang-short" aria-hidden="true">EN</span></summary>
+<ul aria-label="Language"><li><a href="/texas/" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a></li><li><a href="/es/texas/" lang="es-MX" hreflang="es" data-lang="es-MX">Español (México)</a></li><li><a href="/es/texas/" lang="es-PR" hreflang="es" data-lang="es-PR">Español (Puerto Rico)</a></li></ul></details>
 <a class="nav-cta" href="/app/">Start free</a>
 </nav>
 </div>
@@ -125,5 +130,19 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href^="/
 <p>Exam details change. Confirm every requirement with your state board and the current candidate bulletin before you apply or schedule. Nothing on this site is legal or licensing advice.</p>
 </div>
 </footer>
+<script>
+(function(){var K='kilohm.lang',C={'en':['English','EN'],'es-MX':['Español (México)','ES·MX'],'es-PR':['Español (Puerto Rico)','ES·PR']},d=document,pl=d.documentElement.lang==='es'?'es-MX':'en',m=d.querySelector('.lang');
+function get(){try{var v=localStorage.getItem(K);return C[v]?v:null}catch(e){return null}}
+function set(v){try{localStorage.setItem(K,v)}catch(e){}}
+function show(){if(!m)return;var c=get()||pl;m.querySelectorAll('a[data-lang]').forEach(function(a){if(a.dataset.lang===c)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});m.querySelector('.lang-long').textContent=C[c][0];m.querySelector('.lang-short').textContent=C[c][1]}
+function shut(){m.open=false;m.querySelector('summary').focus()}
+show();window.addEventListener('pageshow',show);
+d.addEventListener('click',function(e){var a=e.target.closest('a');
+if(a&&a.dataset.lang){set(a.dataset.lang);if(a.hasAttribute('data-stay')||a.pathname===location.pathname){e.preventDefault();show();shut()}return}
+if(a&&pl!=='en'&&/^\/app\//.test(a.getAttribute('href')||'')&&!get())set(pl);
+if(m&&m.open&&!m.contains(e.target))m.open=false});
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m&&m.open)shut()});
+})();
+</script>
 </body>
 </html>

@@ -9,6 +9,7 @@
 // displayed as tables; the app shows citations.
 
 import { RNG } from "./rng.js";
+import { t, isSpanish } from "./i18n.js";
 
 export const EDITIONS = ["2020", "2023", "2026"];
 export const DIFFICULTIES = ["easy", "medium", "hard"];
@@ -97,6 +98,23 @@ const num = (x, unit = "", nd = 1) => `${fmt(r_(x, nd), nd)} ${unit}`.trim();
 const pyf = (x) => (Number.isInteger(x) ? x.toFixed(1) : String(x)); // how Python prints a float
 const pct100 = (x) => Math.round(x * 100);
 
+// ---- wording helpers. In English each one returns exactly the text the Python reference prints. ----
+// A citation inside a sentence: "Table 310.16" reads "Tabla 310.16" in Spanish.
+export function localRef(ref) {
+  if (!isSpanish() || !ref) return ref;
+  return ref.replace(/\bTable\b/g, "Tabla").replace(/\bChapter\b/g, "Capítulo").replace(/\bArticle\b/g, "Artículo")
+    .replace(/\bAnnex\b/g, "Anexo").replace(/\binformational notes\b/g, "notas informativas");
+}
+const unitWord = (u) => (u === "ohms" ? t("ohms") : u);
+function boxName(b) {
+  const i = b.lastIndexOf(" "); const dims = b.slice(0, i); const kind = b.slice(i + 1);
+  return kind === "square" ? t("{dims} square", { dims }) : kind === "device" ? t("{dims} device", { dims }) : kind === "octagon" ? t("{dims} octagon", { dims }) : b;
+}
+const applianceName = (n) => ({ dishwasher: t("dishwasher"), disposal: t("disposal"), "water heater": t("water heater"), microwave: t("microwave"), compactor: t("compactor") })[n] ?? n;
+const deviceName = (n) => ({ "inverse-time breaker": t("inverse-time breaker"), "dual-element (time-delay) fuse": t("dual-element (time-delay) fuse"), "nontime-delay fuse": t("nontime-delay fuse") })[n] ?? n;
+const electrodeName = (n) => ({ "metal underground water pipe": t("metal underground water pipe"), "building steel": t("building steel"), "ground rod": t("ground rod") })[n] ?? n;
+export const difficultyLabel = (d) => ({ easy: t("easy"), medium: t("medium"), hard: t("hard") })[d] ?? d;
+
 // correct and wrongs are raw values; f(v) -> text. Returns 4 distinct option texts.
 function options(rng, correct, wrongs, f) {
   const ct = f(correct); const seen = new Set([ct]); const w = [];
@@ -154,10 +172,11 @@ const voltage_drop = {
     const vd = mult * K_CU * amps * L / cm;
     const askPct = inp.ask === "percent";
     const pct = vd / volts * 100;
-    const ph = phase === 1 ? "single-phase" : "three-phase";
-    const stem = `A ${ph} ${volts}-V load draws ${amps} A and is supplied by ${sz(size)} copper conductors ` +
-      `${L} ft long (one way). Using K = 12.9, what is the approximate voltage drop` +
-      (askPct ? " as a percentage of the source voltage?" : "?");
+    const ph = phase === 1 ? t("single-phase") : t("three-phase");
+    const sv = { ph, volts, amps, size: sz(size), L };
+    const stem = askPct
+      ? t("A {ph} {volts}-V load draws {amps} A and is supplied by {size} copper conductors {L} ft long (one way). Using K = 12.9, what is the approximate voltage drop as a percentage of the source voltage?", sv)
+      : t("A {ph} {volts}-V load draws {amps} A and is supplied by {size} copper conductors {L} ft long (one way). Using K = 12.9, what is the approximate voltage drop?", sv);
     let correct, wr, f, val, unit;
     if (askPct) {
       correct = pct; wr = [pct * 2 / SQRT3, (2 * K_CU * amps * L / cm) / volts * 100 * 2, pct / 2];
@@ -168,12 +187,12 @@ const voltage_drop = {
     }
     const { opts, letter, ct } = options(rng, correct, wr, f);
     const m = phase === 1 ? "2" : "1.732";
-    const steps = [`Circular mils of ${sz(size)} (Chapter 9, Table 8) = ${fmt(cm)}.`,
+    const steps = [t("Circular mils of {size} (Chapter 9, Table 8) = {cm}.", { size: sz(size), cm: fmt(cm) }),
       `VD = ${m} x K x I x L / CM = ${m} x 12.9 x ${amps} x ${L} / ${fmt(cm)} = ${vd.toFixed(2)} V.`];
-    if (askPct) steps.push(`Percent = ${vd.toFixed(2)} / ${volts} x 100 = ${pct.toFixed(2)}%.`);
+    if (askPct) steps.push(t("Percent = {vd} / {volts} x 100 = {pct}%.", { vd: vd.toFixed(2), volts, pct: pct.toFixed(2) }));
     return q({ type: "voltage_drop", topic_code: "BRN", difficulty: d, stem, options: opts, correct: letter,
       answer_value: val, answer_text: ct, unit, steps,
-      explanation: "Single-phase uses 2KIL/CM, three-phase uses 1.732KIL/CM. Common mistakes: using the wrong multiplier or forgetting to double the one-way length.",
+      explanation: t("Single-phase uses 2KIL/CM, three-phase uses 1.732KIL/CM. Common mistakes: using the wrong multiplier or forgetting to double the one-way length."),
       nec_refs: ["Chapter 9, Table 8", E.vd_notes], inputs: inp, nec_editions: [edition] });
   },
 };
@@ -210,17 +229,18 @@ const conduit_fill = {
       return Math.abs(ia - i) - Math.abs(ib - i) || ib - ia;
     }));
     wrong = [...new Set(wrong)].filter((w) => w !== pick);
-    const { opts, letter, ct } = options(rng, pick, wrong, (s) => `${s} in. EMT`);
+    const { opts, letter, ct } = options(rng, pick, wrong, (s) => t("{s} in. EMT", { s }));
     const desc = mix.map(([s, n]) => `${n} - ${sz(s)}`).join(", ");
-    const stem = `What is the minimum trade size EMT ${nipple ? "nipple (24 in. or less) " : ""}for these THHN copper conductors: ${desc}?`;
+    const stem = nipple ? t("What is the minimum trade size EMT nipple (24 in. or less) for these THHN copper conductors: {desc}?", { desc })
+      : t("What is the minimum trade size EMT for these THHN copper conductors: {desc}?", { desc });
     const p = pct100(pct);
-    const steps = mix.map(([s, n]) => `${sz(s)} THHN area (Chapter 9, Table 5) = ${THHN_AREA[s]} sq in. x ${n} = ${(THHN_AREA[s] * n).toFixed(4)} sq in.`);
-    steps.push(`Total conductor area = ${total.toFixed(4)} sq in.`,
-      `Allowed fill = ${p}% (${nipple ? "nipple, Note 4" : "Chapter 9, Table 1"}).`,
-      `Smallest EMT with ${p}% area >= ${total.toFixed(4)}: ${pick} in. (${EMT_AREA[pick]} x ${pct} = ${(EMT_AREA[pick] * pct).toFixed(3)} sq in.).`);
+    const steps = mix.map(([s, n]) => t("{size} THHN area (Chapter 9, Table 5) = {area} sq in. x {n} = {total} sq in.", { size: sz(s), area: THHN_AREA[s], n, total: (THHN_AREA[s] * n).toFixed(4) }));
+    steps.push(t("Total conductor area = {total} sq in.", { total: total.toFixed(4) }),
+      nipple ? t("Allowed fill = {p}% (nipple, Note 4).", { p }) : t("Allowed fill = {p}% (Chapter 9, Table 1).", { p }),
+      t("Smallest EMT with {p}% area >= {total}: {pick} in. ({area} x {pct} = {prod} sq in.).", { p, total: total.toFixed(4), pick, area: EMT_AREA[pick], pct, prod: (EMT_AREA[pick] * pct).toFixed(3) }));
     return q({ type: "conduit_fill", topic_code: "WIR", difficulty: d, stem, options: opts, correct: letter,
       answer_value: pick, answer_text: ct, unit: "trade size", steps,
-      explanation: "Add conductor areas from Table 5, then compare with the raceway's allowable fill area from Table 4 at the Table 1 percentage. Common mistakes: using 53% for several conductors or total area instead of the 40% column.",
+      explanation: t("Add conductor areas from Table 5, then compare with the raceway's allowable fill area from Table 4 at the Table 1 percentage. Common mistakes: using 53% for several conductors or total area instead of the 40% column."),
       nec_refs: ["Chapter 9, Table 1", "Chapter 9, Table 4", "Chapter 9, Table 5"], inputs: { mix, nipple } });
   },
 };
@@ -261,7 +281,7 @@ const box_fill = {
       let cand = smaller.slice(0, 2).concat(larger.slice(0, 2));
       cand = cand.concat(wrongs.filter((b) => !cand.includes(b))).slice(0, 3);
       cand = cand.sort((a, b) => (BOX_VOL[a] > fit[1]) - (BOX_VOL[b] > fit[1])).slice(0, 3);
-      o = options(rng, fit[0], cand, (b) => `${b} (${pyf(BOX_VOL[b])} cu in.)`);
+      o = options(rng, fit[0], cand, (b) => `${boxName(b)} (${pyf(BOX_VOL[b])} cu in.)`);
       ans = fit[0]; unit = "box";
     } else {
       const other = COND_VOL[size === "14" ? "12" : "14"];
@@ -272,22 +292,25 @@ const box_fill = {
       o = options(rng, need, wr, (x) => num(x, "cu in.", 2));
       ans = r_(need, 2); unit = "cu in.";
     }
-    const parts = [`${insulated} insulated ${size} AWG conductors`];
-    if (devices) parts.push(`${devices} device${devices > 1 ? "s" : ""} on ${devices > 1 ? "separate yokes" : "a yoke"}`);
-    if (clamps) parts.push("internal cable clamps");
-    if (egcs) parts.push(`${egcs} equipment grounding conductor${egcs > 1 ? "s" : ""}`);
-    if (studs) parts.push("one luminaire stud");
-    const stem = "A metal box contains " + parts.join(", ") + ". " +
-      (askBox ? "Which is the smallest listed metal box that can hold them?" : "What minimum box volume is required?");
-    const steps = [`Each ${size} AWG conductor = ${pyf(v)} cu in. (${E.box_tbl}).`,
-      `Count: ${insulated} conductors` + (devices ? ` + ${2 * devices} for device(s) (2 each)` : "") +
-        (clamps ? " + 1 for clamps" : "") + (egcs ? " + 1 for all EGCs together" : "") +
-        (studs ? " + 1 for the stud" : "") + ` = ${count}.`,
-      `Required volume = ${count} x ${pyf(v)} = ${need.toFixed(2)} cu in.`];
-    if (askBox) steps.push(`Smallest box with at least ${need.toFixed(2)} cu in. = ${ans} (${pyf(BOX_VOL[ans])} cu in.).`);
+    const parts = [t("{n} insulated {size} AWG conductors", { n: insulated, size })];
+    if (devices) parts.push(devices > 1 ? t("{n} devices on separate yokes", { n: devices }) : t("{n} device on a yoke", { n: devices }));
+    if (clamps) parts.push(t("internal cable clamps"));
+    if (egcs) parts.push(egcs > 1 ? t("{n} equipment grounding conductors", { n: egcs }) : t("{n} equipment grounding conductor", { n: egcs }));
+    if (studs) parts.push(t("one luminaire stud"));
+    const stem = askBox ? t("A metal box contains {parts}. Which is the smallest listed metal box that can hold them?", { parts: parts.join(", ") })
+      : t("A metal box contains {parts}. What minimum box volume is required?", { parts: parts.join(", ") });
+    const adds = [t("{n} conductors", { n: insulated })];
+    if (devices) adds.push(t("{n} for device(s) (2 each)", { n: 2 * devices }));
+    if (clamps) adds.push(t("1 for clamps"));
+    if (egcs) adds.push(t("1 for all EGCs together"));
+    if (studs) adds.push(t("1 for the stud"));
+    const steps = [t("Each {size} AWG conductor = {v} cu in. ({tbl}).", { size, v: pyf(v), tbl: localRef(E.box_tbl) }),
+      t("Count: {adds} = {count}.", { adds: adds.join(" + "), count }),
+      t("Required volume = {count} x {v} = {need} cu in.", { count, v: pyf(v), need: need.toFixed(2) })];
+    if (askBox) steps.push(t("Smallest box with at least {need} cu in. = {box} ({vol} cu in.).", { need: need.toFixed(2), box: boxName(ans), vol: pyf(BOX_VOL[ans]) }));
     return q({ type: "box_fill", topic_code: "WIR", difficulty: d, stem, options: o.opts, correct: o.letter,
       answer_value: ans, answer_text: o.ct, unit, steps,
-      explanation: "Count conductor volumes under 314.16(B): devices count double, all EGCs count once, clamps count once, studs count once. Common mistakes: counting each EGC or counting a device once.",
+      explanation: t("Count conductor volumes under 314.16(B): devices count double, all EGCs count once, clamps count once, studs count once. Common mistakes: counting each EGC or counting a device once."),
       nec_refs: ["314.16(B)", E.box_tbl, "Table 314.16(A)"], inputs: inp, nec_editions: [edition],
       confidence: E.box_conf, review_check: E.box_conf === "high" ? "" : `${E.box_tbl} designation in the ${edition} NEC` });
   },
@@ -330,12 +353,11 @@ const dwelling_load = {
     const gl = area * va; const base = gl + sa + laundry; const light = lightDemand(base);
     let stem, steps, o, val, unit;
     if (d === "easy") {
-      stem = `A ${fmt(area)} sq ft one-family dwelling has the required two small-appliance circuits and one laundry circuit. ` +
-        `Using the ${edition} NEC standard method, what is the demand load for general lighting, small-appliance, and laundry loads?`;
+      stem = t("A {area} sq ft one-family dwelling has the required two small-appliance circuits and one laundry circuit. Using the {edition} NEC standard method, what is the demand load for general lighting, small-appliance, and laundry loads?", { area: fmt(area), edition });
       const wr = [lightDemand(area * otherVa + sa + laundry), base, lightDemand(gl)];
-      steps = [`General lighting: ${fmt(area)} x ${va} VA = ${fmt(gl)} VA (${E.gl_ref}).`,
-        `Add small-appliance 3,000 VA and laundry 1,500 VA (${E.sa_ref}): ${fmt(base)} VA.`,
-        `Demand (${E.demand_tbl}): first 3,000 at 100% + ${fmt(base - 3000)} x 35% = ${fmt(light)} VA.`];
+      steps = [t("General lighting: {area} x {va} VA = {gl} VA ({ref}).", { area: fmt(area), va, gl: fmt(gl), ref: localRef(E.gl_ref) }),
+        t("Add small-appliance 3,000 VA and laundry 1,500 VA ({ref}): {base} VA.", { ref: E.sa_ref, base: fmt(base) }),
+        t("Demand ({tbl}): first 3,000 at 100% + {rest} x 35% = {light} VA.", { tbl: localRef(E.demand_tbl), rest: fmt(base - 3000), light: fmt(light) })];
       o = options(rng, light, wr, (v) => num(v, "VA", 0));
       val = r_(light, 0); unit = "VA";
     } else {
@@ -345,38 +367,39 @@ const dwelling_load = {
       const dryD = Math.max(5000, dryer); const rngD = rangeDemand(range_kw); const hvac = Math.max(heat, ac);
       const total = light + appD + dryD + rngD + hvac + ev;
       const amps = total / 240;
-      const appTxt = apps.map(([n, v]) => `${n} ${fmt(v)} VA`).join(", ");
-      stem = `A ${fmt(area)} sq ft one-family dwelling (120/240 V) has: a ${range_kw}-kW range, a ${fmt(dryer)}-W dryer, ` +
-        `fastened-in-place appliances (${appTxt}), ${fmt(heat)} W of electric heat and a ${fmt(ac)}-VA air conditioner` +
-        (ev ? `, and a ${fmt(evName)}-W EV charger` : "") + `. Using the ${edition} NEC standard method, `;
+      const appTxt = apps.map(([n, v]) => `${applianceName(n)} ${fmt(v)} VA`).join(", ");
+      const sv = { area: fmt(area), range_kw, dryer: fmt(dryer), apps: appTxt, heat: fmt(heat), ac: fmt(ac), edition,
+        ev: ev ? t(", and a {w}-W EV charger", { w: fmt(evName) }) : "" };
       let svc, rating;
       if (d === "medium") {
-        stem += "what is the calculated load in amperes?";
+        stem = t("A {area} sq ft one-family dwelling (120/240 V) has: a {range_kw}-kW range, a {dryer}-W dryer, fastened-in-place appliances ({apps}), {heat} W of electric heat and a {ac}-VA air conditioner{ev}. Using the {edition} NEC standard method, what is the calculated load in amperes?", sv);
         const wr = [(total - hvac + heat + ac) / 240, (light + appSum + dryD + rngD + hvac + ev) / 240, (total + gl / 2) / 240];
         o = options(rng, amps, wr, (v) => num(v, "A", 1)); val = r_(amps, 1); unit = "A";
       } else {
         const row = T310_12_CU.find(([a]) => a >= amps - 1e-9);
         svc = row ? row[1] : "400"; rating = row ? row[0] : 400;
-        stem += "what is the minimum size copper service-entrance conductor using Table 310.12 (83% rule)?";
+        stem = t("A {area} sq ft one-family dwelling (120/240 V) has: a {range_kw}-kW range, a {dryer}-W dryer, fastened-in-place appliances ({apps}), {heat} W of electric heat and a {ac}-VA air conditioner{ev}. Using the {edition} NEC standard method, what is the minimum size copper service-entrance conductor using Table 310.12 (83% rule)?", sv);
         const w0 = T310_12_CU.find(([a]) => a >= (total * 1.25) / 240);
         o = sizeOptions(rng, svc, [w0 ? w0[1] : "400", minSize(amps, 1), minSize(amps, 0)]); val = svc; unit = "size";
       }
-      steps = [`General lighting ${fmt(area)} x ${va} = ${fmt(gl)} VA (${E.gl_ref}); + 3,000 small appliance + 1,500 laundry = ${fmt(base)} VA.`,
-        `${E.demand_tbl} demand: ${fmt(light)} VA.`,
-        `Fastened appliances: ${fmt(appSum)} VA` + (apps.length >= 4 ? ` x 75% (4 or more) = ${fmt(appD)} VA.` : " at 100% (fewer than 4)."),
-        `Dryer: larger of 5,000 or nameplate = ${fmt(dryD)} VA (${E.dryer_ref}).`,
-        `Range ${range_kw} kW: ${E.range_tbl} Col C = ${fmt(rngD)} VA.`,
-        `Heat ${fmt(heat)} vs A/C ${fmt(ac)}: use the larger = ${fmt(hvac)} VA (${E.noncoinc_ref}).`];
-      if (ev) steps.push(`EV charger = ${fmt(ev)} VA (${E.ev_ref}: ` + (E.ev_rule === "nameplate" ? "nameplate)." : "larger of 7,200 W or nameplate)."));
-      steps.push(`Total = ${fmt(total)} VA / 240 V = ${amps.toFixed(1)} A.`);
-      if (d === "hard") steps.push(`Table 310.12: next rating >= ${amps.toFixed(1)} A is ${rating} A -> ${sz(svc)} Cu.`);
+      steps = [t("General lighting {area} x {va} = {gl} VA ({ref}); + 3,000 small appliance + 1,500 laundry = {base} VA.", { area: fmt(area), va, gl: fmt(gl), ref: localRef(E.gl_ref), base: fmt(base) }),
+        t("{tbl} demand: {light} VA.", { tbl: localRef(E.demand_tbl), light: fmt(light) }),
+        apps.length >= 4 ? t("Fastened appliances: {sum} VA x 75% (4 or more) = {demand} VA.", { sum: fmt(appSum), demand: fmt(appD) })
+          : t("Fastened appliances: {sum} VA at 100% (fewer than 4).", { sum: fmt(appSum) }),
+        t("Dryer: larger of 5,000 or nameplate = {v} VA ({ref}).", { v: fmt(dryD), ref: E.dryer_ref }),
+        t("Range {kw} kW: {tbl} Col C = {v} VA.", { kw: range_kw, tbl: localRef(E.range_tbl), v: fmt(rngD) }),
+        t("Heat {heat} vs A/C {ac}: use the larger = {v} VA ({ref}).", { heat: fmt(heat), ac: fmt(ac), v: fmt(hvac), ref: E.noncoinc_ref })];
+      if (ev) steps.push(E.ev_rule === "nameplate" ? t("EV charger = {v} VA ({ref}: nameplate).", { v: fmt(ev), ref: E.ev_ref })
+        : t("EV charger = {v} VA ({ref}: larger of 7,200 W or nameplate).", { v: fmt(ev), ref: E.ev_ref }));
+      steps.push(t("Total = {total} VA / 240 V = {amps} A.", { total: fmt(total), amps: amps.toFixed(1) }));
+      if (d === "hard") steps.push(t("Table 310.12: next rating >= {amps} A is {rating} A -> {size} Cu.", { amps: amps.toFixed(1), rating, size: sz(svc) }));
     }
-    const evTxt = { nameplate: ", EVSE at nameplate", max7200: ", EVSE at the larger of 7,200 W or nameplate" }[E.ev_rule] ?? "";
+    const evTxt = E.ev_rule === "nameplate" ? t(", EVSE at nameplate") : E.ev_rule === "max7200" ? t(", EVSE at the larger of 7,200 W or nameplate") : "";
     return q({ type: "dwelling_load", topic_code: "SVC", difficulty: d, stem, options: o.opts, correct: o.letter,
       answer_value: val, answer_text: o.ct, unit, steps,
-      explanation: `${edition} NEC standard method (${E.art}): ${va} VA/sq ft lighting, 1,500 VA per small-appliance and laundry circuit, ${E.demand_tbl} demand, 75% for 4+ fastened appliances, dryer min 5,000, range per ${E.range_tbl}, larger of heat or A/C` +
-        evTxt + ". " + (edition === "2026" ? "No 125% factor inside the load calc. " : "") +
-        `Common mistakes: using ${otherVa} VA/sq ft (the other edition's value), adding both heat and A/C, skipping the 75% factor.`,
+      explanation: t("{edition} NEC standard method ({art}): {va} VA/sq ft lighting, 1,500 VA per small-appliance and laundry circuit, {demand_tbl} demand, 75% for 4+ fastened appliances, dryer min 5,000, range per {range_tbl}, larger of heat or A/C{ev}. {no125}Common mistakes: using {other} VA/sq ft (the other edition's value), adding both heat and A/C, skipping the 75% factor.",
+        { edition, art: localRef(E.art), va, demand_tbl: localRef(E.demand_tbl), range_tbl: localRef(E.range_tbl), ev: evTxt,
+          no125: edition === "2026" ? t("No 125% factor inside the load calc. ") : "", other: otherVa }),
       nec_refs: [E.gl_ref, E.sa_ref, E.demand_tbl, E.fixed_ref, E.dryer_ref, E.range_tbl, E.noncoinc_ref, E.ev_ref, "Table 310.12"].filter(Boolean),
       inputs: inp, nec_editions: [edition] });
   },
@@ -399,42 +422,39 @@ const motor_circuit = {
     let stem, o, steps, val, unit, refs;
     if (inp.ask === "conductor_ampacity") {
       const amp = flc * 1.25;
-      stem = `What is the minimum ampacity for branch-circuit conductors supplying a ${hp}-hp, ${volts}-V, three-phase continuous-duty motor?`;
+      stem = t("What is the minimum ampacity for branch-circuit conductors supplying a {hp}-hp, {volts}-V, three-phase continuous-duty motor?", { hp, volts });
       o = options(rng, amp, [flc, flc * 1.15, flc * 1.75], (v) => num(v, "A", 2));
-      steps = [`FLC from Table 430.250 = ${flc} A.`, `125% x ${flc} = ${amp.toFixed(2)} A (430.22).`];
+      steps = [t("FLC from Table 430.250 = {flc} A.", { flc }), `125% x ${flc} = ${amp.toFixed(2)} A (430.22).`];
       val = r_(amp, 2); unit = "A"; refs = ["Table 430.250", "430.22"];
     } else if (inp.ask === "ocpd") {
       const dev = inp.device; const pct = OCPD_PCT[dev];
       const raw = flc * pct; const ans = nextStd(raw);
-      stem = `A ${hp}-hp, ${volts}-V, three-phase squirrel-cage motor (not Design B energy-efficient) is protected by a ${dev}. ` +
-        "Using the basic Table 430.52 percentage and the next-size-up allowance, what is the maximum rating?";
+      stem = t("A {hp}-hp, {volts}-V, three-phase squirrel-cage motor (not Design B energy-efficient) is protected by a {dev}. Using the basic Table 430.52 percentage and the next-size-up allowance, what is the maximum rating?", { hp, volts, dev: deviceName(dev) });
       const wr = [stdAtOrBelow(raw), nextStd(flc * 1.25), nextStd(flc * (pct !== 2.5 ? 2.5 : 1.75))];
       o = options(rng, ans, wr, (v) => `${Math.trunc(v)} A`);
-      steps = [`FLC (Table 430.250) = ${flc} A.`, `${dev}: ${pct100(pct)}% x ${flc} = ${raw.toFixed(1)} A (Table 430.52).`,
-        `Next standard size up (430.52(C)(1) Exc. 1, 240.6(A)) = ${ans} A.`];
+      steps = [t("FLC (Table 430.250) = {flc} A.", { flc }), t("{dev}: {pct}% x {flc} = {raw} A (Table 430.52).", { dev: deviceName(dev), pct: pct100(pct), flc, raw: raw.toFixed(1) }),
+        t("Next standard size up (430.52(C)(1) Exc. 1, 240.6(A)) = {ans} A.", { ans })];
       val = ans; unit = "A"; refs = ["Table 430.250", "Table 430.52", "430.52(C)(1)", "240.6(A)"];
     } else if (inp.ask === "overload") {
       const { fla, sf } = inp; const pct = sf >= 1.15 ? 1.25 : 1.15;
       const ans = fla * pct;
-      stem = `A ${hp}-hp, ${volts}-V three-phase motor has a nameplate FLA of ${pyf(fla)} A and a service factor of ${sf.toFixed(2)}. ` +
-        "What is the maximum setting of a separate overload device under the basic rule?";
+      stem = t("A {hp}-hp, {volts}-V three-phase motor has a nameplate FLA of {fla} A and a service factor of {sf}. What is the maximum setting of a separate overload device under the basic rule?", { hp, volts, fla: pyf(fla), sf: sf.toFixed(2) });
       const wr = [flc * pct, fla * (pct === 1.25 ? 1.15 : 1.25), fla * (pct === 1.25 ? 1.40 : 1.30)];
       o = options(rng, ans, wr, (v) => num(v, "A", 2));
-      steps = [`Overloads use nameplate FLA = ${pyf(fla)} A (430.6(A)(2)).`, `SF ${sf.toFixed(2)} -> ${pct100(pct)}% (430.32(A)(1)).`,
+      steps = [t("Overloads use nameplate FLA = {fla} A (430.6(A)(2)).", { fla: pyf(fla) }), `SF ${sf.toFixed(2)} -> ${pct100(pct)}% (430.32(A)(1)).`,
         `${pyf(fla)} x ${pct} = ${ans.toFixed(2)} A.`];
       val = r_(ans, 2); unit = "A"; refs = ["430.6(A)(2)", "430.32(A)(1)"];
     } else {
       const { fla } = inp; const amp = flc * 1.25; const size = minSize(amp, 1);
-      stem = `What is the minimum THWN copper conductor size (75°C terminations) for a ${hp}-hp, ${volts}-V three-phase motor? ` +
-        `The nameplate FLA is ${pyf(fla)} A.`;
+      stem = t("What is the minimum THWN copper conductor size (75°C terminations) for a {hp}-hp, {volts}-V three-phase motor? The nameplate FLA is {fla} A.", { hp, volts, fla: pyf(fla) });
       o = sizeOptions(rng, size, [minSize(flc, 1), minSize(fla * 1.25, 1), minSize(amp, 0)]);
-      steps = [`Use table FLC, not nameplate: ${flc} A (430.6(A)(1)).`, `125% x ${flc} = ${amp.toFixed(2)} A (430.22).`,
-        `Table 310.16, 75°C column: ${sz(size)} (${T310_16_CU.get(size)[1]} A).`];
+      steps = [t("Use table FLC, not nameplate: {flc} A (430.6(A)(1)).", { flc }), `125% x ${flc} = ${amp.toFixed(2)} A (430.22).`,
+        t("Table 310.16, 75°C column: {size} ({amps} A).", { size: sz(size), amps: T310_16_CU.get(size)[1] })];
       val = size; unit = "size"; refs = ["430.6(A)(1)", "430.22", "Table 310.16"];
     }
     return q({ type: "motor_circuit", topic_code: "MOT", difficulty: d, stem, options: o.opts, correct: o.letter,
       answer_value: val, answer_text: o.ct, unit, steps,
-      explanation: "Conductors and short-circuit protection use the table FLC; overloads use nameplate FLA. Common mistakes: mixing nameplate and table current, rounding the breaker down, or using 125% for short-circuit protection.",
+      explanation: t("Conductors and short-circuit protection use the table FLC; overloads use nameplate FLA. Common mistakes: mixing nameplate and table current, rounding the breaker down, or using 125% for short-circuit protection."),
       nec_refs: refs, inputs: inp });
   },
 };
@@ -456,20 +476,18 @@ const ampacity = {
     const af = amb ? AMBIENT[amb][2] : 1.0;
     const adj = ADJ.find(([n]) => ccc <= n)[1];
     const ans = base * af * adj;
-    const cond = [];
-    if (amb) cond.push(`an ambient temperature of ${amb}°C`);
-    cond.push(`${ccc} current-carrying conductors in the raceway`);
-    let stem = `What is the adjusted ampacity of ${sz(size)} THHN copper (90°C) with ` + cond.join(" and ") + "?";
-    if (d === "hard") stem += " (Give the derated value before checking termination limits.)";
+    let stem = amb ? t("What is the adjusted ampacity of {size} THHN copper (90°C) with an ambient temperature of {amb}°C and {ccc} current-carrying conductors in the raceway?", { size: sz(size), amb, ccc })
+      : t("What is the adjusted ampacity of {size} THHN copper (90°C) with {ccc} current-carrying conductors in the raceway?", { size: sz(size), ccc });
+    if (d === "hard") stem += t(" (Give the derated value before checking termination limits.)");
     const wr = [row[1] * af * adj, base * af, amb ? base * adj : (adj !== 0.7 ? base * 0.7 : base * 0.8)];
     const { opts, letter, ct } = options(rng, ans, wr, (v) => num(v, "A", 2));
-    const steps = [`Table 310.16, 90°C column: ${base} A.`];
-    if (amb) steps.push(`Ambient ${amb}°C factor (90°C column, ${E.amb_tbl}) = ${af}.`);
-    steps.push(`${ccc} CCC adjustment = ${pct100(adj)}% (${E.adj_tbl}).`);
+    const steps = [t("Table 310.16, 90°C column: {base} A.", { base })];
+    if (amb) steps.push(t("Ambient {amb}°C factor (90°C column, {tbl}) = {af}.", { amb, tbl: localRef(E.amb_tbl), af }));
+    steps.push(t("{ccc} CCC adjustment = {pct}% ({tbl}).", { ccc, pct: pct100(adj), tbl: localRef(E.adj_tbl) }));
     steps.push(`${base} x ${pyf(af)} x ${pyf(adj)} = ${ans.toFixed(2)} A.`);
     return q({ type: "ampacity", topic_code: "BRN", difficulty: d, stem, options: opts, correct: letter,
       answer_value: r_(ans, 2), answer_text: ct, unit: "A", steps,
-      explanation: "Start from the 90°C column for derating, multiply by the ambient correction factor and the conductor-count adjustment. Common mistakes: starting at 75°C, or applying only one factor.",
+      explanation: t("Start from the 90°C column for derating, multiply by the ambient correction factor and the conductor-count adjustment. Common mistakes: starting at 75°C, or applying only one factor."),
       nec_refs: ["Table 310.16", E.amb_tbl, E.adj_tbl], inputs: inp, nec_editions: [edition] });
   },
 };
@@ -484,28 +502,27 @@ const feeder_sizing = {
     const cont = inp.cont, non = inp.noncont; const need = cont * 1.25 + non;
     let stem, o, steps, val, unit, refs;
     if (d === "easy") {
-      stem = `A feeder supplies ${cont} A of continuous load and ${non} A of noncontinuous load. What minimum ampacity must the feeder conductors have (before adjustment)?`;
+      stem = t("A feeder supplies {cont} A of continuous load and {non} A of noncontinuous load. What minimum ampacity must the feeder conductors have (before adjustment)?", { cont, non });
       o = options(rng, need, [cont + non, (cont + non) * 1.25, cont + non * 1.25], (v) => num(v, "A", 1));
       steps = [`125% x ${cont} = ${(cont * 1.25).toFixed(1)} A; + ${non} A = ${need.toFixed(1)} A (${FC}).`];
       val = r_(need, 1); unit = "A"; refs = [FC];
     } else if (d === "medium") {
       const ans = nextStd(need);
-      stem = `A feeder carries ${cont} A continuous and ${non} A noncontinuous load. What is the minimum standard overcurrent device rating?`;
+      stem = t("A feeder carries {cont} A continuous and {non} A noncontinuous load. What is the minimum standard overcurrent device rating?", { cont, non });
       o = options(rng, ans, [nextStd(cont + non), nextStd((cont + non) * 1.25), stdAtOrBelow(need)], (v) => `${Math.trunc(v)} A`);
-      steps = [`125% x ${cont} + ${non} = ${need.toFixed(1)} A (${FO}).`, `Next standard rating (240.6(A)) = ${ans} A.`];
+      steps = [`125% x ${cont} + ${non} = ${need.toFixed(1)} A (${FO}).`, t("Next standard rating (240.6(A)) = {ans} A.", { ans })];
       val = ans; unit = "A"; refs = [FO, "240.6(A)"];
     } else {
       const size = minSize(need, 1);
-      stem = `A feeder supplies ${cont} A continuous and ${non} A noncontinuous load. Terminations are rated 75°C. ` +
-        "What is the minimum THWN copper conductor size?";
+      stem = t("A feeder supplies {cont} A continuous and {non} A noncontinuous load. Terminations are rated 75°C. What is the minimum THWN copper conductor size?", { cont, non });
       o = sizeOptions(rng, size, [minSize(cont + non, 1), minSize(need, 0), minSize(need, 2)]);
-      steps = [`Required ampacity = 125% x ${cont} + ${non} = ${need.toFixed(1)} A (${FC}).`,
-        `Table 310.16, 75°C column: ${sz(size)} (${T310_16_CU.get(size)[1]} A) (110.14(C)).`];
+      steps = [t("Required ampacity = 125% x {cont} + {non} = {need} A ({ref}).", { cont, non, need: need.toFixed(1), ref: FC }),
+        t("Table 310.16, 75°C column: {size} ({amps} A) (110.14(C)).", { size: sz(size), amps: T310_16_CU.get(size)[1] })];
       val = size; unit = "size"; refs = [FC, "110.14(C)", "Table 310.16"];
     }
     return q({ type: "feeder_sizing", topic_code: "FDR", difficulty: d, stem, options: o.opts, correct: o.letter,
       answer_value: val, answer_text: o.ct, unit, steps,
-      explanation: `Feeder conductors and OCPDs: 125% of continuous plus 100% of noncontinuous (${edition} NEC ${FC} and ${FO}). Common mistakes: applying 125% to everything or not at all, using the 90°C column.`,
+      explanation: t("Feeder conductors and OCPDs: 125% of continuous plus 100% of noncontinuous ({edition} NEC {fc} and {fo}). Common mistakes: applying 125% to everything or not at all, using the 90°C column.", { edition, fc: FC, fo: FO }),
       nec_refs: refs, inputs: inp, nec_editions: [edition] });
   },
 };
@@ -529,11 +546,11 @@ const gec_egc = {
       const idx = EGC.findIndex(([lim]) => ocpd <= lim); const egc = EGC[idx][1]; const last = EGC.length - 1;
       const wrong = [EGC[Math.max(0, idx - 1)][1], EGC[Math.min(last, idx + 1)][1], EGC[Math.min(last, idx + 2)][1]];
       stem = parallel
-        ? `A feeder protected at ${ocpd} A has its ungrounded conductors run in parallel in two raceways. What minimum copper EGC must be installed in each raceway?`
-        : `What is the minimum copper equipment grounding conductor for a circuit protected by a ${ocpd}-A overcurrent device?`;
+        ? t("A feeder protected at {ocpd} A has its ungrounded conductors run in parallel in two raceways. What minimum copper EGC must be installed in each raceway?", { ocpd })
+        : t("What is the minimum copper equipment grounding conductor for a circuit protected by a {ocpd}-A overcurrent device?", { ocpd });
       o = sizeOptions(rng, egc, wrong);
-      steps = [`Table 250.122: OCPD ${ocpd} A -> ${sz(egc)} copper.`];
-      if (parallel) steps.push("Parallel runs: a full-size EGC (based on the OCPD) goes in each raceway (250.122(F)).");
+      steps = [t("Table 250.122: OCPD {ocpd} A -> {size} copper.", { ocpd, size: sz(egc) })];
+      if (parallel) steps.push(t("Parallel runs: a full-size EGC (based on the OCPD) goes in each raceway (250.122(F))."));
       refs = ["Table 250.122"].concat(parallel ? ["250.122(F)"] : []); val = egc;
     } else {
       const svc = inp.service; const electrode = inp.electrode;
@@ -541,16 +558,16 @@ const gec_egc = {
       const gec = GEC.find(([lim]) => i <= SIZES.indexOf(lim))[1];
       let ans = gec, note = "";
       if (electrode === "ground rod" && ["4", "2", "1/0"].includes(gec)) {
-        ans = "6"; note = "A GEC that is the sole connection to a rod need not be larger than 6 AWG copper (250.66(A)).";
+        ans = "6"; note = t("A GEC that is the sole connection to a rod need not be larger than 6 AWG copper (250.66(A)).");
       }
-      stem = `What is the minimum copper grounding electrode conductor for a service with ${sz(svc)} copper service-entrance conductors, connected to a ${electrode}?`;
+      stem = t("What is the minimum copper grounding electrode conductor for a service with {size} copper service-entrance conductors, connected to a {electrode}?", { size: sz(svc), electrode: electrodeName(electrode) });
       o = sizeOptions(rng, ans, [gec !== ans ? gec : "6", "8", "4", "2"]);
-      steps = [`Table 250.66: ${sz(svc)} Cu service -> ${sz(gec)} Cu GEC.`].concat(note ? [note] : []);
+      steps = [t("Table 250.66: {svc} Cu service -> {gec} Cu GEC.", { svc: sz(svc), gec: sz(gec) })].concat(note ? [note] : []);
       refs = ["Table 250.66"].concat(note ? ["250.66(A)"] : []); val = ans;
     }
     return q({ type: "gec_egc", topic_code: "SVC", difficulty: d, stem, options: o.opts, correct: o.letter,
       answer_value: val, answer_text: o.ct, unit: "size", steps,
-      explanation: "GECs are sized from the largest service conductor (Table 250.66); EGCs from the OCPD rating (Table 250.122). Common mistakes: using the wrong table, or oversizing a rod GEC.",
+      explanation: t("GECs are sized from the largest service conductor (Table 250.66); EGCs from the OCPD rating (Table 250.122). Common mistakes: using the wrong table, or oversizing a rod GEC."),
       nec_refs: refs, inputs: inp, confidence: conf, review_check: rc });
   },
 };
@@ -571,33 +588,33 @@ const theory_3ph = {
     if (mode === "current") {
       const { kva } = inp; const v = inp.volts;
       ans = kva * 1000 / (SQRT3 * v);
-      stem = `What is the full-load current of a ${kva}-kVA, ${v}-V three-phase load?`;
+      stem = t("What is the full-load current of a {kva}-kVA, {v}-V three-phase load?", { kva, v });
       wr = [kva * 1000 / v, kva * 1000 / (3 * v), ans * 1.25];
       steps = [`I = VA / (1.732 x V) = ${fmt(kva * 1000)} / (1.732 x ${v}) = ${ans.toFixed(1)} A.`];
       unit = "A"; nd = 1;
     } else if (mode === "power") {
       const v = inp.volts, i = inp.amps, pf = inp.pf ?? 1.0;
       ans = SQRT3 * v * i * pf / 1000;
-      stem = `A three-phase ${v}-V load draws ${i} A per line` + (pf !== 1.0 ? ` at a power factor of ${pf}` : "") + ". What is the true power in kW?";
+      stem = pf !== 1.0 ? t("A three-phase {v}-V load draws {i} A per line at a power factor of {pf}. What is the true power in kW?", { v, i, pf })
+        : t("A three-phase {v}-V load draws {i} A per line. What is the true power in kW?", { v, i });
       wr = [v * i * pf / 1000, pf !== 1 ? SQRT3 * v * i / 1000 : 3 * v * i / 1000, ans / SQRT3 * 2];
       steps = [`P = 1.732 x V x I x PF = 1.732 x ${v} x ${i} x ${pyf(pf)} = ${fmt(ans * 1000)} W = ${ans.toFixed(2)} kW.`];
       unit = "kW"; nd = 2;
     } else {
       const { kva } = inp; const vp = inp.primary_v ?? 480;
       const ip = kva * 1000 / (SQRT3 * vp); ans = ip * 1.25;
-      stem = `A ${kva}-kVA, ${vp}-V primary, three-phase transformer is protected on the primary only. ` +
-        "What is the maximum primary overcurrent device rating before rounding up?";
+      stem = t("A {kva}-kVA, {vp}-V primary, three-phase transformer is protected on the primary only. What is the maximum primary overcurrent device rating before rounding up?", { kva, vp });
       wr = [ip, ip * 2.5, kva * 1000 / vp * 1.25];
-      steps = [`Primary current = ${fmt(kva * 1000)} / (1.732 x ${vp}) = ${ip.toFixed(1)} A.`,
-        `Primary-only protection: 125% x ${ip.toFixed(1)} = ${ans.toFixed(1)} A (${E.xfmr_tbl}); next standard size permitted = ${nextStd(ans)} A.`];
+      steps = [t("Primary current = {va} / (1.732 x {vp}) = {ip} A.", { va: fmt(kva * 1000), vp, ip: ip.toFixed(1) }),
+        t("Primary-only protection: 125% x {ip} = {ans} A ({tbl}); next standard size permitted = {std} A.", { ip: ip.toFixed(1), ans: ans.toFixed(1), tbl: localRef(E.xfmr_tbl), std: nextStd(ans) })];
       unit = "A"; nd = 1;
     }
     const { opts, letter, ct } = options(rng, ans, wr, (x) => num(x, unit, nd));
     const xf = mode === "transformer";
     return q({ type: "theory_3ph", topic_code: xf ? "EQP" : "THEORY", difficulty: d, stem, options: opts, correct: letter,
       answer_value: r_(ans, nd), answer_text: ct, unit, steps,
-      explanation: "Three-phase: VA = 1.732 x V x I. Common mistakes: dropping the 1.732, using 3 instead of 1.732, or ignoring power factor.",
-      nec_refs: ["Ohm's law / power formulas"].concat(xf ? [E.xfmr_tbl] : []), inputs: inp,
+      explanation: t("Three-phase: VA = 1.732 x V x I. Common mistakes: dropping the 1.732, using 3 instead of 1.732, or ignoring power factor."),
+      nec_refs: [t("Ohm's law / power formulas")].concat(xf ? [E.xfmr_tbl] : []), inputs: inp,
       nec_editions: xf ? [edition] : [...EDITIONS] });
   },
 };
@@ -614,32 +631,32 @@ const pv_evse = {
     let stem, o, steps, val, unit, refs;
     if (inp.mode === "evse") {
       const amps = inp.amps; const ans = nextStd(amps * 1.25);
-      stem = `An EV charger is rated ${amps} A. What is the minimum standard branch-circuit overcurrent device?`;
+      stem = t("An EV charger is rated {amps} A. What is the minimum standard branch-circuit overcurrent device?", { amps });
       const wr = [nextStd(amps), stdAtOrBelow(amps * 1.25 - 0.1), nextStd(amps * 1.5), nextStd(amps * 2)];
       o = options(rng, ans, wr, (v) => `${Math.trunc(v)} A`);
-      steps = ["EVSE is a continuous load (625.41).", `125% x ${amps} = ${(amps * 1.25).toFixed(0)} A (210.20(A)); standard size = ${ans} A (240.6(A)).`];
+      steps = [t("EVSE is a continuous load (625.41)."), t("125% x {amps} = {load} A (210.20(A)); standard size = {ans} A (240.6(A)).", { amps, load: (amps * 1.25).toFixed(0), ans })];
       val = ans; unit = "A"; refs = ["625.41", "210.20(A)", "240.6(A)"];
     } else {
       const { isc, strings } = inp; const imax = isc * strings * 1.25; const amp = imax * 1.25;
       let ans, wr;
       if (d === "hard") {
         ans = amp;
-        stem = `PV output combines ${strings} parallel strings with module Isc = ${isc} A. Before any correction or adjustment, ` +
-          "what minimum conductor ampacity is required?";
+        stem = t("PV output combines {strings} parallel strings with module Isc = {isc} A. Before any correction or adjustment, what minimum conductor ampacity is required?", { strings, isc });
         wr = [imax, isc * strings, isc * strings * 1.25 * 1.25 * 1.25];
-        steps = [`Max current = ${strings} x ${isc} x 1.25 = ${imax.toFixed(2)} A (690.8(A)).`, `Conductor ampacity = 125% x ${imax.toFixed(2)} = ${amp.toFixed(2)} A (690.8(B)).`];
+        steps = [t("Max current = {strings} x {isc} x 1.25 = {imax} A (690.8(A)).", { strings, isc, imax: imax.toFixed(2) }), t("Conductor ampacity = 125% x {imax} = {amp} A (690.8(B)).", { imax: imax.toFixed(2), amp: amp.toFixed(2) })];
       } else {
         ans = imax;
-        stem = `A PV source circuit has ${strings} parallel string${strings > 1 ? "s" : ""} of modules with Isc = ${isc} A. What is the maximum circuit current?`;
+        stem = strings > 1 ? t("A PV source circuit has {strings} parallel strings of modules with Isc = {isc} A. What is the maximum circuit current?", { strings, isc })
+          : t("A PV source circuit has {strings} parallel string of modules with Isc = {isc} A. What is the maximum circuit current?", { strings, isc });
         wr = [isc * strings, amp, isc * 1.25];
-        steps = [`Max current = ${strings} x ${isc} x 1.25 = ${imax.toFixed(2)} A (690.8(A)).`];
+        steps = [t("Max current = {strings} x {isc} x 1.25 = {imax} A (690.8(A)).", { strings, isc, imax: imax.toFixed(2) })];
       }
       o = options(rng, ans, wr, (v) => num(v, "A", 2));
       val = r_(ans, 2); unit = "A"; refs = ["690.8(A)", "690.8(B)"];
     }
     return q({ type: "pv_evse", topic_code: "REN", difficulty: d, stem, options: o.opts, correct: o.letter,
       answer_value: val, answer_text: o.ct, unit, steps,
-      explanation: "EVSE is continuous (125%); PV maximum current is 125% of Isc and conductors carry another 125%. Common mistakes: skipping one 125% factor or applying it twice.",
+      explanation: t("EVSE is continuous (125%); PV maximum current is 125% of Isc and conductors carry another 125%. Common mistakes: skipping one 125% factor or applying it twice."),
       nec_refs: refs, inputs: inp });
   },
 };
@@ -670,26 +687,26 @@ const ohms_law = {
     const mode = inp.mode; let nd = 2, ans, unit, stem, wr, steps;
     if (mode === "voltage") {
       const i = inp.amps, r = inp.ohms; ans = i * r; unit = "V";
-      stem = `A ${r}-ohm resistive load draws ${i} A. What voltage is applied across it?`;
+      stem = t("A {r}-ohm resistive load draws {i} A. What voltage is applied across it?", { r, i });
       wr = [i / r, r !== i * i ? r / i : i + r, i * r * 2];
       steps = [`E = I x R = ${i} x ${r} = ${ans} V.`];
     } else if (mode === "current") {
       const v = inp.volts, r = inp.ohms; ans = v / r; unit = "A";
-      stem = `A ${r}-ohm heating element is connected to ${v} V. How much current does it draw?`;
+      stem = t("A {r}-ohm heating element is connected to {v} V. How much current does it draw?", { r, v });
       wr = [v * r / 100, r / v * 100, v / r / 2];
       steps = [`I = E / R = ${v} / ${r} = ${ans.toFixed(2)} A.`];
     } else if (mode === "resistance") {
       const v = inp.volts, w = inp.watts; ans = v * v / w; unit = "ohms";
-      stem = `A resistive appliance is rated ${fmt(w)} W at ${v} V. What is its resistance when operating?`;
+      stem = t("A resistive appliance is rated {w} W at {v} V. What is its resistance when operating?", { w: fmt(w), v });
       wr = [w / v, v / (w / v) * 2, w / (v * v) * 100];
-      steps = [`R = E² / P = ${v}² / ${fmt(w)} = ${fmt(v * v)} / ${fmt(w)} = ${ans.toFixed(2)} ohms.`];
+      steps = [t("R = E² / P = {v}² / {w} = {vv} / {w} = {ans} ohms.", { v, w: fmt(w), vv: fmt(v * v), ans: ans.toFixed(2) })];
     } else if (mode === "power") {
       const v = inp.volts, i = inp.amps; const r = v / i; ans = i * i * r; unit = "W";
       if (d === "easy" || !Number.isInteger(r)) {
-        stem = `A resistive load on ${v} V draws ${i} A. How much power does it use?`;
+        stem = t("A resistive load on {v} V draws {i} A. How much power does it use?", { v, i });
         steps = [`P = E x I = ${v} x ${i} = ${fmt(ans)} W.`];
       } else {
-        stem = `A ${r}-ohm resistor carries ${i} A. How much power does it dissipate?`;
+        stem = t("A {r}-ohm resistor carries {i} A. How much power does it dissipate?", { r, i });
         steps = [`P = I² x R = ${i}² x ${r} = ${fmt(ans)} W.`];
       }
       wr = [ans / 2, ans * 2, v / i]; nd = 0;
@@ -697,36 +714,36 @@ const ohms_law = {
       const rs = inp.resistors, v = inp.volts; const rt = sum(rs); const i = v / rt;
       if (d === "hard") {
         const k = inp.target_index ?? 0; ans = i * rs[k]; unit = "V";
-        stem = `Resistors of ${rs[0]}, ${rs[1]}, and ${rs[2]} ohms are connected in series across ${v} V. What is the voltage across the ${rs[k]}-ohm resistor?`;
+        stem = t("Resistors of {a}, {b}, and {c} ohms are connected in series across {v} V. What is the voltage across the {rk}-ohm resistor?", { a: rs[0], b: rs[1], c: rs[2], v, rk: rs[k] });
         const mx = Math.max(...rs);
         wr = [v / 3, rs[k] !== mx ? v * rs[k] / mx : v / rt, i];
-        steps = [`R total = ${rs[0]} + ${rs[1]} + ${rs[2]} = ${rt} ohms.`, `I = ${v} / ${rt} = ${i.toFixed(3)} A.`, `E = I x R = ${i.toFixed(3)} x ${rs[k]} = ${ans.toFixed(2)} V.`];
+        steps = [t("R total = {a} + {b} + {c} = {rt} ohms.", { a: rs[0], b: rs[1], c: rs[2], rt }), `I = ${v} / ${rt} = ${i.toFixed(3)} A.`, `E = I x R = ${i.toFixed(3)} x ${rs[k]} = ${ans.toFixed(2)} V.`];
       } else {
         ans = i; unit = "A";
-        stem = `Resistors of ${rs[0]}, ${rs[1]}, and ${rs[2]} ohms are connected in series across ${v} V. What current flows?`;
+        stem = t("Resistors of {a}, {b}, and {c} ohms are connected in series across {v} V. What current flows?", { a: rs[0], b: rs[1], c: rs[2], v });
         const par = 1 / sum(rs.map((x) => 1 / x));
         wr = [v / par, v / rs[0], v / (rt / 3)];
-        steps = [`R total = ${rs[0]} + ${rs[1]} + ${rs[2]} = ${rt} ohms.`, `I = E / R = ${v} / ${rt} = ${ans.toFixed(2)} A.`];
+        steps = [t("R total = {a} + {b} + {c} = {rt} ohms.", { a: rs[0], b: rs[1], c: rs[2], rt }), `I = E / R = ${v} / ${rt} = ${ans.toFixed(2)} A.`];
       }
     } else {
       const rs = inp.resistors, v = inp.volts; const rt = 1 / sum(rs.map((x) => 1 / x)); const mn = Math.min(...rs);
       if ((inp.ask ?? "resistance") === "resistance") {
         ans = rt; unit = "ohms";
-        stem = `Resistors of ${rs[0]}, ${rs[1]}, and ${rs[2]} ohms are connected in parallel. What is the total resistance?`;
+        stem = t("Resistors of {a}, {b}, and {c} ohms are connected in parallel. What is the total resistance?", { a: rs[0], b: rs[1], c: rs[2] });
         wr = [sum(rs), sum(rs) / 3, mn / 2 !== rt ? mn / 2 : mn];
-        steps = [`1/R = 1/${rs[0]} + 1/${rs[1]} + 1/${rs[2]} = ${(1 / rt).toFixed(4)}`, `R total = ${rt.toFixed(2)} ohms (less than the smallest branch).`];
+        steps = [`1/R = 1/${rs[0]} + 1/${rs[1]} + 1/${rs[2]} = ${(1 / rt).toFixed(4)}`, t("R total = {rt} ohms (less than the smallest branch).", { rt: rt.toFixed(2) })];
       } else {
         ans = v / rt; unit = "A";
-        stem = `Resistors of ${rs[0]}, ${rs[1]}, and ${rs[2]} ohms are connected in parallel across ${v} V. What is the total current?`;
+        stem = t("Resistors of {a}, {b}, and {c} ohms are connected in parallel across {v} V. What is the total current?", { a: rs[0], b: rs[1], c: rs[2], v });
         wr = [v / sum(rs), v / Math.max(...rs), v / (sum(rs) / 3)];
-        steps = ["Branch currents: " + rs.map((x) => `${v}/${x} = ${(v / x).toFixed(2)} A`).join(", ") + ".", `Total = ${ans.toFixed(2)} A.`];
+        steps = [t("Branch currents: {list}.", { list: rs.map((x) => `${v}/${x} = ${(v / x).toFixed(2)} A`).join(", ") }), `Total = ${ans.toFixed(2)} A.`];
       }
     }
-    const { opts, letter, ct } = options(rng, ans, wr, (x) => num(x, unit, nd));
+    const { opts, letter, ct } = options(rng, ans, wr, (x) => num(x, unitWord(unit), nd));
     return q({ type: "ohms_law", topic_code: "THEORY", difficulty: d, stem, options: opts, correct: letter,
       answer_value: r_(ans, nd), answer_text: ct, unit, steps,
-      explanation: "Ohm's law: E = I x R; power: P = E x I = I² x R = E²/R. Series resistances add; parallel total is less than the smallest branch. Common mistakes: inverting the ratio, adding parallel resistances, or squaring the wrong quantity.",
-      nec_refs: ["Ohm's law / power formulas (not an NEC rule)"], inputs: inp });
+      explanation: t("Ohm's law: E = I x R; power: P = E x I = I² x R = E²/R. Series resistances add; parallel total is less than the smallest branch. Common mistakes: inverting the ratio, adding parallel resistances, or squaring the wrong quantity."),
+      nec_refs: [t("Ohm's law / power formulas (not an NEC rule)")], inputs: inp });
   },
 };
 
@@ -740,6 +757,8 @@ export const TYPE_LABELS = {
   gec_egc: "Grounding conductor sizing", theory_3ph: "Three-phase and transformers", pv_evse: "PV and EV charging",
   ohms_law: "Ohm's law",
 };
+// The label in the current language. TYPE_LABELS itself stays English (it is read at import time).
+export const typeLabel = (type) => (TYPE_LABELS[type] ? t(TYPE_LABELS[type]) : undefined);
 
 function checkArgs(type, difficulty, edition) {
   if (!GENERATORS[type]) throw new Error(`unknown generator ${type}`);

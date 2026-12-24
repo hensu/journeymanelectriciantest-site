@@ -1,4 +1,6 @@
 // Tiny DOM helper. Text always goes in as text nodes, never as HTML.
+import { t, LANGS, currentLang } from "./lib/i18n.js";
+
 export function h(tag, attrs, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
@@ -24,6 +26,11 @@ export function linkRow(href, title, sub, side) {
   return h("li", null, h("a", { class: "row link", href },
     h("span", { class: "grow" }, h("span", { class: "title" }, title), sub ? h("span", { class: "sub" }, sub) : null),
     side ? h("span", { class: "side" }, side) : null));
+}
+// The languages as one select, each shown in its own name. onPick(code) gets the choice.
+export function langSelect(onPick, id = null) {
+  return h("select", { id, class: "langsel", "aria-label": id ? null : t("Language"), onchange: (e) => onPick(e.target.value) },
+    LANGS.map((l) => h("option", { value: l.code, lang: l.code, selected: l.code === currentLang() }, l.name)));
 }
 // Replace an element's children (null/false entries are skipped, arrays are flattened).
 export function mount(el, ...kids) { el.replaceChildren(); add(el, kids); return el; }

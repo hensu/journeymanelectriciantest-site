@@ -4,6 +4,7 @@ import { MockBuilder, score, rowBreakdown } from "../lib/mock.js";
 import { toQ, optionList, explain, letterOf, itemTools } from "./quiz.js";
 import { passText, fmtMins, totalMins } from "./main.js";
 import { track, onLeave } from "../lib/analytics.js";
+import { t, currentLang } from "../lib/i18n.js";
 
 async function builderFor(ctx, state, dev) {
   const [knowledge, law] = await Promise.all([loadKnowledgeRaw(), loadLaw(state)]);
@@ -22,61 +23,63 @@ export async function mockHome(ctx) {
   const active = st.activeMock;
   const start = (index) => {
     if (!ctx.access.canMock(index)) { ctx.go("#/upgrade/mock"); return; }
-    if (st.activeMock && !confirm("You have a practice exam in progress. Starting a new one discards it.")) return;
+    if (st.activeMock && !confirm(t("You have a practice exam in progress. Starting a new one discards it."))) return;
     st.setActiveMock({ state: cfg.state, index, dev: st.dev, sec: 0, pos: 0, phase: "intro", remainingMs: limitMs(cfg.sections[0]), answers: {}, flags: {}, startedAt: Date.now() });
     track("mock_started", { state: cfg.state, exam: index + 1 });
     ctx.go("#/mock/run");
   };
   const done = st.mocks.filter((m) => m.state === cfg.state);
   const runs = (i) => done.filter((m) => m.index === i);
-  const lastText = (mine) => `Last: ${mine[0].sections.map((s) => `${s.correct}/${s.scored}`).join(" + ")} · taken ${mine.length}x`;
-  const tag = (m) => h("span", { class: `tag ${m.passed ? "pass" : "fail"}` }, m.passed ? "Pass" : "Fail");
+  const lastText = (mine) => t("Last: {scores} · taken {n}x", { scores: mine[0].sections.map((s) => `${s.correct}/${s.scored}`).join(" + "), n: mine.length });
+  const tag = (m) => h("span", { class: `tag ${m.passed ? "pass" : "fail"}` }, m.passed ? t("Pass") : t("Fail"));
   const all = Array.from({ length: cap }, (_, i) => i);
   const open = all.filter((i) => ctx.access.canMock(i)), locked = all.filter((i) => !ctx.access.canMock(i));
   // Featured: the next exam this user can take and has not taken yet (exam 1 on the free plan until it is done).
   const feat = open.find((i) => !runs(i).length) ?? open[0] ?? null;
   const multi = cfg.sections.length > 1; const mins = totalMins(cfg);
   const qCount = (s) => s.items_scored + (s.mock_unscored || 0);
-  const shape = [`${cfg.sections.reduce((n, s) => n + qCount(s), 0)} questions`, mins != null ? fmtMins(mins) : null].filter(Boolean).join(" · ");
+  const shape = [t("{n} questions", { n: cfg.sections.reduce((n, s) => n + qCount(s), 0) }), mins != null ? fmtMins(mins) : null].filter(Boolean).join(" · ");
   const small = (i) => {
     const mine = runs(i); const lock = !ctx.access.canMock(i);
-    return h("button", { class: `rowtile${lock ? " locked" : ""}`, type: "button", "aria-label": lock ? `Practice exam ${i + 1}, needs full access` : null, onclick: () => start(i) },
+    return h("button", { class: `rowtile${lock ? " locked" : ""}`, type: "button", "aria-label": lock ? t("Practice exam {n}, needs full access", { n: i + 1 }) : null, onclick: () => start(i) },
       h("span", { class: `ib${lock ? " gray" : ""}` }, icon(lock ? ICON.lock : ICON.clock)),
-      h("span", { class: "grow" }, h("b", null, `Practice exam ${i + 1}`), h("span", { class: "sub" }, mine.length ? lastText(mine) : shape)),
+      h("span", { class: "grow" }, h("b", null, t("Practice exam {n}", { n: i + 1 })), h("span", { class: "sub" }, mine.length ? lastText(mine) : shape)),
       mine.length ? tag(mine[0]) : null);
   };
   const featMine = feat == null ? [] : runs(feat);
-  return h("div", null, h("h1", null, "Mock exams"),
-    h("p", { class: "lead muted" }, `Built like the ${cfg.exam_name}: same topic mix, question count, time limit and pass mark.`),
-    active ? h("div", { class: "note" }, h("b", null, `In progress: ${active.state} practice exam ${active.index + 1}`),
-      h("div", { class: "btns", style: "margin-bottom:4px" }, h("a", { class: "btn primary", href: "#/mock/run" }, "Resume"),
-        h("button", { class: "btn danger", type: "button", onclick: () => { if (confirm("Discard the practice exam in progress?")) { st.setActiveMock(null); ctx.rerender(); } } }, "Discard"))) : null,
+  return h("div", null, h("h1", null, t("Mock exams")),
+    h("p", { class: "lead muted" }, t("Built like the {exam}: same topic mix, question count, time limit and pass mark.", { exam: cfg.exam_name })),
+    active ? h("div", { class: "note" }, h("b", null, t("In progress: {state} practice exam {n}", { state: active.state, n: active.index + 1 })),
+      h("div", { class: "btns", style: "margin-bottom:4px" }, h("a", { class: "btn primary", href: "#/mock/run" }, t("Resume")),
+        h("button", { class: "btn danger", type: "button", onclick: () => { if (confirm(t("Discard the practice exam in progress?"))) { st.setActiveMock(null); ctx.rerender(); } } }, t("Discard")))) : null,
     feat == null ? null : h("section", { class: "card feature" },
       h("div", { class: "grow" },
-        locked.length ? h("p", { class: "badge" }, "Free") : null,
-        h("h2", null, `Practice exam ${feat + 1}`, featMine.length ? [" ", tag(featMine[0])] : null),
+        locked.length ? h("p", { class: "badge" }, t("Free")) : null,
+        h("h2", null, t("Practice exam {n}", { n: feat + 1 }), featMine.length ? [" ", tag(featMine[0])] : null),
         h("div", { class: "parts" }, cfg.sections.map((s, n) => h("div", { class: "part" },
-          h("span", { class: "kicker" }, multi ? `Part ${n + 1}: ${s.title}` : s.title),
-          h("b", null, [`${qCount(s)} questions`, s.time_limit_min != null ? fmtMins(s.time_limit_min) : null].filter(Boolean).join(" · ")),
-          h("span", { class: "sub" }, `Pass: ${passText(s)}${s.mock_unscored ? ` · ${s.mock_unscored} unscored` : ""}`)))),
-        cfg.pass_rule === "each_section" && multi ? h("p", { class: "small muted" }, "Parts are taken one after the other, each on its own timer. You must pass each part.") : null,
-        cfg.sections.some((s) => s.mock_unscored) ? h("p", { class: "small muted" }, "Unscored questions are mixed in and not marked, like pretest items on the real exam.") : null,
-        h("p", { class: "small muted" }, featMine.length ? `${lastText(featMine)}. ` : "", "Answers show at the end. The clock stops if you leave, and your place is saved.")),
-      h("button", { class: "btn primary lg", type: "button", onclick: () => start(feat) }, icon(ICON.clock), featMine.length ? "Start again" : "Start exam")),
-    open.length > 1 ? [h("h2", { class: "sec" }, "All your practice exams"), h("div", { class: "rowtiles" }, open.filter((i) => i !== feat).map(small))] : null,
-    locked.length ? [h("h2", { class: "sec" }, `${locked.length} more with full access`), h("div", { class: "rowtiles" }, locked.map(small)),
-      h("section", { class: "band" }, h("div", { class: "grow" }, h("h2", null, "Unlock every practice exam"),
-        h("p", null, `A plan opens all ${cap} ${cfg.state_name} exams and takes away the daily question limit.`)),
-        h("a", { class: "btn primary", href: "#/upgrade/mock" }, "See plans"))] : null,
-    h("p", { class: "small muted" }, `${cap} practice exams for ${cfg.state_name} share no knowledge${cfg.state_law?.in_exam ? " or law" : ""} question. Calculation questions are generated for each practice exam.`),
-    done.length ? [h("h2", { class: "sec" }, "Past results"), h("ul", { class: "list" }, done.slice(0, 8).map((m) => linkRow(`#/mock/result/${m.id}`, `Practice exam ${m.index + 1}`,
-      `${new Date(m.date).toLocaleDateString()} · ${m.sections.map((s) => `${s.correct}/${s.scored}`).join(" + ")}`, m.passed ? "Pass" : "Fail")))] : null);
+          h("span", { class: "kicker" }, multi ? t("Part {n}: {title}", { n: n + 1, title: s.title }) : s.title),
+          h("b", null, [t("{n} questions", { n: qCount(s) }), s.time_limit_min != null ? fmtMins(s.time_limit_min) : null].filter(Boolean).join(" · ")),
+          h("span", { class: "sub" }, [t("Pass: {text}", { text: passText(s) }), s.mock_unscored ? t("{n} unscored", { n: s.mock_unscored }) : null].filter(Boolean).join(" · "))))),
+        cfg.pass_rule === "each_section" && multi ? h("p", { class: "small muted" }, t("Parts are taken one after the other, each on its own timer. You must pass each part.")) : null,
+        cfg.sections.some((s) => s.mock_unscored) ? h("p", { class: "small muted" }, t("Unscored questions are mixed in and not marked, like pretest items on the real exam.")) : null,
+        h("p", { class: "small muted" }, featMine.length ? `${lastText(featMine)}. ` : "", t("Answers show at the end. The clock stops if you leave, and your place is saved."))),
+      h("button", { class: "btn primary lg", type: "button", onclick: () => start(feat) }, icon(ICON.clock), featMine.length ? t("Start again") : t("Start exam"))),
+    open.length > 1 ? [h("h2", { class: "sec" }, t("All your practice exams")), h("div", { class: "rowtiles" }, open.filter((i) => i !== feat).map(small))] : null,
+    locked.length ? [h("h2", { class: "sec" }, t("{n} more with full access", { n: locked.length })), h("div", { class: "rowtiles" }, locked.map(small)),
+      h("section", { class: "band" }, h("div", { class: "grow" }, h("h2", null, t("Unlock every practice exam")),
+        h("p", null, t("A plan opens all {n} {state} exams and takes away the daily question limit.", { n: cap, state: cfg.state_name }))),
+        h("a", { class: "btn primary", href: "#/upgrade/mock" }, t("See plans")))] : null,
+    h("p", { class: "small muted" }, cfg.state_law?.in_exam
+      ? t("{n} practice exams for {state} share no knowledge or law question. Calculation questions are generated for each practice exam.", { n: cap, state: cfg.state_name })
+      : t("{n} practice exams for {state} share no knowledge question. Calculation questions are generated for each practice exam.", { n: cap, state: cfg.state_name })),
+    done.length ? [h("h2", { class: "sec" }, t("Past results")), h("ul", { class: "list" }, done.slice(0, 8).map((m) => linkRow(`#/mock/result/${m.id}`, t("Practice exam {n}", { n: m.index + 1 }),
+      `${new Date(m.date).toLocaleDateString(currentLang())} · ${m.sections.map((s) => `${s.correct}/${s.scored}`).join(" + ")}`, m.passed ? t("Pass") : t("Fail"))))] : null);
 }
 
 // ---------- taking a mock ----------
 export async function mockRun(ctx) {
   const st = ctx.store; const a = st.activeMock;
-  if (!a || !ctx.states[a.state]) return h("div", null, h("h1", null, "No practice exam in progress"), h("p", null, h("a", { class: "btn primary", href: "#/mock" }, "Choose a practice exam")));
+  if (!a || !ctx.states[a.state]) return h("div", null, h("h1", null, t("No practice exam in progress")), h("p", null, h("a", { class: "btn primary", href: "#/mock" }, t("Choose a practice exam"))));
   const exam = (await builderFor(ctx, a.state, a.dev)).build(a.index);
   const root = h("div"); let timer = null, lastTick = 0, showGrid = false, timeUp = false;
   const save = () => st.setActiveMock(a);
@@ -110,23 +113,24 @@ export async function mockRun(ctx) {
     const s = sec(); const many = exam.sections.length > 1;
     const begin = () => { a.phase = "run"; save(); run(); };
     ctx.keys = (e) => { if (e.key === "Enter") { e.preventDefault(); begin(); } };
-    mount(root, a.sec === 0 ? back("#/mock", "Mock exams") : null,
-      timeUp ? h("p", { class: "note" }, "Time is up for the previous section. Your answers were saved.") : a.sec > 0 ? h("p", { class: "note" }, "Section submitted. You cannot go back to it.") : null,
-      h("p", { class: "eyebrow" }, `${a.state} practice exam ${a.index + 1}` + (many ? ` · Section ${a.sec + 1} of ${exam.sections.length}` : "")),
+    mount(root, a.sec === 0 ? back("#/mock", t("Mock exams")) : null,
+      timeUp ? h("p", { class: "note" }, t("Time is up for the previous section. Your answers were saved.")) : a.sec > 0 ? h("p", { class: "note" }, t("Section submitted. You cannot go back to it.")) : null,
+      h("p", { class: "eyebrow" }, [t("{state} practice exam {n}", { state: a.state, n: a.index + 1 }), many ? t("Section {n} of {total}", { n: a.sec + 1, total: exam.sections.length }) : null].filter(Boolean).join(" · ")),
       h("h1", null, s.title),
       h("dl", { class: "facts card" },
-        h("div", null, h("dt", null, "Questions"), h("dd", null, `${s.items_total}` + (s.items_total !== s.items_scored ? ` (${s.items_scored} scored, ${s.items_total - s.items_scored} unscored and not marked)` : ""))),
-        h("div", null, h("dt", null, "Time limit"), h("dd", null, s.time_limit_min != null ? `${s.time_limit_min} minutes` : "Not published; this section is untimed")),
-        h("div", null, h("dt", null, "Pass mark"), h("dd", null, `${s.pass_mark} of ${s.items_scored} correct`))),
-      h("p", { class: "muted small" }, "Answers are not shown until the end. You can flag questions and come back to them. The timer runs only while this page is open."),
-      s.rows_reused.length ? h("p", { class: "note" }, "This practice exam is past the non-repeating set, so some questions repeat from earlier practice exams.") : null,
-      h("div", { class: "btns" }, h("button", { class: "btn primary block", type: "button", onclick: begin }, a.sec === 0 ? "Begin" : "Begin next section")));
+        h("div", null, h("dt", null, t("Questions")), h("dd", null, s.items_total !== s.items_scored
+          ? t("{total} ({scored} scored, {unscored} unscored and not marked)", { total: s.items_total, scored: s.items_scored, unscored: s.items_total - s.items_scored }) : `${s.items_total}`)),
+        h("div", null, h("dt", null, t("Time limit")), h("dd", null, s.time_limit_min != null ? t("{n} minutes", { n: s.time_limit_min }) : t("Not published; this section is untimed"))),
+        h("div", null, h("dt", null, t("Pass mark")), h("dd", null, t("{score} of {total} correct", { score: s.pass_mark, total: s.items_scored })))),
+      h("p", { class: "muted small" }, t("Answers are not shown until the end. You can flag questions and come back to them. The timer runs only while this page is open.")),
+      s.rows_reused.length ? h("p", { class: "note" }, t("This practice exam is past the non-repeating set, so some questions repeat from earlier practice exams.")) : null,
+      h("div", { class: "btns" }, h("button", { class: "btn primary block", type: "button", onclick: begin }, a.sec === 0 ? t("Begin") : t("Begin next section"))));
     window.scrollTo(0, 0);
   }
 
   function run() {
     const s = sec(); const items = s.items; timeUp = false;
-    const timerEl = h("span", { class: "timer", role: "timer", "aria-label": "Time left" }, a.remainingMs != null ? clock(a.remainingMs) : "Untimed");
+    const timerEl = h("span", { class: "timer", role: "timer", "aria-label": t("Time left") }, a.remainingMs != null ? clock(a.remainingMs) : t("Untimed"));
     stopTimer();
     if (a.remainingMs != null) {
       lastTick = performance.now(); let n = 0;
@@ -143,32 +147,34 @@ export async function mockRun(ctx) {
     const pick = (l) => { const id = items[a.pos].id; if (a.answers[id] === l) delete a.answers[id]; else a.answers[id] = l; save(); draw(); };
     const submit = () => {
       const blank = items.filter((q) => !a.answers[q.id]).length; const lastSec = a.sec + 1 >= exam.sections.length;
-      if (confirm((blank ? `${blank} question${blank > 1 ? "s are" : " is"} unanswered. ` : "") + (lastSec ? "Submit and see your results?" : "Submit this section? You cannot return to it."))) endSection(false);
+      const ask = [blank > 1 ? t("{n} questions are unanswered.", { n: blank }) : blank ? t("{n} question is unanswered.", { n: blank }) : null,
+        lastSec ? t("Submit and see your results?") : t("Submit this section? You cannot return to it.")].filter(Boolean).join(" ");
+      if (confirm(ask)) endSection(false);
     };
     function draw() {
       const item = items[a.pos]; const q = toQ(item); const answered = items.filter((x) => a.answers[x.id]).length;
       const lastSec = exam.sections.length <= a.sec + 1;
       mount(root,
-        h("div", { class: "mockbar" }, h("div", null, h("div", { class: "small muted" }, exam.sections.length > 1 ? s.title : `${a.state} practice exam ${a.index + 1}`),
-          h("b", { class: "num" }, `Question ${a.pos + 1} of ${items.length}`)), timerEl),
+        h("div", { class: "mockbar" }, h("div", null, h("div", { class: "small muted" }, exam.sections.length > 1 ? s.title : t("{state} practice exam {n}", { state: a.state, n: a.index + 1 })),
+          h("b", { class: "num" }, t("Question {n} of {total}", { n: a.pos + 1, total: items.length }))), timerEl),
         h("div", { class: "mocklayout" },
           h("div", { class: "mockmain" },
             h("p", { class: "stem" }, q.prompt),
             optionList(q, { picked: a.answers[item.id] ?? null, onPick: pick }),
             h("div", { class: "btns actionbar" },
-              h("button", { class: "btn", type: "button", disabled: a.pos === 0, onclick: () => goto(a.pos - 1) }, "Previous"),
-              h("button", { class: "btn", type: "button", "aria-pressed": String(!!a.flags[item.id]), onclick: () => { if (a.flags[item.id]) delete a.flags[item.id]; else a.flags[item.id] = 1; save(); draw(); } }, a.flags[item.id] ? "Flagged" : "Flag"),
-              a.pos < items.length - 1 ? h("button", { class: "btn primary", type: "button", onclick: () => goto(a.pos + 1) }, "Next")
-                : h("button", { class: "btn primary", type: "button", onclick: submit }, "Submit")),
+              h("button", { class: "btn", type: "button", disabled: a.pos === 0, onclick: () => goto(a.pos - 1) }, t("Previous")),
+              h("button", { class: "btn", type: "button", "aria-pressed": String(!!a.flags[item.id]), onclick: () => { if (a.flags[item.id]) delete a.flags[item.id]; else a.flags[item.id] = 1; save(); draw(); } }, a.flags[item.id] ? t("Flagged") : t("Flag")),
+              a.pos < items.length - 1 ? h("button", { class: "btn primary", type: "button", onclick: () => goto(a.pos + 1) }, t("Next"))
+                : h("button", { class: "btn primary", type: "button", onclick: submit }, t("Submit"))),
             h("div", { class: "btns gridtoggle" },
-              h("button", { class: "btn", type: "button", "aria-expanded": String(showGrid), onclick: () => { showGrid = !showGrid; draw(); } }, `All questions (${answered}/${items.length} answered)`))),
+              h("button", { class: "btn", type: "button", "aria-expanded": String(showGrid), onclick: () => { showGrid = !showGrid; draw(); } }, t("All questions ({answered}/{total} answered)", { answered, total: items.length })))),
           h("div", { class: `gridpanel${showGrid ? " open" : ""}` },
-            h("p", { class: "small muted num" }, `${answered} of ${items.length} answered`),
+            h("p", { class: "small muted num" }, t("{answered} of {total} answered", { answered, total: items.length })),
             h("div", { class: "grid" }, items.map((x, i) => h("button", { type: "button", class: [a.answers[x.id] ? "done" : "", a.flags[x.id] ? "flag" : "", i === a.pos ? "cur" : ""].join(" "),
-              "aria-label": `Question ${i + 1}${a.answers[x.id] ? ", answered" : ""}${a.flags[x.id] ? ", flagged" : ""}`, onclick: () => goto(i) }, i + 1))),
-            h("p", { class: "small muted" }, "Filled: answered. Underlined: flagged."),
-            h("div", { class: "btns" }, h("button", { class: "btn", type: "button", onclick: submit }, lastSec ? "Submit exam" : "Submit section"),
-              h("a", { class: "btn", href: "#/mock" }, "Save and exit")))));
+              "aria-label": [t("Question {n}", { n: i + 1 }), a.answers[x.id] ? t("answered") : null, a.flags[x.id] ? t("flagged") : null].filter(Boolean).join(", "), onclick: () => goto(i) }, i + 1))),
+            h("p", { class: "small muted" }, t("Filled: answered. Underlined: flagged.")),
+            h("div", { class: "btns" }, h("button", { class: "btn", type: "button", onclick: submit }, lastSec ? t("Submit exam") : t("Submit section")),
+              h("a", { class: "btn", href: "#/mock" }, t("Save and exit"))))));
     }
     ctx.keys = (e) => {
       const l = letterOf(e);
@@ -186,37 +192,41 @@ export async function mockRun(ctx) {
 // ---------- results ----------
 export async function mockResult(ctx, id) {
   const m = ctx.store.mocks.find((x) => x.id === id);
-  if (!m || !ctx.states[m.state]) return h("div", null, h("h1", null, "Result not found"), h("p", null, h("a", { class: "btn", href: "#/mock" }, "Mock exams")));
+  if (!m || !ctx.states[m.state]) return h("div", null, h("h1", null, t("Result not found")), h("p", null, h("a", { class: "btn", href: "#/mock" }, t("Mock exams"))));
   const exam = (await builderFor(ctx, m.state, m.dev)).build(m.index);
   const cfg = ctx.states[m.state]; const multi = exam.sections.length > 1;
   const all = exam.sections.flatMap((s) => s.items.map((q) => ({ q, s })));
   const wrong = all.filter(({ q }) => m.answers[q.id] !== q.correct);
   const unscored = all.filter(({ q }) => !q.scored).length;
-  const rule = { each_section: "You must pass each section.", total: "Pass or fail is decided on the combined score.", single_section: "" }[exam.pass_rule] ?? "";
-  return h("div", null, back("#/mock", "Mock exams"),
-    h("p", { class: "eyebrow" }, `${m.state} practice exam ${m.index + 1} · ${new Date(m.date).toLocaleDateString()}`),
-    h("div", { class: `card result ${m.passed ? "pass" : "fail"}` }, h("p", { class: "big" }, m.passed ? "Pass" : "Fail"),
-      h("p", { class: "num" }, m.sections.map((s) => `${multi ? s.title + ": " : ""}${s.correct} of ${s.scored} (${s.percent}%)`).join(" · ")),
-      h("p", { class: "small muted" }, `Time used: ${Math.max(1, Math.round(m.durationMs / 60000))} min. ${rule}`)),
+  const rule = exam.pass_rule === "each_section" ? t("You must pass each section.") : exam.pass_rule === "total" ? t("Pass or fail is decided on the combined score.") : "";
+  // A saved result keeps the section titles and outline labels it was scored with. Show today's wording
+  // (the current language) by looking them up by id in the rebuilt exam; the saved text is the fallback.
+  const secTitle = (s) => exam.sections.find((x) => x.id === s.id)?.title ?? s.title;
+  const rowLabel = (r) => exam.sections.find((x) => x.id === r.section)?.rows.find((x) => x.id === r.row)?.label ?? r.label;
+  return h("div", null, back("#/mock", t("Mock exams")),
+    h("p", { class: "eyebrow" }, `${t("{state} practice exam {n}", { state: m.state, n: m.index + 1 })} · ${new Date(m.date).toLocaleDateString(currentLang())}`),
+    h("div", { class: `card result ${m.passed ? "pass" : "fail"}` }, h("p", { class: "big" }, m.passed ? t("Pass") : t("Fail")),
+      h("p", { class: "num" }, m.sections.map((s) => `${multi ? secTitle(s) + ": " : ""}${t("{correct} of {scored} ({pct}%)", { correct: s.correct, scored: s.scored, pct: s.percent })}`).join(" · ")),
+      h("p", { class: "small muted" }, [t("Time used: {n} min.", { n: Math.max(1, Math.round(m.durationMs / 60000)) }), rule].filter(Boolean).join(" "))),
     h("div", { class: "cols" }, h("div", null,
-    h("h2", null, multi ? "By section" : "Score"),
-    h("div", { class: "card" }, h("table", null, h("thead", null, h("tr", null, h("th", null, "Section"), h("th", { class: "n" }, "Score"), h("th", { class: "n" }, "Needed"), h("th", { class: "n" }, "Result"))),
-      h("tbody", null, m.sections.map((s) => h("tr", null, h("td", null, s.title), h("td", { class: "n" }, `${s.correct}/${s.scored}`), h("td", { class: "n" }, s.pass_mark),
-        h("td", { class: "n" }, h("span", { class: `tag ${s.passed ? "pass" : "fail"}` }, s.passed ? "Pass" : "Fail"))))))),
-    h("h2", null, "By outline row"),
+    h("h2", null, multi ? t("By section") : t("Score")),
+    h("div", { class: "card" }, h("table", null, h("thead", null, h("tr", null, h("th", null, t("Section")), h("th", { class: "n" }, t("Score")), h("th", { class: "n" }, t("Needed")), h("th", { class: "n" }, t("Result")))),
+      h("tbody", null, m.sections.map((s) => h("tr", null, h("td", null, secTitle(s)), h("td", { class: "n" }, `${s.correct}/${s.scored}`), h("td", { class: "n" }, s.pass_mark),
+        h("td", { class: "n" }, h("span", { class: `tag ${s.passed ? "pass" : "fail"}` }, s.passed ? t("Pass") : t("Fail")))))))),
+    h("h2", null, t("By outline row")),
     h("div", { class: "card" }, exam.sections.map((s) => [multi ? h("h3", null, s.title) : null,
-      h("table", null, h("thead", null, h("tr", null, h("th", null, "Content area"), h("th", { class: "n" }, "Score"), h("th", { class: "n" }, "%"))),
-        h("tbody", null, m.rows.filter((r) => r.section === s.id && r.scored).map((r) => h("tr", null, h("td", null, r.label), h("td", { class: "n" }, `${r.correct}/${r.scored}`), h("td", { class: "n" }, `${pct(r.correct, r.scored)}%`)))))]),
-      unscored ? h("p", { class: "small muted" }, `${unscored} unscored questions are not counted in these scores.`) : null),
-    h("h2", null, `Review missed questions (${wrong.length})`),
+      h("table", null, h("thead", null, h("tr", null, h("th", null, t("Content area")), h("th", { class: "n" }, t("Score")), h("th", { class: "n" }, "%"))),
+        h("tbody", null, m.rows.filter((r) => r.section === s.id && r.scored).map((r) => h("tr", null, h("td", null, rowLabel(r)), h("td", { class: "n" }, `${r.correct}/${r.scored}`), h("td", { class: "n" }, `${pct(r.correct, r.scored)}%`)))))]),
+      unscored ? h("p", { class: "small muted" }, t("{n} unscored questions are not counted in these scores.", { n: unscored })) : null),
+    h("h2", null, t("Review missed questions ({n})", { n: wrong.length })),
     wrong.length ? h("div", { class: "card", style: "padding-top:4px;padding-bottom:4px" }, wrong.map(({ q, s }, i) => {
       const v = toQ(q); const mine = m.answers[q.id] ?? null;
       return h("details", { class: "review", style: i === 0 ? "border-top:0" : null },
         h("summary", null, v.prompt.length > 110 ? v.prompt.slice(0, 108) + "…" : v.prompt),
-        h("div", { class: "body" }, h("p", { class: "small muted" }, [...new Set([multi ? s.title : null, q.outline_label, q.source === "state_law" ? "State law" : topicLabel({ cfg }, q.topic_code), q.scored ? null : "Unscored"].filter(Boolean))].join(" · ")),
+        h("div", { class: "body" }, h("p", { class: "small muted" }, [...new Set([multi ? s.title : null, q.outline_label, q.source === "state_law" ? t("State law") : topicLabel({ cfg }, q.topic_code), q.scored ? null : t("Unscored")].filter(Boolean))].join(" · ")),
           h("p", { class: "stem" }, v.prompt), optionList(v, { picked: mine, reveal: true }),
-          mine ? null : h("p", { class: "verdict bad" }, "Not answered"), h("div", { class: "feedback" }, explain(v)),
+          mine ? null : h("p", { class: "verdict bad" }, t("Not answered")), h("div", { class: "feedback" }, explain(v)),
           itemTools(ctx, q.source === "generators" ? null : q.id, { state: m.state })));
-    })) : h("p", { class: "muted" }, "Nothing missed."))),
-    h("div", { class: "btns" }, h("a", { class: "btn primary", href: "#/mock" }, "Mock exams"), h("a", { class: "btn", href: "#/progress" }, "Progress")));
+    })) : h("p", { class: "muted" }, t("Nothing missed.")))),
+    h("div", { class: "btns" }, h("a", { class: "btn primary", href: "#/mock" }, t("Mock exams")), h("a", { class: "btn", href: "#/progress" }, t("Progress"))));
 }

@@ -412,3 +412,7 @@ button.back { padding: 0; border: 0; background: none; color: var(--accent-text)
 .btn.apple { background: #000; border-color: #000; color: #fff; }
 @media (prefers-color-scheme: dark) { .btn.apple { background: #fff; border-color: #fff; color: #000; } }
 .signin [role=status]:empty { display: none; }
+
+/* Language choice: a compact select on the intro and sign-in screens; full width inside a form field. */
+.langsel { max-width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1.5px solid color-mix(in srgb, var(--muted) 70%, var(--bg)); background: var(--surface); color: var(--ink); font: inherit; font-size: max(1rem, 16px); }
+.langbar { display: flex; justify-content: flex-end; margin: 0 0 10px; }

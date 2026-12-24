@@ -1,6 +1,7 @@
 // Accounts. Sign-in is by Google or Apple ID token, or by email and password, exchanged with the auth
 // backend (Supabase Auth) over plain fetch. No SDK and no secrets: every value in this file is a public client identifier.
 // The core is pure logic over a Storage-like object and a fetch function, so it runs under Node.
+import { t } from "./i18n.js";
 
 export const AUTH = {
   url: "https://fpnzrbvgylfzypxfokoi.supabase.co",
@@ -37,16 +38,16 @@ export function parseAuthHash(hash) {
 export function authError(e) {
   const code = (e && e.code) || ""; const msg = (e && e.message) || ""; const status = e && e.status;
   const is = (codes, re) => codes.includes(code) || (!!re && re.test(msg));
-  if (is(["invalid_credentials"], /invalid login credentials/i)) return { kind: "wrong", text: "Wrong email or password." };
-  if (is(["user_already_exists", "email_exists"], /already (been )?registered/i)) return { kind: "exists", text: "That email already has an account." };
-  if (is(["same_password"], /different from the old password/i)) return { kind: "same", text: "That is your old password. Pick a new one." };
-  if (is(["weak_password"], /password should be at least/i)) return { kind: "short", text: "Password is too short. Use at least 8 characters." };
-  if (is(["email_not_confirmed"], /email not confirmed/i)) return { kind: "confirm", text: "Confirm your email first. Check your inbox for our link." };
-  if (is(["email_provider_disabled"], /logins are disabled/i)) return { kind: "off", text: "Email sign-in is not on yet. Use Google or Apple." };
-  if (is(["email_address_invalid"], /email address.*invalid|unable to validate email/i)) return { kind: "email", text: "That email does not look right." };
-  if (status === 429 || /rate_limit/.test(code)) return { kind: "rate", text: "Too many tries. Wait a minute and try again." };
-  if (e instanceof TypeError) return { kind: "network", text: "No connection. Check your signal and try again." };
-  return { kind: "other", text: msg || "Something went wrong. Please try again." };
+  if (is(["invalid_credentials"], /invalid login credentials/i)) return { kind: "wrong", text: t("Wrong email or password.") };
+  if (is(["user_already_exists", "email_exists"], /already (been )?registered/i)) return { kind: "exists", text: t("That email already has an account.") };
+  if (is(["same_password"], /different from the old password/i)) return { kind: "same", text: t("That is your old password. Pick a new one.") };
+  if (is(["weak_password"], /password should be at least/i)) return { kind: "short", text: t("Password is too short. Use at least 8 characters.") };
+  if (is(["email_not_confirmed"], /email not confirmed/i)) return { kind: "confirm", text: t("Confirm your email first. Check your inbox for our link.") };
+  if (is(["email_provider_disabled"], /logins are disabled/i)) return { kind: "off", text: t("Email sign-in is not on yet. Use Google or Apple.") };
+  if (is(["email_address_invalid"], /email address.*invalid|unable to validate email/i)) return { kind: "email", text: t("That email does not look right.") };
+  if (status === 429 || /rate_limit/.test(code)) return { kind: "rate", text: t("Too many tries. Wait a minute and try again.") };
+  if (e instanceof TypeError) return { kind: "network", text: t("No connection. Check your signal and try again.") };
+  return { kind: "other", text: msg || t("Something went wrong. Please try again.") };
 }
 
 const redirectQuery = (to) => (to ? `?redirect_to=${encodeURIComponent(to)}` : "");
@@ -78,7 +79,7 @@ export class Auth {
     const r = await this.fetch(this.cfg.url + path, init);
     let data = null; try { data = await r.json(); } catch { data = null; }
     if (!r.ok) {
-      const e = new Error((data && (data.msg || data.error_description || data.message)) || `Request failed (${r.status})`);
+      const e = new Error((data && (data.msg || data.error_description || data.message)) || t("Request failed ({status})", { status: r.status }));
       e.status = r.status; e.code = (data && data.error_code) || null; throw e;
     }
     return data;
@@ -151,9 +152,9 @@ export class Auth {
 
   // Permanently deletes the account on the server, then signs out.
   async deleteAccount() {
-    const t = await this.token();
-    if (!t) throw new Error("Not signed in");
-    await this.call("/rest/v1/rpc/delete_own_account", {}, t);
+    const tok = await this.token();
+    if (!tok) throw new Error(t("Not signed in"));
+    await this.call("/rest/v1/rpc/delete_own_account", {}, tok);
     this.clear();
   }
 
