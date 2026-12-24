@@ -1,4 +1,4 @@
-// The flow a signed-out visitor sees before sign-up: intro, language, state, how the calculations feel, a three-question
+// The flow a signed-out visitor sees before sign-up: language, intro, state, how the calculations feel, a three-question
 // calculation check, exam date, then their plan. One screen at a time inside one route. The check never touches
 // progress or the daily limit.
 import { h, mount, icon, ICON, langSelect } from "../dom.js";
@@ -13,7 +13,7 @@ import { calcAvailable } from "./practice.js";
 import { examShape, planFocus, planTiles } from "./main.js";
 
 // "language" is left out for a visitor who already chose one (here on the intro screen, or on the website).
-const STEPS = ["intro", "language", "state", "calc_feel", "check", "result", "exam_when", "building", "plan"];
+const STEPS = ["language", "intro", "state", "calc_feel", "check", "result", "exam_when", "building", "plan"];
 const BUILD_MS = 2500;
 // Kept in memory so coming back from the sign-in page lands on the same screen.
 let flow = null; // { step, askLang, state, calcFeel, examWhen, check: { key, items, picks, i, skipped } }
@@ -70,7 +70,6 @@ export async function start(ctx) {
   const screens = {
     intro() {
       const point = (text) => h("li", null, icon(ICON.check), h("span", null, text));
-      const begin = () => { flow.askLang = !hasSavedLang(window.localStorage); go(flow.askLang ? "language" : "state"); };
       mount(root,
         h("div", { class: "langbar" }, langSelect(pickLang)),
         h("div", { class: "si-brand" }, h("img", { src: "icon.svg", alt: "" }), h("b", null, APP_NAME)),
@@ -78,14 +77,15 @@ export async function start(ctx) {
         h("p", { class: "lead muted" }, t("Practice exams that match your state's test.")),
         h("ul", { class: "si-points" }, point(t("20 practice questions every day, free")), point(t("1 full practice exam for your state, free")), point(t("Every answer tells you why"))),
         h("div", { class: "ob-btns" },
-          h("button", { class: "btn primary lg block", type: "button", onclick: begin }, t("Get started")),
+          h("button", { class: "btn primary lg block", type: "button", onclick: () => go("state") }, t("Get started")),
           toSignin("intro", false, "btn block", t("I already have an account"))));
     },
 
     // The three languages in their own names. A pick applies at once; Continue keeps the one shown as the default.
     language() {
-      const next = () => { if (!hasSavedLang(window.localStorage)) pickLang(currentLang()); go("state"); };
-      mount(root, head("intro"),
+      const next = () => { if (!hasSavedLang(window.localStorage)) pickLang(currentLang()); go("intro"); };
+      mount(root,
+        h("div", { class: "si-brand" }, h("img", { src: "icon.svg", alt: "" }), h("b", null, APP_NAME)),
         h("h1", null, t("Choose your language")),
         h("p", { class: "muted" }, t("The app and the questions use it. You can change it later in Account.")),
         h("ul", { class: "opts" }, LANGS.map((l) => choice(l.name, null, l.code === currentLang(), () => pickLang(l.code)))),
@@ -94,7 +94,7 @@ export async function start(ctx) {
 
     state() {
       const next = () => { useState(); go("calc_feel"); };
-      mount(root, head(flow.askLang ? "language" : "intro"),
+      mount(root, head("intro"),
         h("h1", null, t("Which state are you testing in?")),
         h("p", { class: "muted" }, t("Your state sets the code edition and the shape of the practice exams. You can change it later.")),
         h("ul", { class: "opts" }, STATE_CODES.map((code) => ctx.states[code]).map((cfg) =>
@@ -208,7 +208,8 @@ export async function start(ctx) {
 
   if (!flow) {
     const saved = ctx.cfg && store.plan;
-    flow = { step: saved ? "plan" : "intro", askLang: false, state: store.state, check: null, examWhen: saved ? saved.examWhen : null, calcFeel: saved ? saved.calcFeel : null };
+    const askLang = !hasSavedLang(window.localStorage);
+    flow = { step: saved ? "plan" : askLang ? "language" : "intro", askLang, state: store.state, check: null, examWhen: saved ? saved.examWhen : null, calcFeel: saved ? saved.calcFeel : null };
     track("onboarding_shown"); track("onboarding_step", { step: flow.step });
   }
   if (flow.step === "building") flow.step = "plan"; // came back mid-build: the plan is already saved
